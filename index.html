@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" class="no-js">
+<html lang="ko" class="no-js" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,8 +18,10 @@
 <link rel="stylesheet" href="assets/base-v4.css">
 <link rel="stylesheet" href="assets/home.css">
 <script src="assets/home.js"></script>
+<script>/* 자료실로 옮긴 구획의 옛 책갈피(#cases 등)로 들어오면 새 위치로 안내합니다 */
+(function(){var m={cases:'resources/index.html#cases',outputs:'resources/index.html#outputs',data:'resources/index.html#basis','about-summary':'about/index.html'},h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="hd">
@@ -29,13 +31,10 @@
 <nav class="nav" id="site-nav" aria-label="주 메뉴">
 <ul>
 <li><a href="#customers">서비스</a></li>
-<li><a href="#process">진행 방식</a></li>
-<li><a href="#data">근거</a></li>
-<li><a href="#cases">사례</a></li>
-<li><a href="#resources">자료</a></li>
-<li><a href="board/index.html">동향</a></li>
-<li><a href="about/index.html">브릿지랩</a></li>
-<li><a class="cta" href="#contact">현안 상담</a></li>
+<li><a href="#process">신청 방법</a></li>
+<li><a href="resources/index.html">자료실</a></li>
+<li><a href="about/index.html">회사 소개</a></li>
+<li><a class="cta" href="contact/index.html">상담 신청</a></li>
 </ul>
 </nav>
 </div>
@@ -43,240 +42,112 @@
 
 <main id="main" tabindex="-1">
 
-<!-- 1. 첫 화면 -->
-<section class="hero dark" id="top" aria-label="첫 화면">
+<!-- 1. 첫 화면: 무슨 회사인가 -->
+<section class="hero hero--simple dark" id="top" aria-label="첫 화면">
 <div class="hero__glow" aria-hidden="true"></div>
 <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
-<div class="wrap hero__grid">
-<div>
-<p class="eyebrow">Deep-tech growth · Tech commercialization · Daejeon</p>
-<h1 class="h-display">기술과 기업 사이,<br><span class="ul">다음 과제</span>를<br>설계합니다.</h1>
+<div class="wrap">
+<div class="hero__in">
+<p class="eyebrow">기술과 기업 사이, 다음 과제를 설계합니다</p>
+<h1 class="h-display">브릿지랩은 딥테크 성장전략·<br><span class="ul">기술사업화 전문회사</span>입니다.</h1>
 <p class="lead">스타트업, AC·VC, 대학·출연연이 필요한 기술과 파트너를 찾고, 정부 R&amp;D·투자 준비로 이어지는 실행계획을 세우도록 돕습니다.</p>
 <div class="btns">
-<a class="btn" href="#customers">무엇을 하는지 보기 <span class="arr" aria-hidden="true">↓</span></a>
-<a class="btn btn--ghost" href="#contact">현안 상담하기 <span class="arr" aria-hidden="true">→</span></a>
+<a class="btn" href="contact/index.html">상담 신청 <span class="arr" aria-hidden="true">→</span></a>
+<a class="btn btn--ghost" href="#customers">무엇을 돕는지 보기 <span class="arr" aria-hidden="true">↓</span></a>
 </div>
 </div>
-<ul class="qs" aria-label="세 고객의 질문">
-<li><a class="q" href="#c-startup"><span class="q__n">01</span><span><span class="q__who">STARTUP</span><span class="q__t">우리 제품에 필요한 기술은 어디에 있는가</span></span><span class="q__arr" aria-hidden="true">→</span></a></li>
-<li><a class="q" href="#c-investor"><span class="q__n">02</span><span><span class="q__who">AC · VC</span><span class="q__t">기업마다 다른 성장 과제를 어떻게 지원할까</span></span><span class="q__arr" aria-hidden="true">→</span></a></li>
-<li><a class="q" href="#c-research"><span class="q__n">03</span><span><span class="q__who">UNIV · GRI · TLO</span><span class="q__t">우리 기술을 활용할 기업은 누구인가</span></span><span class="q__arr" aria-hidden="true">→</span></a></li>
-</ul>
-</div>
-<div class="hero__foot" aria-hidden="true">
-<div class="marquee"><div class="marquee__track">
-<div class="marquee__set"><span>공공기술 탐색</span><span>활용기업 발굴</span><span>컨소시엄 기획</span><span>정부 R&amp;D 신청 준비</span><span>5개년 활용계획</span><span>과제카드</span><span>투자 준비도 검토</span><span>기술 후보표</span></div>
-<div class="marquee__set"><span>공공기술 탐색</span><span>활용기업 발굴</span><span>컨소시엄 기획</span><span>정부 R&amp;D 신청 준비</span><span>5개년 활용계획</span><span>과제카드</span><span>투자 준비도 검토</span><span>기술 후보표</span></div>
-</div></div>
 </div>
 </section>
 
-<!-- 2. 고객별 서비스 -->
-<section class="sec" id="customers" aria-labelledby="customers-h">
+<!-- 2. 서비스: 무엇을 돕나 -->
+<section class="sec sec--tight" id="customers" aria-labelledby="customers-h">
 <div class="wrap">
 <div class="sec__head rv">
 <div>
-<p class="eyebrow">01 — 누구의 현안을 다루나</p>
-<h2 class="h-sec" id="customers-h">세 고객, <em>세 가지 질문</em>에서<br>시작합니다.</h2>
+<p class="eyebrow">서비스</p>
+<h2 class="h-sec" id="customers-h">세 고객의 <em>현안</em>을 돕습니다.</h2>
 </div>
-<p class="lead">출발점이 다르면 결과물도 다릅니다. 고객마다 가진 것과 필요한 것을 확인하고, 후보·근거·협력안으로 정리합니다.</p>
+<p class="lead">고객마다 가진 것과 필요한 것을 확인하고, 후보·근거·협력안으로 정리합니다.</p>
 </div>
 <div class="cards">
-<article class="card rv" id="c-startup">
-<div class="card__top"><span class="card__n">01</span><span class="card__who">스타트업</span></div>
-<h3>필요한 기술과 자금, 함께할 파트너를 찾고 있습니까?</h3>
-<p>제품을 고도화할 공공기술과 협력기관을 검토하고, 정부 R&amp;D·실증·투자 준비의 순서를 정리합니다.</p>
-<ul>
-<li>공공기술·연구기관 후보 검토</li>
-<li>정부지원사업 활용과 5개년 계획</li>
-<li>컨소시엄·과제 기획, IR 보완</li>
-</ul>
-<div class="card__out"><b>OUTPUT</b>기술 후보표 · 과제기획안 · 성장 로드맵</div>
-<span class="card__cta">스타트업 서비스 <span aria-hidden="true">→</span></span>
+<article class="card card--brief rv" id="c-startup">
+<span class="card__n">01</span>
+<h3>스타트업</h3>
+<dl class="card__rows">
+<div><dt>이런 때 찾습니다</dt><dd>필요한 기술과 자금, 함께할 파트너를 찾고 있을 때</dd></div>
+<div><dt>돕는 일</dt><dd>공공기술과 협력기관을 검토하고, 정부 R&amp;D·실증·투자 준비의 순서를 정리합니다.</dd></div>
+<div class="out"><dt>받는 결과물</dt><dd>기술 후보표 · 과제기획안 · 성장 로드맵</dd></div>
+</dl>
+<span class="card__cta">자세히 보기 <span aria-hidden="true">→</span></span>
 <a class="card__link" href="solutions/startups/index.html" aria-label="스타트업 서비스 자세히 보기"></a>
 </article>
-<article class="card rv" id="c-investor" data-d="1">
-<div class="card__top"><span class="card__n">02</span><span class="card__who">AC · VC</span></div>
-<h3>포트폴리오 기업마다 다른 기술·R&amp;D 과제를 어떻게 지원할까요?</h3>
-<p>보육·투자기업의 현황과 기술로드맵을 확인하고, 기업별 실행계획으로 지원 우선순위를 정합니다.</p>
-<ul>
-<li>기업별 기술·R&amp;D 현황 진단</li>
-<li>지원사업 활용 검토와 5개년 신청계획</li>
-<li>후속 과제기획과 실무교육 구성</li>
-</ul>
-<div class="card__out"><b>OUTPUT</b>기업별 통합 검토보고서 · 지원 우선순위</div>
-<span class="card__cta">포트폴리오 지원 구성 <span aria-hidden="true">→</span></span>
+<article class="card card--brief rv" id="c-investor" data-d="1">
+<span class="card__n">02</span>
+<h3>AC · VC</h3>
+<dl class="card__rows">
+<div><dt>이런 때 찾습니다</dt><dd>포트폴리오 기업마다 다른 기술·R&amp;D 과제를 지원해야 할 때</dd></div>
+<div><dt>돕는 일</dt><dd>보육·투자기업의 현황과 기술로드맵을 확인하고, 기업별 실행계획으로 지원 우선순위를 정합니다.</dd></div>
+<div class="out"><dt>받는 결과물</dt><dd>기업별 통합 검토보고서 · 지원 우선순위</dd></div>
+</dl>
+<span class="card__cta">자세히 보기 <span aria-hidden="true">→</span></span>
 <a class="card__link" href="solutions/investors/index.html" aria-label="AC·VC 포트폴리오 지원 자세히 보기"></a>
 </article>
-<article class="card rv" id="c-research" data-d="2">
-<div class="card__top"><span class="card__n">03</span><span class="card__who">대학 · 출연연 · TLO</span></div>
-<h3>우리 기술을 활용할 기업, 기존 접점 밖에서도 찾고 있습니까?</h3>
-<p>기술의 적용 분야와 기업의 사업 방향을 함께 살펴 활용 후보기업을 찾고, 기업별 제안 근거를 정리합니다.</p>
-<ul>
-<li>기술 활용 후보기업 발굴</li>
-<li>기업별 제안 논리·SMK 구성</li>
-<li>산학연 컨소시엄·연구원창업 지원</li>
-</ul>
-<div class="card__out"><b>OUTPUT</b>활용 후보기업표 · 기술 제안자료 · 협력 구성안</div>
-<span class="card__cta">공공기술 사업화 서비스 <span aria-hidden="true">→</span></span>
+<article class="card card--brief rv" id="c-research" data-d="2">
+<span class="card__n">03</span>
+<h3>대학 · 출연연 · TLO</h3>
+<dl class="card__rows">
+<div><dt>이런 때 찾습니다</dt><dd>우리 기술을 활용할 기업을 기존 접점 밖에서도 찾고 있을 때</dd></div>
+<div><dt>돕는 일</dt><dd>기술의 적용 분야와 기업의 사업 방향을 함께 살펴 활용 후보기업을 찾고, 기업별 제안 근거를 정리합니다.</dd></div>
+<div class="out"><dt>받는 결과물</dt><dd>활용 후보기업표 · 기술 제안자료 · 협력 구성안</dd></div>
+</dl>
+<span class="card__cta">자세히 보기 <span aria-hidden="true">→</span></span>
 <a class="card__link" href="solutions/research/index.html" aria-label="대학·출연연·TLO 서비스 자세히 보기"></a>
 </article>
 </div>
 </div>
 </section>
 
-<!-- 3. 진행 방식 -->
-<section class="sec sec--tight" id="process" aria-labelledby="process-h">
-<div class="wrap">
-<div class="sec__head rv">
-<div>
-<p class="eyebrow">02 — 어떻게 일하나</p>
-<h2 class="h-sec" id="process-h">후보를 찾고,<br><em>함께 추진할 과제</em>로 구체화합니다.</h2>
-</div>
-<p class="lead">목록을 전달하는 데서 끝나지 않습니다. 왜 이 후보인지, 무엇을 더 확인해야 하는지, 어떤 협력으로 이어갈지를 함께 정리합니다.</p>
-</div>
-<ol class="steps">
-<li class="step rv"><div class="step__n">01</div><h3>현안을 정의합니다</h3><p>개발 목표, 사업화 대상 기술, 포트폴리오의 지원 과제를 확인하고 지금 결정할 일을 정리합니다.</p></li>
-<li class="step rv" data-d="1"><div class="step__n">02</div><h3>후보와 근거를 검토합니다</h3><p>기업·기술·R&amp;D·특허·지원사업 정보를 대조해 적합한 이유와 더 확인할 조건을 제시합니다.</p></li>
-<li class="step rv" data-d="2"><div class="step__n">03</div><h3>협력 구조를 설계합니다</h3><p>연구기관·기업·수요처의 역할과 협력 경로를 정리하고 협의 쟁점을 확인합니다.</p></li>
-<li class="step rv" data-d="3"><div class="step__n">04</div><h3>실행계획으로 옮깁니다</h3><p>과제 목표·검증 방법·추진체계, 연차별 자금 계획, 제안자료를 다음 협의와 신청에 쓸 문서로 전달합니다.</p></li>
-</ol>
-<p class="note">연구기관·기업과의 직접 협의를 브릿지랩이 맡는 경우에는 과업 범위에 명시하며, 협약·계약 체결은 고객이 진행합니다. <a class="more" href="method/index.html#process">단계별 상세 보기</a></p>
-</div>
-</section>
-
-<!-- 4. 근거 -->
-<section class="sec dark" id="data" aria-labelledby="data-h">
-<div class="wrap">
-<div class="sec__head rv">
-<div>
-<p class="eyebrow">03 — 무엇을 근거로 보나</p>
-<h2 class="h-sec" id="data-h">어떤 기술인가에 더해,<br><em>어느 기업의 어떤 과제</em>에 필요한지 봅니다.</h2>
-</div>
-</div>
-<div class="stats">
-<div class="stat rv"><div class="stat__v">1,600<small>여 건</small></div><div class="stat__l">기업 정보</div><div class="stat__n">2026.10.08 기준. 분석에 활용하는 기업 정보의 규모이며 고객 수나 제휴기업 수가 아닙니다.</div></div>
-<div class="stat rv" data-d="1"><div class="stat__v">2만<small>여 건 · 26개 기관</small></div><div class="stat__l">공공기술 정보</div><div class="stat__n">2026.10.08 기준. 대학·출연연이 공개한 기술 정보의 등재 건수이며 중복을 제외한 원천기술 수가 아닙니다.</div></div>
-</div>
-<div class="data__grid">
-<div class="rv">
-<div class="srcs" aria-label="교차 검토하는 정보원">
-<span class="tag"><b>A</b>기업 정보</span><span class="tag"><b>B</b>공공기술 정보</span><span class="tag"><b>C</b>국가 R&amp;D 이력</span><span class="tag"><b>D</b>관련 특허</span><span class="tag"><b>E</b>지원사업·투자 정보</span>
-</div>
-<p class="lead">다섯 정보원을 고객의 질문에 따라 다른 비중으로 대조합니다. 후보는 탐색·근거 검토·관심 확인·협의 진행의 네 단계로 구분하고, 확인한 날짜와 주체를 기록합니다.</p>
-</div>
-<div class="rv" data-d="1">
-<p class="lead">이 분석 기반을 BLIS라 부릅니다. 축적·연계한 자료를 현안에 맞춰 검토하고, 후보 선정 근거와 남은 확인 사항을 함께 정리합니다. 정보가 있다는 것과 지금 도입 의향이 있다는 것은 따로 확인합니다.</p>
-<p style="margin-top:22px"><a class="more" href="method/index.html#data">정보원 교차 매트릭스와 해석 기준 보기</a></p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 5. 결과물 -->
-<section class="sec" id="outputs" aria-labelledby="outputs-h">
-<div class="wrap">
-<div class="sec__head rv">
-<div>
-<p class="eyebrow">04 — 무엇을 받나</p>
-<h2 class="h-sec" id="outputs-h">결과물에서<br><em>검토의 깊이</em>를 확인하세요.</h2>
-</div>
-<p class="lead">가상 기업을 대상으로 작성한 정부지원사업 검토 문서의 공개 샘플입니다. 아래는 샘플의 일부 표를 잘라 보여줍니다.</p>
-</div>
-<div class="gallery">
-<figure class="shot rv"><a href="assets/preview-lv1-priority.png" target="_blank" rel="noopener"><div class="shot__img"><img src="assets/preview-lv1-priority.png" alt="정부지원사업 활용기회 검토보고서 샘플의 우선 추천 사업 총괄표 일부" loading="lazy" width="1200" height="1493"></div><figcaption><span class="tag">검토보고서 · 표 6</span><b>우선 추천 사업 총괄표</b><span>신청 요건과 기술 방향을 검토해 먼저 준비할 사업을 고르고, 사업별 상세 검토로 연결합니다.</span></figcaption></a></figure>
-<figure class="shot rv" data-d="1"><a href="assets/preview-lv2-calendar.png" target="_blank" rel="noopener"><div class="shot__img"><img src="assets/preview-lv2-calendar.png" alt="정부지원사업 5개년 활용계획 샘플의 5개년 추진 일정" loading="lazy" width="1200" height="721"></div><figcaption><span class="tag">5개년 계획 · 그림 Ⅸ-1</span><b>5개년 추진 일정</b><span>연차별 과제 신청·수행 시점을 성능 검증, 설비·인증, 투자 준비 일정과 한 화면에서 맞춰 봅니다.</span></figcaption></a></figure>
-<figure class="shot rv" data-d="2"><a href="assets/preview-lv2-taskcard.png" target="_blank" rel="noopener"><div class="shot__img"><img src="assets/preview-lv2-taskcard.png" alt="정부지원사업 5개년 활용계획 샘플의 과제카드" loading="lazy" width="1200" height="768"></div><figcaption><span class="tag">5개년 계획 · 표 Ⅹ-1</span><b>과제카드</b><span>무엇을 개발하고 어떻게 검증할지, 누구와 함께할지, 신청 전에 무엇을 준비할지 과제마다 한 장으로 정리합니다.</span></figcaption></a></figure>
-</div>
-<div class="row rv">
-<a class="btn" href="https://www.bridgelab.co.kr/reports/" target="_blank" rel="noopener">공개 보고서 샘플 보기 <span class="arr" aria-hidden="true">↗</span><span class="visually-hidden">(새 창)</span></a>
-<a class="more" href="method/index.html#outputs">이 밖의 결과물 구성 보기</a>
-</div>
-</div>
-</section>
-
-<!-- 6. 사례 -->
-<section class="sec sec--tight" id="cases" aria-labelledby="cases-h">
-<div class="wrap">
-<div class="sec__head rv">
-<div>
-<p class="eyebrow">05 — 어떻게 이어졌나</p>
-<h2 class="h-sec" id="cases-h">분석에서 <em>후속 협의</em>로<br>이어진 사례</h2>
-</div>
-<p class="lead">고객명과 수치는 공개하지 않고 고객 유형으로 소개합니다. 각 산출물은 검토 자료이며 계약·기술이전·투자의 성사를 뜻하지 않습니다.</p>
-</div>
-<ul class="cases">
-<li class="case rv"><div class="case__who">출연연 연구단<small>2026.09 · 브릿지랩 명의</small></div><p><b>현안 → 산출물</b>보유특허 가운데 무엇을 먼저 활용할지 정리해야 했습니다. 특허를 등급화하고 기술별 활용 후보기업을 검토해 등급표와 후보기업 목록, 후속 대형사업의 당위 자료를 전달했습니다.</p><p><b>후속</b>지원사업 분야별 우선순위 정리와 연구원창업 로드맵 검토로 이어졌습니다. 후속사업 결과는 미정입니다.</p></li>
-<li class="case rv"><div class="case__who">환경 분야 딥테크 기업<small>2026.09 · 브릿지랩 명의</small></div><p><b>현안 → 산출물</b>투자 준비와 제품 고도화를 함께 추진하고 있었습니다. 투자자 후보의 분야·단계를 분석하고 제품 개선에 쓸 출연연 공공기술 후보를 검토해 보고서와 협력 협의자료를 전달했습니다.</p><p><b>후속</b>연구기관과 공동개발 방향을 협의하고 있습니다(2026.10 기준).</p></li>
-<li class="case rv"><div class="case__who">지역 미디어 기업<small>2026.09 · 브릿지랩 명의</small></div><p><b>현안 → 산출물</b>사업과 기술 단계에 맞는 정부지원사업과 준비 순서를 판단해야 했습니다. 신청 자격·수행 이력·기술 방향을 요건과 대조해 활용기회 검토보고서를 전달했습니다.</p><p><b>후속</b>우선 사업의 신청 준비 여부는 기업이 결정하며, 후속 과업은 필요 시 협의합니다.</p></li>
-</ul>
-<p class="note">대표가 이전 소속에서 참여한 업무 경험은 <a class="more" href="about/index.html#experience">브릿지랩 소개</a>에 구분하여 적었습니다.</p>
-</div>
-</section>
-
-<!-- 7. 브릿지랩 -->
-<section class="sec" id="about-summary" aria-labelledby="about-h">
-<div class="wrap who">
-<div class="rv">
-<p class="eyebrow">06 — 누가 하나</p>
-<h2 class="h-sec" id="about-h">제도·기술·기업,<br>세 현장이 <em>겹치는 지점</em>에서.</h2>
-<div class="chips">
-<div class="chip"><b>제도</b><span>국가 R&amp;D 사업관리</span></div>
-<div class="chip"><b>기술</b><span>연구단 기술사업화</span></div>
-<div class="chip"><b>기업</b><span>AC 기업 지원</span></div>
-</div>
-<p class="lead">공공 R&amp;D 사업관리, 연구단 기술사업화, 민간 AC의 기업 지원 경험을 바탕으로 과제를 검토합니다. 기업과 기술에 대한 데이터를 실무 경험으로 해석하고, 협력 주체와 실행 순서를 문서와 계획으로 정리합니다.</p>
-<p style="margin-top:26px"><a class="btn btn--ghost" href="about/index.html">대표 경력과 수행 경험 <span class="arr" aria-hidden="true">→</span></a></p>
-</div>
-<div class="who__mark rv" data-d="1" aria-hidden="true"><img src="assets/symbol.svg" alt="" width="440" height="300"></div>
-</div>
-</section>
-
-<!-- 8. 자료 -->
-<section class="sec sec--tight" id="resources" aria-labelledby="resources-h">
-<div class="wrap">
-<div class="sec__head rv">
-<div>
-<p class="eyebrow">07 — 직접 열어 보기</p>
-<h2 class="h-sec" id="resources-h">자료와 도구</h2>
-</div>
-<p class="lead">사업 구조를 파악하고, 공고와 마감을 확인하고, 검토 방식을 본 뒤 우리 과제에 적용하는 순서로 활용할 수 있습니다.</p>
-</div>
-<div class="tiles tiles--5">
-<a class="tile tile--board rv" href="board/index.html"><span class="tile__m">게시판 · 수시 갱신</span><b>동향 자료실</b><p>정책·제도, R&amp;D·기술, 투자·시장, 지원사업의 변화를 출처와 기준일을 밝혀 정리합니다.</p><span class="tile__go">자료 보기 →</span></a>
-<a class="tile rv" data-d="1" href="compass/index.html"><span class="tile__m">문서(웹) · 기준 2026.10</span><b>정부지원사업 나침반</b><p>창업·사업화·R&amp;D 지원사업의 구조를 살펴보고 검토할 사업의 방향을 잡습니다.</p><span class="tile__go">나침반 보기 →</span></a>
-<a class="tile rv" data-d="2" href="https://gov.bridgelab.co.kr/" target="_blank" rel="noopener"><span class="tile__m">도구(웹) · 공고 원문 연결</span><b>정부지원사업 모니터링</b><p>공고를 찾아보고 분야와 마감 시점을 확인합니다.</p><span class="tile__go">모니터링 열기 ↗<span class="visually-hidden">(새 창)</span></span></a>
-<a class="tile rv" data-d="3" href="https://www.bridgelab.co.kr/reports/" target="_blank" rel="noopener"><span class="tile__m">문서(PDF) · 2026.09 작성</span><b>검토 결과물 샘플</b><p>활용기회 검토보고서와 5개년 활용계획 공개 샘플에서 검토 항목과 문서 구성을 확인합니다.</p><span class="tile__go">샘플 보기 ↗<span class="visually-hidden">(새 창)</span></span></a>
-<a class="tile rv" data-d="1" href="https://blis.bridgelab.co.kr/" target="_blank" rel="noopener"><span class="tile__m">도구(웹) · 공개 서비스</span><b>BLIS 공개 서비스</b><p>공고·선정과제·투자조합 데이터를 분석해 다음 단계를 리포트로 안내합니다.</p><span class="tile__go">BLIS 바로가기 ↗<span class="visually-hidden">(새 창)</span></span></a>
-</div>
-<p class="note">사업화 인사이트·R&amp;D 전망 발행물(2026.08~09)은 <a class="more" href="mailto:yongman@bridgelab.co.kr?subject=%5B%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD%5D%20%EC%82%AC%EC%97%85%ED%99%94%20%EC%9D%B8%EC%82%AC%EC%9D%B4%ED%8A%B8%C2%B7R%26D%20%EC%A0%84%EB%A7%9D&amp;body=%EA%B8%B0%EA%B4%80%C2%B7%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%ED%9A%8C%EC%8B%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0D%0A%EC%9A%94%EC%B2%AD%20%EC%9E%90%EB%A3%8C%3A">이메일로 발행본을 요청</a>할 수 있습니다.</p>
-</div>
-</section>
-
-<!-- 9. 상담 -->
-<section class="sec dark contact" id="contact" aria-labelledby="contact-h">
+<!-- 3. 신청 방법: 어떻게 신청하나(상담 구획과 합침) -->
+<section class="sec sec--tight dark apply" id="process" aria-labelledby="process-h">
 <div class="hero__glow" aria-hidden="true"></div>
-<div class="wrap contact__grid">
-<div class="rv">
-<p class="eyebrow">08 — 시작하기</p>
-<h2 class="h-sec" id="contact-h">지금 추진하려는<br><em>과제</em>부터 알려주세요.</h2>
-<p class="lead" style="margin-top:18px">현재 상황과 목표 일정을 확인한 뒤 검토 범위와 진행 방식을 안내합니다. 고객 유형을 고르면 메일 양식이 열립니다.</p>
-<div class="mails">
-<a class="mail" href="mailto:yongman@bridgelab.co.kr?subject=%5B%ED%98%84%EC%95%88%20%EC%83%81%EB%8B%B4%5D%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85&amp;body=%EA%B8%B0%EA%B4%80%C2%B7%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%C2%B7%ED%9A%8C%EC%8B%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0D%0A%ED%98%84%EC%9E%AC%20%ED%98%84%EC%95%88%28%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B8%B0%EC%88%A0%2C%20%EC%B6%94%EC%A7%84%ED%95%A0%20%EA%B3%BC%EC%A0%9C%2C%20%EA%B2%80%ED%86%A0%20%EC%A4%91%EC%9D%B8%20%EC%A0%95%EB%B6%80%EC%82%AC%EC%97%85%C2%B7%ED%88%AC%EC%9E%90%20%EC%A4%80%EB%B9%84%20%EB%93%B1%29%3A%0D%0A%EB%AA%A9%ED%91%9C%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A"><span><small>01</small>스타트업</span><span aria-hidden="true">→</span></a>
-<a class="mail" href="mailto:yongman@bridgelab.co.kr?subject=%5B%ED%98%84%EC%95%88%20%EC%83%81%EB%8B%B4%5D%20AC%C2%B7VC%20%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EC%A7%80%EC%9B%90&amp;body=%EA%B8%B0%EA%B4%80%C2%B7%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%C2%B7%ED%9A%8C%EC%8B%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0D%0A%ED%98%84%EC%9E%AC%20%ED%98%84%EC%95%88%28%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AA%A9%EC%A0%81%2C%20%EC%A7%80%EC%9B%90%20%EB%8C%80%EC%83%81%20%EA%B8%B0%EC%97%85%20%ED%98%84%ED%99%A9%2C%20%ED%95%84%EC%9A%94%ED%95%9C%20%EC%A7%80%EC%9B%90%20%EB%93%B1%29%3A%0D%0A%EB%AA%A9%ED%91%9C%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A"><span><small>02</small>AC · VC</span><span aria-hidden="true">→</span></a>
-<a class="mail" href="mailto:yongman@bridgelab.co.kr?subject=%5B%ED%98%84%EC%95%88%20%EC%83%81%EB%8B%B4%5D%20%EB%8C%80%ED%95%99%C2%B7%EC%B6%9C%EC%97%B0%EC%97%B0%C2%B7TLO&amp;body=%EA%B8%B0%EA%B4%80%C2%B7%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%C2%B7%ED%9A%8C%EC%8B%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0D%0A%ED%98%84%EC%9E%AC%20%ED%98%84%EC%95%88%28%EB%8C%80%EC%83%81%20%EA%B8%B0%EC%88%A0%C2%B7%ED%8A%B9%ED%97%88%2C%20%ED%99%9C%EC%9A%A9%EA%B8%B0%EC%97%85%20%ED%83%90%EC%83%89%2C%20%ED%9B%84%EC%86%8D%EC%82%AC%EC%97%85%C2%B7%EC%B0%BD%EC%97%85%C2%B7%EA%B5%90%EC%9C%A1%20%EB%93%B1%29%3A%0D%0A%EB%AA%A9%ED%91%9C%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A"><span><small>03</small>대학 · 출연연 · TLO</span><span aria-hidden="true">→</span></a>
-<a class="mail" href="mailto:yongman@bridgelab.co.kr?subject=%5B%ED%98%84%EC%95%88%20%EC%83%81%EB%8B%B4%5D%20%EA%B8%B0%ED%83%80%20%EA%B8%B0%EC%97%85%C2%B7%EC%A7%80%EC%9B%90%EA%B8%B0%EA%B4%80&amp;body=%EA%B8%B0%EA%B4%80%C2%B7%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%C2%B7%ED%9A%8C%EC%8B%A0%20%EC%9D%B4%EB%A9%94%EC%9D%BC%3A%0D%0A%ED%98%84%EC%9E%AC%20%ED%98%84%EC%95%88%3A%0D%0A%EB%AA%A9%ED%91%9C%20%EC%9D%BC%EC%A0%95%3A%0D%0A%0D%0A"><span><small>04</small>기타 기업 · 지원기관</span><span aria-hidden="true">→</span></a>
+<div class="wrap apply__in">
+<div class="sec__head rv">
+<div>
+<p class="eyebrow">신청 방법</p>
+<h2 class="h-sec" id="process-h">상담 요청에서 결과물까지,<br><em>세 단계</em>로 진행합니다.</h2>
 </div>
-<p style="margin-top:22px"><a class="btn btn--ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdkcuHvkktirhzCGdS8jalukBIsEavJQl_wFnUHwMgbEs32bg/viewform" target="_blank" rel="noopener">메일 대신 폼으로 요청 <span class="arr" aria-hidden="true">↗</span><span class="visually-hidden">(새 창)</span></a></p>
+<p class="lead">지금 추진하려는 과제부터 알려 주세요.</p>
 </div>
-<div class="contact__aside rv" data-d="1">
-<div class="ask"><b>처음 알려주실 내용</b><ol><li>기관·회사명</li><li>담당자·회신 이메일</li><li>현재 현안</li><li>목표 일정</li></ol></div>
-<dl>
+<ol class="apply__steps">
+<li class="apply__step rv"><span class="apply__n">01</span><h3>상담 요청</h3><p>상담 요청 양식이나 이메일로 기관·회사명, 현재 현안, 목표 일정을 알려 주세요.</p></li>
+<li class="apply__step rv" data-d="1"><span class="apply__n">02</span><h3>검토 범위와 일정 안내</h3><p>현재 상황과 목표 일정을 확인한 뒤 검토 범위와 진행 방식을 안내합니다.</p></li>
+<li class="apply__step rv" data-d="2"><span class="apply__n">03</span><h3>진행과 결과물 전달</h3><p>후보와 근거를 검토하고, 다음 협의와 신청에 쓸 문서로 정리해 전달합니다.</p></li>
+</ol>
+<div class="apply__cta rv" id="contact">
+<a class="btn" href="contact/index.html">상담 요청 양식 열기 <span class="arr" aria-hidden="true">→</span></a>
+<dl class="apply__contacts">
 <div><dt>EMAIL</dt><dd><a href="mailto:yongman@bridgelab.co.kr">yongman@bridgelab.co.kr</a></dd></div>
 <div><dt>PHONE</dt><dd><a href="tel:01029608750">010-2960-8750</a></dd></div>
-<div><dt>OFFICE</dt><dd>대전광역시 유성구 대덕대로 582, 6층<br>(도룡동, 옥토빌딩)</dd></div>
 </dl>
-<p class="note" style="color:rgba(255,255,255,.45);margin-top:0">메일 프로그램이 열리지 않으면 위 주소로 직접 보내 주세요.</p>
+</div>
+<p class="note">검토가 진행되는 방식은 <a class="more" href="method/index.html#process">일하는 방식</a>에서 단계별로 확인할 수 있습니다.</p>
+</div>
+</section>
+
+<!-- 4. 자료실 안내: 더 알고 싶으면 -->
+<section class="sec sec--tight" id="resources" aria-labelledby="resources-h">
+<div class="wrap">
+<div class="rband__head rv">
+<div>
+<p class="eyebrow">자료실</p>
+<h2 class="h-sec" id="resources-h">더 알아보고 싶다면</h2>
+</div>
+<a class="more" href="resources/index.html">자료실 전체 보기 <span aria-hidden="true">→</span></a>
+</div>
+<div class="rlinks">
+<a class="rlink rv" id="cases" href="resources/index.html#cases"><b>사례</b><span>분석이 후속 협의로 이어진 사례와 결과물 샘플</span><i aria-hidden="true">→</i></a>
+<a class="rlink rv" id="data" data-d="1" href="data/index.html"><b>데이터 랩</b><span>지원사업 공고, 국가 R&amp;D, 투자조합 등 공개 데이터 현황</span><i aria-hidden="true">→</i></a>
+<a class="rlink rv" data-d="2" href="board/index.html"><b>동향</b><span>정책·제도, R&amp;D·기술, 투자·시장, 지원사업의 변화</span><i aria-hidden="true">→</i></a>
 </div>
 </div>
 </section>
@@ -290,13 +161,10 @@
 <li><a href="solutions/startups/index.html">스타트업</a></li>
 <li><a href="solutions/investors/index.html">AC·VC</a></li>
 <li><a href="solutions/research/index.html">대학·출연연·TLO</a></li>
-<li><a href="method/index.html">일하는 방식</a></li>
-<li><a href="board/index.html">동향 자료실</a></li>
-<li><a href="about/index.html">브릿지랩 소개</a></li>
-<li><a href="compass/index.html">정부지원사업 나침반</a></li>
-<li><a href="https://www.bridgelab.co.kr/reports/" target="_blank" rel="noopener" class="ext">공개 보고서 샘플</a></li>
-<li><a href="https://gov.bridgelab.co.kr/" target="_blank" rel="noopener" class="ext">모니터링</a></li>
-<li><a href="https://blis.bridgelab.co.kr/" target="_blank" rel="noopener" class="ext">BLIS</a></li>
+<li><a href="#process">신청 방법</a></li>
+<li><a href="resources/index.html">자료실</a></li>
+<li><a href="about/index.html">회사 소개</a></li>
+<li><a href="contact/index.html">상담 신청</a></li>
 </ul>
 </div>
 <p class="ft__copy">© 2026 BRIDGELAB</p>

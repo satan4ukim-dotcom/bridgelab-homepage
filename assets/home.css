@@ -155,3 +155,81 @@
 .tile--board b{font-size:22px}
 .tile--board:hover{background:var(--teal);border-color:var(--teal)}
 .tile--board:hover .tile__m,.tile--board:hover p{color:#fff}
+
+/* ===== 메인 간소화 · 2026.12.07 =====
+   메인은 네 구획(첫 화면·서비스·신청 방법·자료실 안내)만 둡니다.
+   위쪽의 근거·결과물·사례·자료 구획 스타일은 자료실(resources/index.html)이 그대로 씁니다. */
+
+/* 1. 첫 화면: 한 문장 소개, 보조 설명, 버튼 2개 */
+.hero--simple{padding:clamp(56px,7.5vw,108px) 0 clamp(60px,7.5vw,104px)}
+.hero--simple .hero__in{position:relative;z-index:0;max-width:940px}
+.hero--simple h1{font-size:clamp(33px,5vw,66px);line-height:1.14;margin:20px 0 24px}
+.hero--simple .eyebrow{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:0}
+.hero--simple .lead{max-width:700px;color:rgba(255,255,255,.8)}
+@media (max-width:700px){.hero--simple h1 br{display:none}}
+
+/* 2. 서비스: 고객 유형 3장 */
+.card--brief{gap:12px}
+.card--brief h3{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.025em}
+.card__rows{flex:1;display:flex;flex-direction:column;gap:14px;margin:6px 0 8px}
+.card__rows>div{display:grid;gap:3px}
+.card__rows dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--teal-ink)}
+.card__rows dd{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.card__rows .out{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.card__rows .out dd{color:var(--ink);font-weight:700}
+.card--brief .card__cta{margin-top:auto;padding-top:4px}
+
+/* 3. 신청 방법: 3단계와 상담 요청(바닥 상담 구획과 합침) */
+.apply{position:relative;overflow:hidden}
+.apply .hero__glow{inset:auto auto -55% -12%;width:50vw}
+.apply__in{position:relative}
+.apply__steps{display:grid;gap:14px}
+@media (min-width:860px){.apply__steps{grid-template-columns:repeat(3,1fr)}}
+.apply__step{padding:26px 24px 24px;border:1px solid var(--line-dark);border-radius:var(--r);background:rgba(255,255,255,.05)}
+.apply__n{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--lime)}
+.apply__step h3{font-size:21px;letter-spacing:-.02em;margin:10px 0 8px}
+.apply__step p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.74)}
+.apply__cta{display:grid;gap:22px;margin-top:clamp(28px,3.5vw,44px);padding:clamp(22px,3vw,30px) clamp(20px,3vw,32px);border-radius:var(--r);background:rgba(255,255,255,.07);border:1px solid var(--line-dark);justify-items:start}
+@media (min-width:900px){.apply__cta{grid-template-columns:auto 1fr;align-items:center;gap:48px}}
+.apply__contacts{display:flex;flex-wrap:wrap;gap:14px 44px}
+.apply__contacts dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-bottom:2px}
+.apply__contacts dd{margin:0;font-size:17px;font-weight:600}
+.apply__contacts a:hover{color:var(--lime)}
+.apply .note{color:rgba(255,255,255,.55);margin-top:22px}
+
+/* 4. 자료실 안내: 링크 3개짜리 띠 */
+.rband__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(22px,3vw,32px)}
+.rband__head .h-sec{font-size:clamp(26px,3.2vw,40px)}
+.rlinks{display:grid;gap:12px}
+@media (min-width:760px){.rlinks{grid-template-columns:repeat(3,1fr)}}
+.rlink{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:22px 24px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s}
+.rlink:hover{transform:translateY(-4px);box-shadow:0 24px 48px -26px rgba(11,29,58,.35);background:var(--ink);color:#fff}
+.rlink b{font-size:19px;letter-spacing:-.02em}
+.rlink span{grid-column:1;font-size:14px;line-height:1.55;color:var(--muted)}
+.rlink:hover span{color:rgba(255,255,255,.72)}
+.rlink i{grid-column:2;grid-row:1/span 2;font-style:normal;font-weight:700;font-size:20px;color:var(--teal)}
+.rlink:hover i{color:var(--lime)}
+
+/* ===== 자료실(resources/index.html) · 2026.12.07 ===== */
+.crumb{padding:18px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.crumb ol{display:flex;flex-wrap:wrap;gap:4px 0;color:var(--muted)}
+.crumb li+li::before{content:"\203A";margin:0 8px;color:var(--muted-2)}
+.rs-jump{display:grid;gap:10px;margin-top:clamp(28px,4vw,44px)}
+@media (min-width:640px){.rs-jump{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.rs-jump{grid-template-columns:repeat(4,1fr)}}
+.rs-jump a{display:flex;flex-direction:column;gap:5px;padding:18px 20px;border:1px solid var(--line-dark);border-radius:14px;background:rgba(255,255,255,.05);transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.rs-jump a:hover{background:rgba(255,255,255,.1);border-color:rgba(166,217,106,.6);transform:translateY(-3px)}
+.rs-jump small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--lime)}
+.rs-jump b{font-size:17.5px;letter-spacing:-.01em}
+.rs-jump span{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.66)}
+body[data-page="resources"] .sec{padding:clamp(48px,6vw,84px) 0}
+body[data-page="resources"] main>.sec+.sec:not(.dark){border-top:1px solid var(--line)}
+body[data-page="resources"] .h-sec{font-size:clamp(26px,3.2vw,40px)}
+body[data-page="resources"] .sec__head{margin-bottom:clamp(24px,3vw,36px)}
+.live.dark{background:var(--ink);margin:0 0 16px}
+@media (min-width:1040px){.tiles--3{grid-template-columns:repeat(3,1fr)}}
+.tiles--3 .tile{min-height:170px}
+.rs-sub{margin-top:clamp(40px,5vw,64px)}
+.rs-sub__h{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+.rs-sub__p{color:var(--muted);font-size:16px;line-height:1.7;max-width:760px;margin-bottom:clamp(20px,2.5vw,28px)}
+.dark .note .more{color:#fff}
