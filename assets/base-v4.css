@@ -5,12 +5,12 @@
 :root{
   --ink:#0B1D3A;        /* 심볼의 짙은 남색: 어두운 면·제목 */
   --ink-2:#13284D;
-  --paper:#F4F1EA;      /* 따뜻한 종이색 바탕 */
-  --paper-2:#EAE6DB;
+  --paper:#FFFFFF;      /* v5: 흰 바탕 */
+  --paper-2:#EEF3F5;
   --white:#FFFFFF;
   --muted:#5B6473;
   --muted-2:#8B93A1;
-  --line:#D9D4C7;
+  --line:#D6DDE3;
   --line-dark:rgba(255,255,255,.14);
   --teal:#00A6A6;       /* 심볼의 청록: 포인트 */
   --teal-ink:#007A7A;   /* 작은 글자용 청록(대비 확보) */
@@ -43,7 +43,7 @@ strong,b{font-weight:700}
 .skip:focus{transform:none}
 
 /* ===== 헤더 ===== */
-.hd{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(244,241,234,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hd{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .hd__in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:15px;color:var(--ink)}
 .brand img{width:36px;height:25px}

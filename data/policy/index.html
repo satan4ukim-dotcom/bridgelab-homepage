@@ -1,28 +1,31 @@
 <!doctype html>
-<!-- 이 파일은 build/make_pages.py가 build/pages/의 원고로 만든 것입니다. 내용을 고칠 때는 원고를 고친 뒤 다시 생성합니다. -->
+<!-- build/build_pages.py가 만든 파일입니다. 고칠 때는 그 파일을 고친 뒤 다시 실행합니다. -->
 <html lang="ko" class="no-js" data-root="../../">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>정책 문서와 국가통계 | 브릿지랩</title>
-<meta name="description" content="부처 발간물과 보도자료, 국회 발간 자료의 축적 현황, 2027년 정부 R&amp;D 예산안, 창업·기업·연구개발 분야의 주요 국가통계를 출처와 기준 시점과 함께 보여 드립니다.">
+<title>국가통계와 예산 | 브릿지랩</title>
+<meta name="description" content="업종별 신생기업 생존율과 창업·연구개발 분야의 국가통계, 2027년 확정 예산을 출처와 함께 제공합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="브릿지랩 (Bridgelab)">
-<meta property="og:title" content="정책 문서와 국가통계 | 브릿지랩">
-<meta property="og:description" content="부처 발간물과 보도자료, 국회 발간 자료의 축적 현황, 2027년 정부 R&amp;D 예산안, 창업·기업·연구개발 분야의 주요 국가통계를 출처와 기준 시점과 함께 보여 드립니다.">
+<meta property="og:title" content="국가통계와 예산 | 브릿지랩">
+<meta property="og:description" content="업종별 신생기업 생존율과 창업·연구개발 분야의 국가통계, 2027년 확정 예산을 출처와 함께 제공합니다.">
 <meta property="og:url" content="https://www.bridgelab.co.kr/data/policy/">
+<meta property="og:image" content="https://www.bridgelab.co.kr/assets/img/share.png">
 <link rel="canonical" href="https://www.bridgelab.co.kr/data/policy/">
 <link rel="icon" href="../../assets/symbol.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0B1D3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../assets/base-v4.css">
-<link rel="stylesheet" href="../../assets/site-v4.css">
-<link rel="stylesheet" href="../../assets/datalab.css">
+<link rel="stylesheet" href="../../assets/v5.css">
+<link rel="stylesheet" href="../../assets/v5p.css">
 <script src="../../assets/home.js"></script>
-<script src="../../assets/datalab.js" defer></script>
+<script src="../../assets/v5.js" defer></script>
+<script src="../../assets/v5d.js" defer></script>
+<script src="../../assets/v5p.js" defer></script>
 </head>
-<body data-page="policy">
+<body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd">
 <div class="wrap hd__in">
@@ -30,111 +33,37 @@
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
 <nav class="nav" id="site-nav" aria-label="주 메뉴">
 <ul>
-<li><a href="../../index.html#customers">서비스</a></li>
-<li><a href="../../index.html#process">신청 방법</a></li>
-<li><a href="../../resources/index.html" aria-current="true">자료실</a></li>
-<li><a href="../../about/index.html">회사 소개</a></li>
+<li><a href="../../policy/index.html">정책동향</a></li>
+<li><a href="../../programs/index.html">정부지원사업</a></li>
+<li><a href="../../funds/index.html">투자조합</a></li>
+<li><a href="../../bm/index.html">BM 설계 및 피보팅</a></li>
+<li><a href="../../partnership/index.html">기술사업화 협력 설계</a></li>
 <li><a class="cta" href="../../contact/index.html">상담 신청</a></li>
 </ul>
 </nav>
 </div>
 </header>
-<nav class="dl-nav" aria-label="데이터 랩 메뉴"><div class="wrap"><ul><li><a href="../../data/index.html">개요</a></li><li><a href="../../data/programs/index.html">지원사업 공고</a></li><li><a href="../../data/rnd/index.html">국가 R&amp;D</a></li><li><a href="../../data/keywords/index.html">기술 키워드</a></li><li><a href="../../data/funds/index.html">투자조합</a></li><li><a href="../../data/policy/index.html" aria-current="page">정책·통계</a></li></ul></div></nav>
+
 <main id="main" tabindex="-1">
-<section class="dl-hero" aria-labelledby="po-h">
-<div class="dl-hero__glow" aria-hidden="true"></div>
-<div class="wrap">
-<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../../index.html">홈</a></li><li><a href="../../resources/index.html">자료실</a></li><li><a href="../../data/index.html">데이터 랩</a></li><li aria-current="page">정책·통계</li></ol></nav>
-<p class="eyebrow">POLICY &amp; STATISTICS</p>
-<h1 id="po-h">정책이 가리키는 방향,<br><em>통계가 말하는 규모</em></h1>
-<p class="lead">과제의 필요성과 시장성을 쓸 때 근거가 되는 정책 문서와 국가통계입니다. 원문을 축적해 두고 필요한 문장과 수치를 출처와 함께 인용합니다.</p>
-<div class="kpis">
-<div class="kpi"><div class="kpi__l">정책 발간물</div><div class="kpi__v"><span data-k="archive.total">1,496</span><small>건</small></div><div class="kpi__n">부처·기관이 낸 연구보고서, 동향분석, 정책보고서입니다.</div></div>
-<div class="kpi"><div class="kpi__l">보도자료·예산 문서</div><div class="kpi__v"><span data-k="press.total">3,130</span><small>건</small></div><div class="kpi__n">부처·위원회·지방자치단체의 발표 자료입니다.</div></div>
-<div class="kpi"><div class="kpi__l">국회 발간 자료</div><div class="kpi__v"><span data-k="assembly.total">2,315</span><small>건</small></div><div class="kpi__n">입법조사처, 예산정책처 등의 보고서입니다.</div></div>
-<div class="kpi"><div class="kpi__l">국가통계</div><div class="kpi__v">30<small>종</small></div><div class="kpi__n">창업·기업·연구개발 분야 통계표입니다.</div></div>
-</div>
-<p class="asof">집계일 <span data-k="built_at">2026.12.14</span> · 문서 수집 기준 <span data-k="as_of">2026.12.09</span></p>
-</div>
-</section>
-
-<section class="dl-sec" data-budget-sec aria-labelledby="po-bud-h">
-<div class="wrap">
-<p class="eyebrow">01 — 예산</p>
-<h2 class="h-sec" id="po-bud-h">2027년 <em>예산안</em>에서 본 방향</h2>
-<p class="dl-sec__lead">정부가 발표한 예산안의 주요 수치입니다. 국회 심의를 거치며 달라질 수 있으므로 확정 수치는 원문에서 확인해 주세요.</p>
-<div class="kpis kpis--3" id="po-budget"></div>
-<p class="note">예산 편성의 세부 내용과 창업 지원 예산 분석은 <a class="more" href="../../board/index.html">동향 자료실</a>에 정리해 두었습니다.</p>
-</div>
-</section>
-
-<section class="dl-sec" aria-labelledby="po-kosis-h">
-<div class="wrap">
-<p class="eyebrow">02 — 국가통계</p>
-<h2 class="h-sec" id="po-kosis-h">기업과 연구개발의 <em>규모</em></h2>
-<p class="dl-sec__lead">국가통계포털(KOSIS)에서 인용한 주요 수치입니다. 조사 통계는 공표까지 1~2년이 걸리므로 기준 연도를 함께 적었습니다.</p>
-<div class="scards" id="po-kosis"></div>
-<p class="note">출처: 국가통계포털(KOSIS). 통계표마다 작성 기관과 통계표 이름을 카드 아래에 적었습니다. 선 그래프는 최근 10개 시점의 흐름입니다.</p>
-</div>
-</section>
-
-<section class="dl-sec" aria-labelledby="po-arc-h">
-<div class="wrap">
-<p class="eyebrow">03 — 정책 발간물</p>
-<h2 class="h-sec" id="po-arc-h">부처가 낸 <em>보고서와 동향 자료</em></h2>
-<p class="dl-sec__lead">대한민국 정책브리핑에 등록된 전문자료를 <span data-k="archive.from" data-f="raw">2023.01</span>부터 <span data-k="archive.to" data-f="raw">2026.12</span>까지 수집했습니다.</p>
-<div class="grid3">
-<div class="panel rv"><h3 class="panel__h">발간 연도별 문서 수</h3><p class="panel__s">등록일 기준입니다.</p><div class="panel__b" id="po-year" data-chart></div></div>
-<div class="panel rv" data-d="1"><h3 class="panel__h">문서 유형</h3><p class="panel__s">상위 8개 유형입니다.</p><div class="panel__b" id="po-type" data-chart></div></div>
-<div class="panel rv" data-d="2"><h3 class="panel__h">발간 기관 상위</h3><p class="panel__s">상위 10개 기관입니다.</p><div class="panel__b" id="po-pub" data-chart></div></div>
-</div>
-<h3 class="subh">과학기술·산업·창업 분야 최근 발간물</h3>
-<ul class="dlist" id="po-recent"></ul>
-<p class="note">출처: 대한민국 정책브리핑(korea.kr) 전문자료. 제목을 누르면 원문 안내 화면이 새 창으로 열립니다.</p>
-</div>
-</section>
-
-<section class="dl-sec" aria-labelledby="po-press-h">
-<div class="wrap">
-<p class="eyebrow">04 — 보도자료와 국회 자료</p>
-<h2 class="h-sec" id="po-press-h">발표와 심의의 <em>기록</em></h2>
-<p class="dl-sec__lead">부처·기관의 보도자료와 예산 문서, 국회가 발간한 정책연구 자료를 모아 두고 과제 기획의 근거로 씁니다.</p>
-<div class="grid2">
-<div class="panel rv"><h3 class="panel__h">보도자료·예산 문서의 발표 기관</h3><p class="panel__s">상위 8개 기관입니다.</p><div class="panel__b" id="po-org" data-chart></div><p class="panel__f"><b>출처</b> 부처·위원회·지방자치단체·국회예산정책처의 공개 발표 자료 · 기준 <span data-k="as_of">2026.12.09</span></p></div>
-<div class="panel rv" data-d="1"><h3 class="panel__h">국회 발간 자료의 발간 기관</h3><p class="panel__s"><span data-k="assembly.from" data-f="raw">2023.08</span>부터 <span data-k="assembly.to" data-f="raw">2026.12</span>까지입니다.</p><div class="panel__b" id="po-asm" data-chart></div><p class="panel__f"><b>출처</b> 국회 정책참고자료의 공개 목록</p></div>
-</div>
-</div>
-</section>
-
-<section class="use" aria-labelledby="po-use-h">
-<div class="use__glow" aria-hidden="true"></div>
-<div class="wrap">
-<div>
-<p class="eyebrow">이 데이터를 이렇게 씁니다</p>
-<h2 id="po-use-h">근거가 있는 문장으로<br><em>과제의 필요성</em>을 씁니다.</h2>
-<p>사업계획서의 필요성과 시장성은 정책 원문과 통계에서 나와야 설득력이 있습니다. 브릿지랩은 기관명과 문서명, 발간일이 분명한 근거를 찾아 과제의 논리와 연결합니다.</p>
-<div class="btns"><a class="btn" href="../../contact/index.html?topic=policy">과제 기획 상담 <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="../../board/index.html">동향 자료실 보기</a></div>
-</div>
-<ul class="use__list">
-<li><b>정책 동향과 정책 부합성</b>과제 주제와 맞닿은 정책 방향을 원문 인용으로 정리</li>
-<li><b>시장·산업 통계 근거</b>국가통계로 뒷받침한 시장 규모와 기업 현황</li>
-<li><b>동향 자료 발행</b>예산·제도 변화의 요점을 출처와 기준일을 밝혀 정리</li>
-</ul>
-</div>
-</section>
+<section class="ph"><div class="wrap ph__in"><div><h1>국가통계와 예산</h1></div><p>사업의 필요성과 시장성을 설명할 때 근거로 쓰는 통계와 예산입니다. 원문을 함께 확인하고 인용하십시오.</p></div></section><nav class="sib" aria-label="데이터 랩 화면"><div class="wrap"><ul><li><a href="../../data/index.html">데이터 랩</a></li><li><a href="../../data/programs/index.html">공고 접수 기간</a></li><li><a href="../../data/rnd/index.html">국가 연구개발 과제</a></li><li><a href="../../data/keywords/index.html">기술 키워드 동향</a></li><li><a href="../../data/funds/index.html">투자조합 결성 추이</a></li><li><a href="../../data/policy/index.html" aria-current=page>국가통계와 예산</a></li></ul></div></nav><section class="plw"><div class="wrap"><figure class="pl" data-plate="d-policy">
+<div class="pl__h"><div><h2>업종별 창업기업의 1~7년 생존율</h2><p>줄마다 오른쪽 끝이 1년 생존율이고 왼쪽으로 갈수록 창업한 지 오래된 기업입니다. 2024년에는 창업기업의 <strong>36.5%</strong>가 5년 뒤에도 사업을 유지했습니다.</p></div><ul class="lg"><li><i style="--c:#9DB2C9"></i>1년</li><li><i style="--c:#0B1D3A"></i>2~4년, 6~7년</li><li><i style="--c:#00A6A6"></i>5년</li></ul></div>
+<div class="pl__ctl"><label>조사 연도<select name="y"><option value="0">2016년</option><option value="1">2017년</option><option value="2">2018년</option><option value="3">2019년</option><option value="4">2020년</option><option value="5">2021년</option><option value="6">2022년</option><option value="7">2023년</option><option value="8" selected>2024년</option></select></label></div>
+<div class="pl__area"><canvas role="img" aria-label="업종마다 신생기업의 1년부터 7년까지 생존율을 획으로 표시한 도해입니다."></canvas><svg aria-hidden="true" width="100%"></svg><div class="pl__btns"></div><div class="pl__tip" hidden></div>
+<noscript><img src="../../assets/img/p_d-policy.png" alt="업종마다 신생기업의 1년부터 7년까지 생존율을 획으로 표시한 도해입니다." width="1144" height="542"></noscript></div>
+<figcaption>자료: 국가데이터처 「산업별 신생기업 생존율」, 국가통계포털(KOSIS). 세로 청록 선은 모든 업종의 5년 생존율입니다. 연차마다 창업한 해가 다른 기업을 조사하므로 연차가 늘어도 생존율이 높아지는 업종이 있습니다.</figcaption></figure><details class="nums"><summary>도해에 쓴 수치를 표로 보기</summary><div class="tw"><table class="tbl"><thead><tr><th scope="col">업종(2024년, %)</th><th scope="col">1년</th><th scope="col">2년</th><th scope="col">3년</th><th scope="col">4년</th><th scope="col">5년</th><th scope="col">6년</th><th scope="col">7년</th></tr></thead><tbody><tr><th scope="row">모든 업종</th><td>63.9</td><td>53.5</td><td>46.5</td><td>40.2</td><td>36.5</td><td>32.8</td><td>28.5</td></tr><tr><th scope="row">전기·가스·증기</th><td>87.5</td><td>83.9</td><td>83.6</td><td>81.4</td><td>78.3</td><td>77.1</td><td>73.2</td></tr><tr><th scope="row">보건·사회복지 서비스업</th><td>87.1</td><td>78.4</td><td>73.9</td><td>69.1</td><td>64.0</td><td>60.3</td><td>53.5</td></tr><tr><th scope="row">수도·하수·폐기물</th><td>74.5</td><td>66.6</td><td>60.3</td><td>56.6</td><td>46.4</td><td>50.5</td><td>40.9</td></tr><tr><th scope="row">제조업</th><td>69.9</td><td>59.8</td><td>52.9</td><td>46.7</td><td>44.9</td><td>42.1</td><td>38.8</td></tr><tr><th scope="row">운수·창고업</th><td>70.3</td><td>63.4</td><td>57.3</td><td>50.5</td><td>44.5</td><td>43.4</td><td>35.7</td></tr><tr><th scope="row">건설업</th><td>67.4</td><td>56.7</td><td>50.9</td><td>45.9</td><td>42.0</td><td>37.3</td><td>32.5</td></tr><tr><th scope="row">전문·과학·기술 서비스업</th><td>64.9</td><td>55.0</td><td>48.4</td><td>44.7</td><td>41.5</td><td>38.0</td><td>33.5</td></tr><tr><th scope="row">정보통신업</th><td>64.0</td><td>51.7</td><td>45.0</td><td>42.8</td><td>39.4</td><td>34.8</td><td>30.1</td></tr><tr><th scope="row">협회·수리·개인 서비스업</th><td>68.5</td><td>58.3</td><td>50.2</td><td>44.0</td><td>38.9</td><td>34.7</td><td>30.6</td></tr><tr><th scope="row">부동산업</th><td>64.6</td><td>57.5</td><td>51.0</td><td>41.5</td><td>38.0</td><td>36.8</td><td>34.7</td></tr><tr><th scope="row">교육서비스업</th><td>67.5</td><td>53.6</td><td>46.1</td><td>39.2</td><td>34.8</td><td>31.2</td><td>26.1</td></tr><tr><th scope="row">도매·소매업</th><td>54.1</td><td>43.3</td><td>37.3</td><td>34.0</td><td>32.2</td><td>28.5</td><td>24.7</td></tr><tr><th scope="row">사업시설·사업지원·임대</th><td>60.4</td><td>50.8</td><td>41.8</td><td>35.7</td><td>31.3</td><td>27.2</td><td>23.6</td></tr><tr><th scope="row">예술·스포츠·여가</th><td>67.5</td><td>55.2</td><td>44.5</td><td>35.7</td><td>30.1</td><td>22.8</td><td>17.5</td></tr><tr><th scope="row">농업·임업·어업</th><td>57.7</td><td>43.1</td><td>39.9</td><td>34.0</td><td>30.0</td><td>26.5</td><td>22.3</td></tr><tr><th scope="row">숙박·음식점업</th><td>67.2</td><td>50.5</td><td>39.6</td><td>32.3</td><td>27.8</td><td>23.0</td><td>18.9</td></tr><tr><th scope="row">금융·보험업</th><td>60.1</td><td>45.7</td><td>33.5</td><td>29.3</td><td>24.8</td><td>23.6</td><td>18.5</td></tr><tr><th scope="row">광업</th><td>57.3</td><td>41.5</td><td>33.5</td><td>22.7</td><td>20.1</td><td>17.1</td><td>17.8</td></tr></tbody></table></div></details></div></section><section class="sect"><div class="wrap cols"><div><div class="sect__head"><h2>2027년 확정 예산</h2><span class=basis>단위: 원, 2026.12.02 국회 의결</span></div><div class="tw"><table class="tbl tbl--s"><thead><tr><th scope="col">구분</th><th scope="col" class="r num">2026년</th><th scope="col" class="r num">2027년</th><th scope="col">변화</th><th scope="col" class="num">발표 자료</th></tr></thead><tbody><tr><th scope="row">정부 연구개발 예산</th><td class="r num" data-h="2026년">35.5조</td><td class="r num" data-h="2027년">39.4조</td><td data-h="변화">11.0% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792284" target="_blank" rel="noopener">2026.12.03</a></td></tr><tr><th scope="row">과학기술정보통신부<small>2026년 추가경정예산과 비교</small></th><td class="r num" data-h="2026년"></td><td class="r num" data-h="2027년">29조 7,290억</td><td data-h="변화">24.8% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792280" target="_blank" rel="noopener">2026.12.03</a></td></tr><tr><th scope="row">중소벤처기업부</th><td class="r num" data-h="2026년">16조 5,233억</td><td class="r num" data-h="2027년">18조 2,869억</td><td data-h="변화">10.7% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792236" target="_blank" rel="noopener">2026.12.03</a></td></tr><tr><th scope="row">산업통상부</th><td class="r num" data-h="2026년">9조 4,342억</td><td class="r num" data-h="2027년">13조 4,281억</td><td data-h="변화">42.3% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792061" target="_blank" rel="noopener">2026.12.03</a></td></tr><tr><th scope="row">우주항공청</th><td class="r num" data-h="2026년">1조 1,201억</td><td class="r num" data-h="2027년">1조 6,251억</td><td data-h="변화">45.1% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792213" target="_blank" rel="noopener">2026.12.03</a></td></tr><tr><th scope="row">지식재산처</th><td class="r num" data-h="2026년">6,308억</td><td class="r num" data-h="2027년">7,084억</td><td data-h="변화">12.3% 증가</td><td class="num" data-h="발표 자료"><a class="link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792345" target="_blank" rel="noopener">2026.12.04</a></td></tr></tbody></table></div><p class="foot-note">정부 연구개발 예산에는 여러 부처의 연구개발 사업이 들어 있으므로 부처별 예산과 더하지 않습니다. 빈칸은 발표 자료에 금액이 없는 항목입니다.</p><div class="sect__head"><h2>사업계획서에 자주 인용하는 국가통계</h2><span class=basis>획 1개 = 1년</span></div><div class="tw"><table class="tbl tbl--s"><thead><tr><th scope="col">지표</th><th scope="col" class="st">추이</th><th scope="col" class="r num">값</th><th scope="col" class="num">기준</th><th scope="col">변화</th></tr></thead><tbody><tr><th scope="row">활동기업 수<small>국가데이터처, 산업별 기업수(활동/신생/소멸)</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="6.5" width="6" height="19.5"/><rect x="10" y="5.5" width="6" height="20.5"/><rect x="20" y="4.9" width="6" height="21.1"/><rect x="30" y="3.9" width="6" height="22.1"/><rect x="40" y="2.9" width="6" height="23.1"/><rect x="50" y="2.1" width="6" height="23.9"/><rect x="60" y="1.3" width="6" height="24.7"/><rect x="70" y="0.7" width="6" height="25.3"/><rect x="80" y="0.4" width="6" height="25.6"/><rect x="90" y="0.0" width="6" height="26.0"/></svg></td><td class="r num" data-h="값">7,748,044개</td><td class="num" data-h="기준">2025년</td><td data-h="변화">2016년보다 33.1% 증가</td></tr><tr><th scope="row">신생기업 수<small>국가데이터처, 산업별 기업수(활동/신생/소멸)</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="4.5" width="6" height="21.5"/><rect x="10" y="3.6" width="6" height="22.4"/><rect x="20" y="3.4" width="6" height="22.6"/><rect x="30" y="1.5" width="6" height="24.5"/><rect x="40" y="0.0" width="6" height="26.0"/><rect x="50" y="0.9" width="6" height="25.1"/><rect x="60" y="1.7" width="6" height="24.3"/><rect x="70" y="2.7" width="6" height="23.3"/><rect x="80" y="3.6" width="6" height="22.4"/><rect x="90" y="3.9" width="6" height="22.1"/></svg></td><td class="r num" data-h="값">908,468개</td><td class="num" data-h="기준">2025년</td><td data-h="변화">2016년보다 2.7% 증가</td></tr><tr><th scope="row">신생률<small>국가데이터처, 산업별 기업수(활동/신생/소멸)</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="0.7" width="6" height="25.3"/><rect x="10" y="0.8" width="6" height="25.2"/><rect x="20" y="1.5" width="6" height="24.5"/><rect x="30" y="0.5" width="6" height="25.5"/><rect x="40" y="0.0" width="6" height="26.0"/><rect x="50" y="1.8" width="6" height="24.2"/><rect x="60" y="3.3" width="6" height="22.7"/><rect x="70" y="4.8" width="6" height="21.2"/><rect x="80" y="5.8" width="6" height="20.2"/><rect x="90" y="6.5" width="6" height="19.5"/></svg></td><td class="r num" data-h="값">11.7%</td><td class="num" data-h="기준">2025년</td><td data-h="변화">2016년보다 3.5%p 하락</td></tr><tr><th scope="row">신생기업 1년 생존율<small>국가데이터처, 산업별 신생기업 생존율</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="1.0" width="6" height="25.0"/><rect x="10" y="0.0" width="6" height="26.0"/><rect x="20" y="0.1" width="6" height="25.9"/><rect x="30" y="0.6" width="6" height="25.4"/><rect x="40" y="0.2" width="6" height="25.8"/><rect x="50" y="0.2" width="6" height="25.8"/><rect x="60" y="0.4" width="6" height="25.6"/><rect x="70" y="0.1" width="6" height="25.9"/><rect x="80" y="0.3" width="6" height="25.7"/><rect x="90" y="0.5" width="6" height="25.5"/></svg></td><td class="r num" data-h="값">63.9%</td><td class="num" data-h="기준">2024년</td><td data-h="변화">2015년보다 1.3%p 상승</td></tr><tr><th scope="row">신생기업 5년 생존율<small>국가데이터처, 산업별 신생기업 생존율</small></th><td class="st" data-h="추이"><svg viewBox="0 0 86 26" style="max-width:86px;height:26px" aria-hidden="true"><rect x="0" y="5.6" width="6" height="20.4"/><rect x="10" y="5.1" width="6" height="20.9"/><rect x="20" y="3.8" width="6" height="22.2"/><rect x="30" y="3.2" width="6" height="22.8"/><rect x="40" y="1.9" width="6" height="24.1"/><rect x="50" y="1.6" width="6" height="24.4"/><rect x="60" y="1.2" width="6" height="24.8"/><rect x="70" y="0.1" width="6" height="25.9"/><rect x="80" y="0.0" width="6" height="26.0"/></svg></td><td class="r num" data-h="값">36.5%</td><td class="num" data-h="기준">2024년</td><td data-h="변화">2016년보다 7.9%p 상승</td></tr><tr><th scope="row">창업기업 수<small>중소벤처기업부, 지역별 · 업종별 창업기업수</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="5.2" width="6" height="20.8"/><rect x="10" y="4.0" width="6" height="22.0"/><rect x="20" y="2.5" width="6" height="23.5"/><rect x="30" y="3.5" width="6" height="22.5"/><rect x="40" y="0.0" width="6" height="26.0"/><rect x="50" y="1.2" width="6" height="24.8"/><rect x="60" y="2.9" width="6" height="23.1"/><rect x="70" y="4.3" width="6" height="21.7"/><rect x="80" y="5.3" width="6" height="20.7"/><rect x="90" y="6.1" width="6" height="19.9"/></svg></td><td class="r num" data-h="값">1,135,561개</td><td class="num" data-h="기준">2025년</td><td data-h="변화">2016년보다 4.6% 감소</td></tr><tr><th scope="row">연구개발비 총계<small>과학기술정보통신부, 연구수행주체별 연구개발비</small></th><td class="st" data-h="추이"><svg viewBox="0 0 96 26" style="max-width:96px;height:26px" aria-hidden="true"><rect x="0" y="12.9" width="6" height="13.1"/><rect x="10" y="12.2" width="6" height="13.8"/><rect x="20" y="10.4" width="6" height="15.6"/><rect x="30" y="9.0" width="6" height="17.0"/><rect x="40" y="8.3" width="6" height="17.7"/><rect x="50" y="7.5" width="6" height="18.5"/><rect x="60" y="5.7" width="6" height="20.3"/><rect x="70" y="3.7" width="6" height="22.3"/><rect x="80" y="2.4" width="6" height="23.6"/><rect x="90" y="0.0" width="6" height="26.0"/></svg></td><td class="r num" data-h="값">131.0조 원</td><td class="num" data-h="기준">2024년</td><td data-h="변화">2015년보다 98.7% 증가</td></tr></tbody></table></div><p class="foot-note">국가통계포털(KOSIS)에서 인용했습니다. 조사 통계는 공표까지 1~2년이 걸리므로 인용할 때 기준 연도를 함께 적으시기 바랍니다.</p><div class="sect__head"><h2>최근 나온 정책 발간물</h2><span class=basis>2026.12.20 기준</span></div><div class="feed"><a href="https://www.korea.kr/archive/expDocView.do?docId=41992" target="_blank" rel="noopener"><time>2026.12.08</time><b>AI 관련 발명 해외 특허출원 안내서</b><span>지식재산처</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41960" target="_blank" rel="noopener"><time>2026.11.19</time><b>원스톱 대응을 위한 기술보호 통합 가이드라인</b><span>지식재산처</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41939" target="_blank" rel="noopener"><time>2026.11.06</time><b>에이전틱 AI 제로트러스트 안내서</b><span>과학기술정보통신부</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41950" target="_blank" rel="noopener"><time>2026.11.02</time><b>주요 심사쟁점별 판단기준 제공을 위한 반도체ㆍ디스플레이 분야 특허 판결 사례집</b><span>지식재산처</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41915" target="_blank" rel="noopener"><time>2026.10.16</time><b>국가연구개발사업 보안등급 분류 가이드라인</b><span>과학기술정보통신부</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41908" target="_blank" rel="noopener"><time>2026.10.15</time><b>2026년 10월 월간 재정동향</b><span>기획예산처</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41899" target="_blank" rel="noopener"><time>2026.09.20</time><b>국가연구개발 AI 연구윤리 가이드</b><span>과학기술정보통신부</span></a><a href="https://www.korea.kr/archive/expDocView.do?docId=41865" target="_blank" rel="noopener"><time>2026.09.11</time><b>2026년 9월 월간 재정동향</b><span>기획예산처</span></a></div><div class="more-row"><a class="btn-line" href="../../policy/list/index.html">정책동향 전체 목록 보기</a></div></div><aside class="svc" aria-label="브릿지랩 서비스"><h2>브릿지랩 서비스</h2>
+<ul><li><a href="../../contact/index.html?service=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%AA%A8%EB%8D%B8%20%EC%A0%84%EB%9E%B5%EB%B3%B4%EA%B3%A0%EC%84%9C"><b>비즈니스모델 전략보고서</b><span>사업모델 대안을 비교하고 선택 근거와 단계별 실행계획을 제시합니다.</span></a></li><li><a href="../../contact/index.html?service=%EB%A7%A4%EC%B9%AD%20%EC%84%9C%EB%B9%84%EC%8A%A4"><b>매칭 서비스</b><span>정책동향, 정부지원사업, 투자조합을 기업에 맞춰 문서 한 건으로 정리합니다.</span></a></li></ul>
+<a class="svc__f" href="https://blis.bridgelab.co.kr/products" target="_blank" rel="noopener">BLIS에서 선택하고 신청하기</a></aside></div></section>
 </main>
 
 <footer class="ft">
 <div class="wrap ft__in">
 <div>
-<p>브릿지랩 · 대표 김용만 · 대전광역시 유성구 대덕대로 582, 6층(도룡동, 옥토빌딩)</p>
+<p>브릿지랩 · 대표 김용만 · 사업자등록번호 888-24-02248<br>본사 대전광역시 서구 둔산로137번길 21, 8층 8162호(둔산동, 대승빌딩)<br>연구실 대전광역시 유성구 대덕대로 582, 6층(도룡동, 옥토빌딩)</p>
 <ul>
-<li><a href="../../solutions/startups/index.html">스타트업</a></li>
-<li><a href="../../solutions/investors/index.html">AC·VC</a></li>
-<li><a href="../../solutions/research/index.html">대학·출연연·TLO</a></li>
-<li><a href="../../index.html#process">신청 방법</a></li>
-<li><a href="../../resources/index.html">자료실</a></li>
-<li><a href="../../about/index.html">회사 소개</a></li>
+<li><a href="../../partners/index.html">협력기업·기관</a></li>
+<li><a href="../../about/index.html">브릿지랩 소개</a></li>
+<li><a href="../../board/index.html">인사이트</a></li>
+<li><a href="../../data/index.html">데이터 랩</a></li>
 <li><a href="../../contact/index.html">상담 신청</a></li>
 </ul>
 </div>

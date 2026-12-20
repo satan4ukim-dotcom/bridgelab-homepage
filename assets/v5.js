@@ -1,0 +1,82 @@
+/* 브릿지랩 홈페이지 v5 시안: 카드뉴스 펼쳐 보기, 서비스 패널, 목록 검색, 신청 양식 */
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ROOT=document.documentElement.dataset.root||'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 카드뉴스 */
+const strip=$('.strip');
+if(strip){
+  const v=$('.viewer'),img=$('img',v),h=$('h3',v),c=$('.viewer__c',v),[pv,nx]=$$('.viewer__nav .ibtn',v);let cur=null,i=1;
+  const draw=()=>{const n=+cur.dataset.n;img.src=ROOT+'assets/cards/'+cur.dataset.key+'/'+String(i).padStart(2,'0')+'.jpg';img.alt=cur.dataset.title+' 카드 '+i;h.textContent=cur.dataset.title;c.textContent=cur.dataset.d+' · '+i+' / '+n+'장';pv.disabled=i<=1;nx.disabled=i>=n;};
+  const close=()=>{if(!cur)return;cur.setAttribute('aria-expanded','false');v.hidden=true;cur.focus();cur=null;};
+  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===cur)return close();if(cur)cur.setAttribute('aria-expanded','false');cur=b;i=1;b.setAttribute('aria-expanded','true');v.hidden=false;draw();v.scrollIntoView({block:'nearest'});});
+  pv.addEventListener('click',()=>{i--;draw();});nx.addEventListener('click',()=>{i++;draw();});
+  $('.viewer__x',v).addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&!nx.disabled){i++;draw();}else if(e.key==='ArrowLeft'&&!pv.disabled){i--;draw();}});
+}
+
+/* 목록 페이지: 분류와 검색 */
+const box=$('[data-feed]');
+if(box){
+  const out=$('.feed',box),q=$('input[type=search]',box),cnt=$('.cnt',box),more=$('.js-more',box),STEP=30;let all=[],show=STEP;const st={g:'',k:'',r:''};
+  const p=new URLSearchParams(location.search);st.g=p.get('g')||'';st.k=p.get('k')||'';st.r=p.get('r')||'';q.value=p.get('q')||'';
+  const draw=()=>{
+    const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const L=all.filter(x=>(!st.g||x.g.includes(st.g))&&(!st.k||(x.k||[]).includes(st.k))&&(!st.r||(x.r||[]).includes(st.r))&&w.every(t=>(x.t+' '+x.o).toLowerCase().includes(t)));
+    cnt.textContent=L.length.toLocaleString('ko-KR')+'건';
+    out.innerHTML=L.slice(0,show).map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener"><time>${x.d}</time><b>${esc(x.t)}</b><span>${esc(x.o)}</span></a>`).join('')||'<p class="empty">조건에 맞는 글이 없습니다. 분류를 「전체」로 바꾸거나 검색어를 줄여 보십시오.</p>';
+    more.hidden=L.length<=show;
+    document.dispatchEvent(new CustomEvent('feed',{detail:{list:L,all}}));
+    $$('.chips button',box).forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.f]===b.dataset.v));
+    const u=new URLSearchParams();if(st.g)u.set('g',st.g);if(st.k)u.set('k',st.k);if(st.r)u.set('r',st.r);if(q.value.trim())u.set('q',q.value.trim());
+    history.replaceState(null,'',location.pathname+(u+''?'?'+u:''));
+  };
+  fetch(ROOT+'assets/data/'+box.dataset.feed+'.json').then(r=>r.json()).then(d=>{all=d.items;draw();}).catch(()=>{});
+  box.addEventListener('click',e=>{const b=e.target.closest('.chips button');if(b){st[b.dataset.f]=b.dataset.v;show=STEP;draw();}});
+  q.addEventListener('input',()=>{show=STEP;draw();});more.addEventListener('click',()=>{show+=STEP;draw();});
+}
+
+/* 인사이트 목록: 분야와 검색. 주소 끝의 #cat=policy로도 분야를 고릅니다 */
+const ps=$('[data-posts]');
+if(ps){
+  const L=$$('.posts a',ps),bs=$$('.chips button',ps),q=$('input[type=search]',ps),em=$('.empty',ps);let c='';
+  const draw=()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;L.forEach(a=>{const ok=(!c||a.dataset.c===c)&&w.every(t=>a.dataset.q.includes(t));a.hidden=!ok;n+=ok;});em.hidden=n>0;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));};
+  const hash=()=>{const m=/#cat=(\w+)/.exec(location.hash);c=m&&bs.some(b=>b.dataset.c===m[1])?m[1]:'';draw();};
+  bs.forEach(b=>b.addEventListener('click',()=>{c=b.dataset.c;history.replaceState(null,'',c?'#cat='+c:location.pathname+location.search);draw();}));
+  q.addEventListener('input',draw);addEventListener('hashchange',hash);hash();
+}
+
+/* 상담 양식: 주소에 적힌 서비스, 고객 유형, 상담 내용을 미리 채우고, 신청하면 메일 양식을 엽니다 */
+const inq=$('#inq');
+if(inq){
+  const u=new URLSearchParams(location.search),svc=u.get('service'),issue=$('#f-issue'),ty=$('#f-type'),m=$('#inq-msg');
+  if(svc&&!issue.value)issue.value='신청 서비스: '+svc.slice(0,60)+'\n\n';
+  if(u.get('type')&&[...ty.options].some(o=>o.value===u.get('type')))ty.value=u.get('type');
+  const tp=$$('input[name=topics]',inq);tp.forEach(i=>{if(i.value===u.get('topic'))i.checked=true;});
+  const say=t=>{m.textContent=t;m.hidden=false;};
+  inq.addEventListener('submit',e=>{
+    e.preventDefault();if(!inq.reportValidity())return;
+    const f=new FormData(inq),g=k=>f.get(k)||'',names=tp.filter(i=>i.checked).map(i=>$('b',i.closest('label')).textContent);
+    const mail=()=>{const body=['기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'상담할 내용: '+(names.join(', ')||'-'),'목표 일정: '+(g('due')||'-'),'','현재 현안:',g('issue')].join('\r\n');
+      location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[현안 상담] '+g('type'))+'&body='+encodeURIComponent(body);
+      say('메일 프로그램에 신청 내용을 옮겨 적었습니다. 열린 메일을 보내면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 보내 주십시오.');};
+    if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return mail();
+    const d={type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')};
+    fetch(ROOT+'api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():Promise.reject())
+      .then(()=>{say('신청 내용을 이 컴퓨터에 저장했습니다. 로컬에서 실행하고 있어 외부로 전송하지 않았습니다. 공개 사이트에서는 같은 내용으로 메일 양식이 열립니다.');inq.reset();}).catch(mail);
+  });
+}
+
+/* 공고 알림 신청: 메일 양식을 엽니다(서버로 전송하지 않습니다) */
+const al=$('#alert-form');
+if(al)al.addEventListener('submit',e=>{
+  e.preventDefault();if(!al.reportValidity())return;
+  const f=new FormData(al),sites=f.getAll('site'),m=$('.form__msg',al);
+  m.hidden=false;
+  if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 골라 주십시오.';return;}
+  const body=['기관·회사명: '+f.get('org'),'담당자: '+f.get('name'),'알림 받을 이메일: '+f.get('email'),'키워드: '+f.get('kw'),'사이트: '+sites.join(', '),'리마인드: 접수 마감 2주 전, 1주 전'].join('\r\n');
+  location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[공고 알림 신청] '+f.get('org'))+'&body='+encodeURIComponent(body);
+  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 옮겨 적었습니다. 열린 메일을 보내면 신청됩니다.';
+});
+})();
