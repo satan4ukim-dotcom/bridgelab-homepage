@@ -100,6 +100,16 @@
 .svc a:hover b{color:var(--teal-ink);text-decoration:underline;text-underline-offset:4px}
 .svc__f{display:block;border-top:1px solid var(--ink);padding:12px 0;font-size:15px;font-weight:600;color:var(--teal-ink)}
 .svc__f:hover{text-decoration:underline;text-underline-offset:4px}
+/* 브릿지랩 서비스 안내: 본문과 구분되도록 남색 바탕에 흰 글자로 둡니다(2026.12.21 대표 요청). */
+.svc--on{background:var(--ink);color:#fff;border-top:4px solid var(--teal);padding:8px 20px 20px}
+.svc--on h2{font-size:19px;padding:14px 0 14px}
+.svc--on li a{position:relative;padding:13px 22px 13px 0;border-top-color:rgba(255,255,255,.2)}
+.svc--on li b{font-size:16px}
+.svc--on li span{color:#C3CDDA}
+.svc--on li a::after{content:"";position:absolute;right:3px;top:21px;width:7px;height:7px;border:solid #5FD3D0;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.svc--on a:hover b{color:#7FE0DD}
+.svc--on .svc__f{margin-top:10px;border-top:0;padding:13px 14px;background:var(--teal-ink);color:#fff;text-align:center}
+.svc--on .svc__f:hover{background:#fff;color:var(--ink);text-decoration:none}
 
 /* ── 이어지는 화면 안내 ── */
 .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0}
