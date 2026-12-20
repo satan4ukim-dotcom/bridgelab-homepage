@@ -54,7 +54,7 @@ strong,b{font-weight:700}
 .nav .cta{margin-left:8px;background:var(--ink);color:#fff;padding:10px 16px}
 .nav .cta:hover{background:var(--teal)}
 .nav-toggle{display:none;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1000px){
   .nav-toggle{display:inline-block}
   .nav{position:absolute;left:0;right:0;top:var(--header-h);background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 20px 40px rgba(11,29,58,.12);display:none;padding:12px var(--gutter) 18px}
   .nav.is-open{display:block}

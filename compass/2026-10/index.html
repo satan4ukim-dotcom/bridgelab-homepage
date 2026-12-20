@@ -513,7 +513,7 @@ tbody td,tbody th{padding:10px;border-bottom:1px solid var(--line-2);font-size:v
 .v4c .nav .cta{margin-left:8px;background:var(--v-ink);color:#fff;padding:10px 16px}
 .v4c .nav .cta:hover{background:var(--v-teal)}
 .v4c .nav-toggle{display:none;border:1px solid var(--v-ink);background:transparent;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--v-ink);cursor:pointer}
-@media (max-width:860px){
+@media (max-width:1000px){
   .v4c .nav-toggle{display:inline-block}
   .v4c .nav{position:absolute;left:0;right:0;top:68px;background:var(--v-paper);border-bottom:1px solid var(--v-line);box-shadow:0 20px 40px rgba(11,29,58,.12);display:none;padding:12px var(--v-gutter) 18px;z-index:60}
   .v4c .nav.is-open{display:block}
@@ -525,6 +525,11 @@ tbody td,tbody th{padding:10px;border-bottom:1px solid var(--line-2);font-size:v
   .v4c .nav a{display:block;padding:12px 14px;border-radius:12px;font-size:16px}
   .v4c .nav .cta{margin:8px 0 0;text-align:center}
 }
+.v4c .nav__sub a{font-size:14px;font-weight:500;color:#56616F;padding:8px 9px}
+.v4c .nav__sub a:hover{color:inherit}
+@media (min-width:1001px){.v4c .nav__sub:not(.nav__sub+.nav__sub){margin-left:8px;padding-left:8px;background:linear-gradient(var(--v-line),var(--v-line)) 0 50%/1px 14px no-repeat}}
+@media (max-width:1180px) and (min-width:1001px){.v4c .nav a{padding:8px 7px;font-size:14px}.v4c .nav ul{gap:2px}.v4c .nav__sub a{font-size:13px;padding:8px 6px}.v4c .nav .cta{padding:10px 14px}}
+@media (max-width:1000px){.v4c .nav__sub a{font-size:15px;padding:12px 14px}}
 @media (max-width:720px){.v4c.hd{height:60px}.v4c .nav{top:60px}}
 .v4c.ft{background:var(--v-ink);color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.14);margin-top:32px;padding:30px 0 36px;font-size:14px;line-height:1.7}
 .v4c .ft__in{display:grid;gap:14px}
@@ -552,6 +557,8 @@ tbody td,tbody th{padding:10px;border-bottom:1px solid var(--line-2);font-size:v
 <li><a href="../../funds/index.html">투자조합</a></li>
 <li><a href="../../bm/index.html">BM 설계 및 피보팅</a></li>
 <li><a href="../../partnership/index.html">기술사업화 협력 설계</a></li>
+<li class="nav__sub"><a href="../../partners/index.html">협력기업</a></li>
+<li class="nav__sub"><a href="../../about/index.html">회사 소개</a></li>
 <li><a class="cta" href="../../contact/index.html">상담 신청</a></li>
 </ul>
 </nav>
