@@ -383,18 +383,12 @@ dl.dash>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}.dash
 /* ── 기술사업화 협력 설계: 도식, 공동 계획 표, 데이터 현황 ── */
 .pl .h{font-weight:400}.pl .tl{fill:var(--teal-ink)}
 .pl .ar,.pl .jn{fill:none;stroke:var(--teal-ink);stroke-width:1.5}.pl .jn{stroke:var(--ink)}
+.pl .bx{fill:#fff;stroke:var(--ink)}.pl .on{fill:#fff}.pl .am{font-size:15px;font-weight:600;fill:var(--ink)}.pl .bg{font-size:25px;font-weight:700;letter-spacing:-.03em}.pl .st{fill:none;stroke:var(--muted);stroke-width:1.2}
 .pl .ds{fill:none;stroke:var(--ink2,#4A6A92);stroke-dasharray:4 4}.pl .fn{fill:#EEF2F6}.pl .db{font-size:13px;font-weight:600;fill:var(--teal-ink)}
 .pl .ed{fill:none;stroke:#4A6A92;stroke-width:.6;opacity:.26}.pl .e1{stroke-width:1;opacity:.34}.pl .e2{stroke-width:1.6;opacity:.46}
 .pl .eh{fill:none;stroke:var(--teal);stroke-width:1.2}
 .pl[data-plate=net] circle{stroke:#fff;stroke-width:.8}.pl[data-plate=net] .hl circle{stroke:var(--teal);stroke-width:2}
 .pl[data-plate=search] .pl__n{margin-left:0;color:var(--muted)}
-.plan{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;table-layout:fixed;border-top:2px solid var(--ink)}
-.plan caption{text-align:left;font-size:17px;font-weight:700;letter-spacing:-.02em;padding:8px 0 10px;color:var(--ink)}
-.plan th,.plan td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);font-weight:400}
-.plan thead th{font-size:15px;font-weight:700;border-bottom-color:var(--ink);position:relative}
-.plan thead th+th:not(:last-child)::after{content:"";position:absolute;right:22px;top:19px;width:7px;height:7px;border:solid var(--teal-ink);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
-.plan tbody th{font-weight:600}.plan col:first-child{width:18.5%}
-.plan tfoot th,.plan tfoot td{font-size:13px;color:var(--muted);border-bottom:0;padding-top:10px}
 .db{border-top:1px solid var(--line);padding:22px 0 26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 28px}
 .sect__head+.db{border-top:2px solid var(--ink)}
 .db h3{font-size:20px;letter-spacing:-.03em;line-height:1.35}.db__s{font-size:13px;line-height:1.55;color:var(--muted);margin-top:4px}
@@ -410,10 +404,5 @@ dl.dash>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}.dash
 .sheet b{display:block;font-size:15px;color:var(--ink);font-weight:600}
 @media (max-width:1000px){.db{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
- .plan,.plan tbody,.plan tr,.plan th,.plan td,.plan caption,.plan tfoot{display:block}.plan thead,.plan colgroup{display:none}
- .plan tr{padding:12px 0;border-bottom:1px solid var(--line)}.plan th,.plan td{border:0;padding:0}.plan tbody th,.plan tfoot th{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
- .plan{border-top:0}.plan caption{padding:14px 0 10px;border-bottom:2px solid var(--ink)}
- .plan td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:3px 0}.plan td::before{content:attr(data-l);font-weight:600;color:var(--teal-ink)}
- .plan tfoot td{padding-top:3px;font-size:15px}.plan tr:last-child{border-bottom:0}
  .bars li{grid-template-columns:118px minmax(0,1fr) 58px}.sheet{grid-template-columns:1fr}
 }

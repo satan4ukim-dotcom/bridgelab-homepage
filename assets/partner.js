@@ -1,4 +1,4 @@
-/* 「기술사업화 협력 설계」의 도식(search), 매칭 이후의 연계 절차(link), 공동연구 연결망(net). 자료는 build_partner.py, 틀은 v5p.js가 맡습니다. */
+/* 「기술사업화 협력 설계」의 도식(search), 매칭 후 연계 예시(link), 공동연구 연결망(net). 자료는 build_partner.py, 틀은 v5p.js가 맡습니다. */
 'use strict';
 window.PLATES_MORE = ({$, $$, C, num, T, L, E, M}) => {
   const ROOT = document.documentElement.dataset.root || '', KEYS = ['lab', 'co', 'dem'], NAME = ['연구기관·대학', '기업', '수요기업'];
@@ -73,59 +73,46 @@ window.PLATES_MORE = ({$, $$, C, num, T, L, E, M}) => {
     },
     tip(D, i) { const n = D.n[i], c = [0, 0, 0, 0]; D.e.forEach(([a, b]) => { if (a === i) c[D.n[b][2]]++; else if (b === i) c[D.n[a][2]]++; }); return [`${this.N[n[2]]} 1곳`, `표시 기관 중 ${num(n[3])}곳과 공동연구`, c.map((v, k) => v ? `${this.N[k]} ${v}` : '').filter(Boolean).join(', ')]; }
   };
-  /* 매칭 이후: 기술이전 → 두 갈래의 후속연구. 획 하나가 한 달이고 높이가 정부지원 한도입니다. */
+  /* 매칭 후: 두 가지 예시를 계단으로 그립니다. 칸의 비율은 납품 장표와 같습니다. *숫자*는 크게 적습니다. */
   const link = {
     src: 'p_link', init() {},
-    STEP: [['권리 현황 확인', '특허 등록 상태, 권리자'], ['선행 특허 대조', '제품과의 중복 여부'], ['이전 조건 협의', '실시권 형태, 기술료'], ['거래예정 확인', '기술이전 거래예정확인서']],
-    NEED: ['기술이전 거래예정확인서', '1단계 완료, 기술이전 계약', '수요처 구매동의서·구매계약서'], WORK: ['적용 타당성 검증', '사업화 기술개발', '수요처 제안 제품 개발'],
-    PLAN: [['기술수요조사 제안', '신규 과제로 추진할 기술 제안'], ['연구기획과제 수행', '타당성 분석 및 추진체계 수립'], ['신규 사업 공모 신청', '산학연 공동연구기관 구성']],
-    draw(D, S, W) {
-      const wide = W >= 1000, slim = W < 700, g = wide ? 212 : 0, B = W - g, m = [], zone = [], hy = 9, V = D.stages, SC = [C.ink3, C.ink2, C.teal];
-      let s = '', y = 0;
-      const lab = (yy, a, b = []) => TX(0, yy + 15, a, 'class="b"') + (wide ? b.map((t, i) => TX(0, yy + 36 + i * 17, t)).join('') : slim ? '' : TX(W, yy + 15, b.join(' '), E));
-      const won = v => v >= 1 ? `${v}억원` : `${v * 10}천만원`, term = v => v === 24 ? '최대 2년' : `${v}개월`, cap = (v, i) => `${term(v[1])}, ${won(v[2])}${i ? ' 이내' : ''}`;
-      const down = (x, a, b) => `<path class="jn" d="M${x} ${a}V${b}M${x - 4} ${b - 6}L${x} ${b}L${x + 4} ${b - 6}"/>`;
-      /* 1. 매칭된 기관과 기업 */
-      const bh = slim ? 46 : 78, w1 = 671 / 318 * bh, w2 = 519 / 318 * bh, x1 = g + (slim ? 0 : B * .08), x2 = W - w2 - (slim ? 0 : B * .08), a = x1 + w1 + (slim ? 8 : 24), b = x2 - (slim ? 8 : 24), c = (a + b) / 2, my = Math.round(bh / 2);
-      s += (wide ? lab(20, '매칭 기관 및 기업', ['발굴 절차를 거쳐 선정']) : '') + `<image href="${ROOT}assets/img/actor_lab.png" x="${x1}" y="0" width="${w1}" height="${bh}"/><image href="${ROOT}assets/img/actor_co.png" x="${x2}" y="0" width="${w2}" height="${bh}"/>`
-        + TX(x1 + w1 / 2, bh + 21, '연구기관·대학', M + ' class="b"') + TX(x2 + w2 / 2, bh + 21, '기업', M + ' class="b"')
-        + TX(c, my - 16, slim ? '특허·기술' : '특허·기술 실시권', M + ' class="k"') + arrow(a, b, my - 8.5) + arrow(b, a, my + 9.5) + TX(c, my + 27, slim ? '기술료·사양' : '기술료, 제품 요구 사양', M + ' class="k"');
-      y = bh + 44;
-      /* 2. 기술이전 네 단계 */
-      s += L(0, y + .5, W, y + .5, 'datum') + lab(y + 12, '기술이전', ['브릿지랩이 단계별로 지원']);
-      const sy = y + (wide ? 12 : 42), cw = B / 4;
-      this.STEP.forEach((t, i) => { if (slim) s += TX(0, sy + 15 + i * 26, `${i + 1}`, 'class="n tl"') + TX(18, sy + 15 + i * 26, t[0], 'class="k"') + TX(W, sy + 15 + i * 26, t[1], E);
-        else s += TX(g + i * cw, sy + 15, `<tspan class="tl">${i + 1}</tspan>  ${t[0]}`, 'class="b"') + TX(g + i * cw, sy + 36, t[1]) + (i < 3 ? `<path class="ar" d="M${g + (i + 1) * cw - 26} ${sy + 6}l4 4l-4 4"/>` : ''); });
-      y = sy + (slim ? 118 : 58);
-      /* 3. 경로 1: 민관공동기술사업화 */
-      const tot = V.reduce((q, v) => q + v[1], 0), px = slim ? 11 : Math.min(13, Math.floor((B - 130) / tot)), gp = slim ? 0 : (B - tot * px) / 2, xs = slim ? [0, 0, 0] : [g, g + V[0][1] * px + gp, g + (V[0][1] + V[1][1]) * px + gp * 2];
-      const bars = (x, base, k, h, col) => { for (let q = 0; q < k; q++) m.push([x + q * px, base - h, px - (px > 11 ? 3 : 2), h, col]); };
-      s += L(0, y + .5, W, y + .5, 'datum') + lab(y + 12, '경로 1. 민관공동기술사업화', ['공공기술을 이전받은', '중소기업이 주관']);
-      if (slim) { let yy = y + 40; V.forEach((v, i) => { const h = v[2] * 6; s += TX(0, yy + 14, v[0], 'class="k"') + TX(W, yy + 14, cap(v, i), E + ' class="n"'); bars(0, yy + 26 + h, v[1], h, SC[i]); s += TX(0, yy + 26 + h + 19, `신청 요건: ${this.NEED[i]}`); zone.push({x: 0, y: yy, w: W, h: h + 54, i: [0, i]}); yy += h + 64; }); y = yy; }
-      else { const base = y + (wide ? 150 : 178); V.forEach((v, i) => { const h = v[2] * hy, x = xs[i], w = v[1] * px; bars(x, base, v[1], h, SC[i]); s += TX(x, base - h - 27, v[0], 'class="k" style="font-weight:600"') + TX(x, base - h - 9, cap(v, i), 'class="n"') + TX(x, base + 21, this.WORK[i], 'class="k"') + TX(x, base + 40, this.NEED[i]);
-          if (i < 2) s += arrow(x + w + 10, xs[i + 1] - 12, base - 4.5); zone.push({x, y: base - h - 42, w: Math.max(w, 150), h: h + 88, i: [0, i]}); });
-        s += L(g, base + .5, W, base + .5) + (wide ? TX(0, base + 21, '수행 내용') + TX(0, base + 40, '신청 요건') : ''); y = base + 60; }
-      /* 4. 경로 2: 대형과제 기획. 월별 공고 수, 기획연구의 기간과 한도, 규모가 정해지지 않은 본과제 */
-      s += L(0, y + .5, W, y + .5, 'datum') + lab(y + 12, '경로 2. 대형과제 기획', ['연구기관과 기업이', '신규 과제를 공동 제안']);
-      const sv = D.sv, n = sv.reduce((q, v) => q + v, 0), p = D.plan, mx = Math.max(...sv), u = 5, P = this.PLAN, fy = slim ? 6 : hy;
-      const hist = (x, base) => { sv.forEach((v, i) => { for (let q = 0; q < v; q++) m.push([x + i * 10, base - (q + 1) * u, 8, u - 1.5, C.ink3]); }); return L(x, base + .5, x + 118, base + .5) + TX(x, base + 15, '1월') + TX(x + 118, base + 15, '12월', E); };
-      const t2 = `${p[0]}~${p[1]}개월, ${won(p[2])}~${won(p[3])} 내외`, t1 = `${D.sv_y}년 공고 ${num(n)}건`;
-      if (slim) { let yy = y + 40, h = mx * u; s += TX(0, yy + 14, P[0][0], 'class="k"') + TX(W, yy + 14, t1, E + ' class="n"') + hist(0, yy + 26 + h) + TX(W, yy + 26 + h, '획 1개: 공고 1건', E); zone.push({x: 0, y: yy, w: W, h: h + 48, i: [1, 0]}); yy += h + 62;
-        s += TX(0, yy + 14, P[1][0], 'class="k"') + TX(W, yy + 14, t2, E + ' class="n"'); bars(0, yy + 26 + p[3] * fy, p[1], p[3] * fy, C.ink2); s += TX(0, yy + 45 + p[3] * fy, P[1][1]); zone.push({x: 0, y: yy, w: W, h: p[3] * fy + 54, i: [1, 1]}); yy += p[3] * fy + 66;
-        s += TX(0, yy + 14, P[2][0], 'class="k"') + TX(W, yy + 14, '규모는 공고별 상이', E) + `<rect class="ds" x=".5" y="${yy + 26.5}" width="${W - 1}" height="34"/>` + TX(0, yy + 80, P[2][1]); zone.push({x: 0, y: yy, w: W, h: 88, i: [1, 2]}); y = yy + 92; }
-      else { const base = y + (wide ? 54 : 76) + Math.max(mx * u, 60); s += hist(xs[0], base) + TX(xs[0], base - mx * u - 27, P[0][0], 'class="k" style="font-weight:600"') + TX(xs[0], base - mx * u - 9, t1, 'class="n"');
-        bars(xs[1], base, p[1], p[3] * fy, C.ink2); s += TX(xs[1], base - p[3] * fy - 27, P[1][0], 'class="k" style="font-weight:600"') + TX(xs[1], base - p[3] * fy - 9, t2, 'class="n"') + L(xs[1], base + .5, W, base + .5);
-        s += `<rect class="ds" x="${xs[2] + .5}" y="${base - 53.5}" width="${W - xs[2] - 1}" height="54"/>` + TX(xs[2], base - 63, P[2][0], 'class="k" style="font-weight:600"') + TX((xs[2] + W) / 2, base - 22, '기간과 규모는 공고별 상이', M);
-        s += arrow(xs[0] + 128, xs[1] - 12, base - 4.5) + arrow(xs[1] + p[1] * px + 10, xs[2] - 12, base - 4.5) + P.map((t, i) => TX(xs[i], base + 36, i ? t[1] : t[1].replace('신규 과제로 추진할', '신규 과제용'), 'class="k"')).join('') + (wide ? TX(0, base + 36, '수행 내용') : '');
-        [[xs[0], 150], [xs[1], 200], [xs[2], W - xs[2]]].forEach(([x, w], i) => zone.push({x, y: base - 96, w, h: 142, i: [1, i]})); y = base + 48; }
-      const zx = Math.round(g + B / 2); s += down(zx, y + 6, y + 34);
-      return {H: y + 38, m, s, btns: [], cell(x, yp) { const z = zone.find(q => x >= q.x && x < q.x + q.w && yp >= q.y && yp < q.y + q.h); return z && {i: z.i, box: `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="#00A6A6" opacity=".07"/>`}; }};
+    sets(D) {
+      const V = D.stages, B = D.big, n = D.sv.reduce((q, v) => q + v, 0);
+      return [{h: '예시 1. 민관공동기술사업화(안정형)', p: '공공연구기관의 기술을 이전받은 중소기업 전용 사업이며, 1단계와 2단계가 제도로 연결됩니다.', x: [[45, 153], [210, 204], [425, 272], [709, 207]], on: 2, r: [
+        ['', '0단계 · 준비', '신청 전', '거래예정확인서, 공동연구 MOU', '신청 자격을 갖추는 준비 단계'],
+        [`*${V[0][2]}*억원 · ${V[0][1]}개월`, '1단계 · 본선 진입', '1차 연도', '민관공동기술사업화R&amp;D 기술이전사업화 1단계', 'PoC·PoM, 적용 타당성 검증과 지식재산 전략 수립'],
+        [`최대 *${V[1][2]}*억원 · ${V[1][1]}개월`, '2단계 · 핵심', '2~3차 연도', '기술이전사업화 2단계 사업화R&amp;D', '시제품 개발과 현장 실증, 혁신제품 지정 근거 확보'],
+        [`최대 *${V[2][2]}*억원 · ${V[2][1]}개월`, '3단계 · 회수', '4~5차 연도', '민관공동기술사업화R&amp;D 구매연계(조달혁신)', '공공수요처의 구매 이행으로 매출 전환']]},
+      {h: '예시 2. 대형과제 기획(도전형)', p: '기술수요조사에 신규 과제를 제안하고, 공모와 단계평가를 거쳐 본연구로 확대합니다.', x: [[45, 210], [266, 232], [510, 210], [731, 184]], dash: 2, r: [
+        ['비용 *0*원', '1단계 · 무자본 선점', '공모 전', '기술수요조사 제안', `신규 과제로 추진할 기술 제안(${D.sv_y}년 공고 ${num(n)}건)`],
+        [`*${B[0][2]}*억원 → *${B[1][2]}*억원 내외`, '2단계 · 확대', '1~2차 연도', '개념연구, 선행연구', `경쟁형 과제로 단계평가마다 ${B[0][3]}개에서 ${B[1][3]}개, ${B[2][3]}개로 선별`],
+        [`연 *${B[2][2]}*억원 내외 · ${B[2][1]}년`, '3단계 · 본연구', '3~6차 연도', '대형과제 본연구', '단계평가를 통과한 과제만 지원'],
+        [`연 *${B[3][2]}*억원 내외 · ${B[3][1]}년`, '4단계 · 확산', '7~8차 연도', '실증과 사업화', '사업성 평가를 거쳐 지원']]}];
     },
-    tip(D, [r, i]) {
-      if (!r) return [`${D.stages[i][0]} · ${D.year}년 공고 기준`, this.WORK[i], `신청 요건: ${this.NEED[i]}`, `정부지원 비중: 연구개발비의 ${D.share}% 이내`];
-      const n = D.sv.reduce((q, v) => q + v, 0), mx = Math.max(...D.sv);
-      return [[`기술수요조사 공고 ${num(n)}건`, `${D.sv_y}년 국가연구개발사업`, `가장 많은 달: ${D.sv.map((v, k) => v === mx ? `${k + 1}월` : '').filter(Boolean).join(', ')} ${mx}건`], ['연구기획과제', '산업기술R&D연구기획사업 기준', `${D.plan[0]}~${D.plan[1]}개월, ${D.plan[2]}억~${D.plan[3]}억원 내외`], ['신규 사업 공모', '연구기관과 기업의 공동 신청', '기간과 규모는 공고별 상이']][i];
-    }
+    draw(D, S, W) {
+      const slim = W < 700, m = [], zone = [], bh = slim ? 32 : 38, up = 46, big = t => t.replace(/\*(.+?)\*/g, '<tspan class="bg">$1</tspan>');
+      const wide = (t, z = 1) => z * [...t.replace('&amp;', '&')].reduce((q, c) => q + (/[가-힣]/.test(c) ? 10.6 : c === ' ' ? 3.2 : 7), 0);
+      /* 마지막 줄에 한 단어만 남으면 앞줄의 끝 단어를 내립니다. */
+      const wrap = (t, w, u = 1) => { const R = t.split(' ').reduce((L, k) => { const z = L[L.length - 1]; if (z && wide(`${z} ${k}`, u) <= w) L[L.length - 1] = `${z} ${k}`; else L.push(k); return L; }, []); const n = R.length, p = n > 1 ? R[n - 2].split(' ') : []; if (p.length > 2 && !R[n - 1].includes(' ')) { R[n - 1] = `${p.pop()} ${R[n - 1]}`; R[n - 2] = p.join(' '); } return R; };
+      let s = '', y = 0;
+      this.sets(D).forEach((A, a) => {
+        s += L(0, y + .5, W, y + .5, 'datum') + TX(0, y + 28, A.h, 'class="b"'); wrap(A.p, W).forEach((t, i) => { s += TX(0, y + 50 + i * 18, t); });
+        const y0 = y + (slim ? 50 + wrap(A.p, W).length * 18 : 92), k = W / 870; let yy = y0, end = 0;
+        A.r.forEach((r, i) => {
+          const x = slim ? i * 14 : (A.x[i][0] - 45) * k, w = slim ? W - 42 : A.x[i][1] * k, top = slim ? yy + (r[0] ? 34 : 8) : y0 + (3 - i) * up;
+          const on = i === A.on, ds = i === A.dash; if (on) m.push([x, top, w, bh, C.ink]);
+          s += (r[0] ? TX(x, top - 11, big(r[0]), 'class="am"') : '') + (on ? '' : `<rect class="${ds ? 'ds' : 'bx'}" x="${x + .5}" y="${top + .5}" width="${w - 1}" height="${bh - 1}" rx="3"/>`) + TX(x + w / 2, top + bh / 2 + 5, r[1], M + ` class="${on ? 'b on' : 'b'}"`);
+          const room = slim ? W - x : w + (i < 3 ? 2 : 0), Q = [...wrap(r[3], room, 1.09).map(t => [t, 'class="k" style="font-weight:600"']), ...wrap(r[4], room).map(t => [t, ''])];
+          s += TX(x, top + bh + 19, r[2]); Q.forEach(([t, o], q) => { s += TX(x, top + bh + 38 + q * 18, t, o); });
+          const bot = top + bh + 38 + (Q.length - 1) * 18 + 6; end = Math.max(end, bot); yy = bot + 14;
+          zone.push({x, y: top - (r[0] ? 36 : 4), w: slim ? W - x : w, h: bot - top + (r[0] ? 36 : 4), i: [a, i]});
+          if (!slim && i < 3) { const nx = (A.x[i + 1][0] - 45) * k, ny = top - up + bh; s += `<path class="st" d="M${x + w} ${top}L${nx - 1} ${ny + 1}M${nx - 8} ${ny + .5}L${nx - 1} ${ny + 1}L${nx - 4} ${ny + 7}"/>`; }
+        });
+        y = end + 26;
+      });
+      return {H: y - 10, m, s, btns: [], cell(x, yp) { const z = zone.find(q => x >= q.x && x < q.x + q.w && yp >= q.y && yp < q.y + q.h); return z && {i: z.i, box: `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="#00A6A6" opacity=".07"/>`}; }};
+    },
+    tip(D, [a, i]) { const r = this.sets(D)[a].r[i].map(t => t.replace(/\*/g, '').replace('&amp;', '&')); return [r[1], r[0] && `정부지원: ${r[0]}`.replace('정부지원: 비용', '비용'), `${r[2]} · ${r[3]}`, r[4]].filter(Boolean); }
   };
   return {search, link, net};
 };
