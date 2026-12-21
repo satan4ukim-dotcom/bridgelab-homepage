@@ -383,7 +383,7 @@ dl.dash>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}.dash
 /* ── 기술사업화 협력 설계: 도식, 공동 계획 표, 데이터 현황 ── */
 .pl .h{font-weight:400}.pl .tl{fill:var(--teal-ink)}
 .pl .ar,.pl .jn{fill:none;stroke:var(--teal-ink);stroke-width:1.5}.pl .jn{stroke:var(--ink)}
-.pl .fn{fill:#EEF2F6}.pl .db{font-size:13px;font-weight:600;fill:var(--teal-ink)}
+.pl .ds{fill:none;stroke:var(--ink2,#4A6A92);stroke-dasharray:4 4}.pl .fn{fill:#EEF2F6}.pl .db{font-size:13px;font-weight:600;fill:var(--teal-ink)}
 .pl .ed{fill:none;stroke:#4A6A92;stroke-width:.6;opacity:.26}.pl .e1{stroke-width:1;opacity:.34}.pl .e2{stroke-width:1.6;opacity:.46}
 .pl .eh{fill:none;stroke:var(--teal);stroke-width:1.2}
 .pl[data-plate=net] circle{stroke:#fff;stroke-width:.8}.pl[data-plate=net] .hl circle{stroke:var(--teal);stroke-width:2}

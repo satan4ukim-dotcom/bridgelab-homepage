@@ -100,7 +100,7 @@ function build() {
   const reach = (k, i, px, dir) => { let y = y0; ov[k].out.forEach(m => { if (m[0] < cx(i) + px) y = dir < 0 ? Math.min(y, m[1]) : Math.max(y, m[1] + m[3]); }); return dir < 0 ? y - 8 : y + 16; };
 
   /* 함께 보기 */
-  const cap = [['주마다 나온 정책 자료', '획 1개 = 자료 1건'], ['공고별 접수 기간, 마감순', '세로선 1개 = 공고 1건'], ['결성 연도별 투자조합', '획 1개 = 조합 1개'], ['업종별 BM 사례', '획 1개 = 사례 1건'], ['연도별 국가 R&D 과제', '획 1개 = 과제 100건']];
+  const cap = [['주별 정책 자료', '획 1개 = 자료 1건'], ['공고별 접수 기간, 마감순', '세로선 1개 = 공고 1건'], ['결성 연도별 투자조합', '획 1개 = 조합 1개'], ['업종별 BM 사례', '획 1개 = 사례 1건'], ['연도별 국가 R&D 과제', '획 1개 = 과제 100건']];
   s = L(0, y0 + .5, W, y0 + .5, 'datum');
   KEYS.forEach((k, i) => { s += T(cx(i), 14, cap[i][0], 'class="c"') + T(cx(i), 31, cap[i][1]); });
   s += T(cx(0), yb, O.from) + T(cx(0) + cw, yb, O.to, E);
@@ -113,14 +113,14 @@ function build() {
 
   /* 정책동향 */
   let q = de.policy;
-  s = head('정책 자료가 나온 날짜와 기관', `획 1개가 자료 1건입니다. ${O.from}부터 ${O.to}까지 나온 자료 ${num(O.d.length)}건입니다.`, []);
+  s = head('정책 자료 발표일과 발표 기관', `획 1개는 자료 1건을 의미합니다. ${O.from}부터 ${O.to}까지 발표된 자료 ${num(O.d.length)}건입니다.`, []);
   for (let d = 0; d < q.days; d++) { const t = addDay(d, O.from); if (t.endsWith('.01')) { const x = q.ox + d * q.cw - 1; s += L(x, top, x, B, 'grid') + T(x + 4, yb, t.slice(0, 7)); } }
   O.orgs.forEach((o, i) => { s += L(0, q.y(i), W, q.y(i), 'guide') + T(0, q.y(i) - 10, o, 'class="c"') + T(q.ox - 16, q.y(i) - 10, num(O.o.filter(v => v === i).length), E + ' class="n"'); });
   out += group('policy', s);
 
   /* 정부지원사업 */
   q = de.programs;
-  s = head(`마감 전 공고 ${num(P.e.length)}건의 접수 기간`, `세로선 1개가 공고 1건이며, 왼쪽부터 마감이 빠른 순입니다. 7일 안에 마감하는 공고는 ${num(P.e.filter(e => e <= 7).length)}건입니다.`, [[C.teal, '남은 기간'], [C.ink, '지난 기간']]);
+  s = head(`마감 전 공고 ${num(P.e.length)}건의 접수 기간`, `세로선 1개는 공고 1건을 의미하며, 왼쪽부터 마감이 빠른 순으로 표시했습니다. 7일 이내에 마감하는 공고는 ${num(P.e.filter(e => e <= 7).length)}건입니다.`, [[C.teal, '남은 기간'], [C.ink, '지난 기간']]);
   [300, 200, 100, -100, -200, -300].forEach(d => { const y = yp - d * q.s; s += L(0, y, W, y, 'grid') + T(0, y - 5, Math.abs(d) + (d > 0 ? '일 남음' : '일 지남')); });
   s += L(0, yp + .5, W, yp + .5, 'datum') + T(0, yp - 14, D.base, 'class="c"');
   let a = 0;
@@ -141,7 +141,7 @@ function build() {
 
   /* 투자조합 */
   q = de.funds;
-  s = head('투자조합의 결성 연도와 규모', `획 1개가 조합 1개입니다. 기준선 위는 청산 전인 ${num(sum(F.m.map(sum)))}개, 아래는 청산했거나 청산 중인 ${num(sum(F.x.map(sum)))}개입니다.`, [[C.ink, F.bands[0]], [C.ink2, F.bands[1]], [C.ink3, F.bands[2]], [C.none, F.bands[3]]]);
+  s = head('투자조합의 결성 연도와 규모', `획 1개는 조합 1개를 의미합니다. 기준선 위는 청산 전인 ${num(sum(F.m.map(sum)))}개, 아래는 청산했거나 청산 중인 ${num(sum(F.x.map(sum)))}개입니다.`, [[C.ink, F.bands[0]], [C.ink2, F.bands[1]], [C.ink3, F.bands[2]], [C.none, F.bands[3]]]);
   s += L(0, y0 + .5, W, y0 + .5, 'datum');
   F.cols.forEach((c, i) => { const n = sum(F.m[i]), z = sum(F.x[i]), x = q.X(i) + q.bar / 2;
     s += T(x, yb, c.replace('년', ''), M + ' class="c"') + T(x, y0 - Math.ceil(n / q.k) * q.py - 7, num(n), M + ' class="n"') + (z ? T(x, y0 + Math.ceil(z / q.k) * q.py + 18, num(z), M) : ''); });
@@ -149,13 +149,13 @@ function build() {
 
   /* BM */
   q = de.bm;
-  s = head(`업종별 BM 사례 ${num(sum(D.bm.n))}건`, `획 1개가 사례 1건입니다. 기업이 수익 구조를 만들거나 바꾼 과정을 업종 ${D.bm.n.length}개로 나누었습니다.`, []);
+  s = head(`업종별 BM 사례 ${num(sum(D.bm.n))}건`, `획 1개는 사례 1건을 의미합니다. 기업이 수익 구조를 구성하거나 전환한 과정을 업종 ${D.bm.n.length}개로 구분했습니다.`, []);
   D.bm.names.forEach((c, i) => { const x = q.X(i), y = q.y(i); s += L(x, y, x + q.colW, y, 'guide') + T(x, y - 9, c, 'class="c"') + T(x + q.g - 16, y - 9, num(D.bm.n[i]), E + ' class="n"'); });
   out += group('bm', s);
 
   /* 기술사업화 협력 */
   q = de.partnership;
-  s = head('국가 R&D 과제를 수행한 기관', '획 1개가 과제 100건입니다. 기준선 위는 대학과 연구기관, 아래는 기업이 수행한 과제입니다.', R.orgs.map((o, i) => [PAL[i < 3 ? i : i + 1], o]));
+  s = head('국가 R&D 과제 수행기관', '획 1개는 과제 100건을 의미합니다. 기준선 위는 대학과 연구기관, 아래는 기업이 수행한 과제입니다.', R.orgs.map((o, i) => [PAL[i < 3 ? i : i + 1], o]));
   s += L(0, yr + .5, W, yr + .5, 'datum');
   const cells = m => Math.ceil(sum(m.map(c => Math.round(c / 100))) / q.k) * q.py;
   R.years.forEach((c, i) => { const x = q.X(i) + q.bar / 2, u = R.m[i].slice(0, 3), d = R.m[i].slice(3);

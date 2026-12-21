@@ -21,7 +21,7 @@ return {
       v.forEach((n, i) => { for (let j = 0; j < Math.round(n / u); j++) m.push([X(i), base - (j + 1) * py, bw, py - 1, i < S.need ? C.none : C.ink, i]); });
       s += L(0, base + .5, W, base + .5, 'datum');
       for (let i = 0; i < 60; i += slim ? 10 : 5) s += T(X(i) + bw / 2, base + 18, i + (i ? '' : '일'), (i ? M : '') + ' class="k"');
-      s += T(W, base + 18, slim ? '61~' : '61일 이상', E + ' class="k"') + T(0, base + 35, '접수를 시작한 날부터 마감일까지');
+      s += T(W, base + 18, slim ? '61~' : '61일 이상', E + ' class="k"') + T(0, base + 35, '접수 시작일부터 마감일까지');
       const x = X(S.need) - (slim ? 1 : 2) + .5, right = x > W * .56; s += L(x, 8, x, base, 'ev') + T(x + (right ? -9 : 9), 20, `${num(ok)}건, ${tot ? Math.round(ok / tot * 100) : 0}%`, 'class="b halo" ' + (right ? E : '')) + T(x + (right ? -9 : 9), 37, `접수 기간이 ${S.need}일 이상인 공고`, 'class="halo" ' + (right ? E : ''));
       $('.js-unit', S.fig).textContent = u; $('.js-need', S.fig).textContent = S.need + '일'; $('.pl__n', S.fig).innerHTML = `공고 <b>${num(tot)}건</b>, 접수 기간 중앙값 <b>${med}일</b>`;
       return {H, m, s, btns: [], cell(px, y) { let i = 61; while (i > 0 && px < X(i) - 1) i--; return y > base + 4 ? null : {i: [i, v[i], sum(v.slice(0, i))], box: band(X(i) - 2, top, bw + 4, h)}; }};

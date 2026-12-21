@@ -26,7 +26,7 @@ if(box){
     const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const L=all.filter(x=>(!st.g||x.g.includes(st.g))&&(!st.k||(x.k||[]).includes(st.k))&&(!st.r||(x.r||[]).includes(st.r))&&w.every(t=>(x.t+' '+x.o).toLowerCase().includes(t)));
     cnt.textContent=L.length.toLocaleString('ko-KR')+'건';
-    out.innerHTML=L.slice(0,show).map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener"><time>${x.d}</time><b>${esc(x.t)}</b><span>${esc(x.o)}</span></a>`).join('')||'<p class="empty">조건에 맞는 글이 없습니다. 분류를 「전체」로 바꾸거나 검색어를 줄여 보십시오.</p>';
+    out.innerHTML=L.slice(0,show).map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener"><time>${x.d}</time><b>${esc(x.t)}</b><span>${esc(x.o)}</span></a>`).join('')||'<p class="empty">조건에 맞는 글이 없습니다. 분류를 「전체」로 변경하거나 검색어를 줄이시기 바랍니다.</p>';
     more.hidden=L.length<=show;
     document.dispatchEvent(new CustomEvent('feed',{detail:{list:L,all}}));
     $$('.chips button',box).forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.f]===b.dataset.v));
@@ -61,11 +61,11 @@ if(inq){
     const f=new FormData(inq),g=k=>f.get(k)||'',names=tp.filter(i=>i.checked).map(i=>$('b',i.closest('label')).textContent);
     const mail=()=>{const body=['기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'상담할 내용: '+(names.join(', ')||'-'),'목표 일정: '+(g('due')||'-'),'','현재 현안:',g('issue')].join('\r\n');
       location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[현안 상담] '+g('type'))+'&body='+encodeURIComponent(body);
-      say('메일 프로그램에 신청 내용을 옮겨 적었습니다. 열린 메일을 보내면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 보내 주십시오.');};
+      say('메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 발송하시기 바랍니다.');};
     if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return mail();
     const d={type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')};
     fetch(ROOT+'api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():Promise.reject())
-      .then(()=>{say('신청 내용을 이 컴퓨터에 저장했습니다. 로컬에서 실행하고 있어 외부로 전송하지 않았습니다. 공개 사이트에서는 같은 내용으로 메일 양식이 열립니다.');inq.reset();}).catch(mail);
+      .then(()=>{say('신청 내용을 이 컴퓨터에 저장했습니다. 로컬에서 실행 중이므로 외부로 전송하지 않았습니다. 공개 사이트에서는 같은 내용으로 메일 양식이 열립니다.');inq.reset();}).catch(mail);
   });
 }
 
@@ -75,9 +75,9 @@ if(al)al.addEventListener('submit',e=>{
   e.preventDefault();if(!al.reportValidity())return;
   const f=new FormData(al),sites=f.getAll('site'),m=$('.form__msg',al);
   m.hidden=false;
-  if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 골라 주십시오.';return;}
+  if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 선택하시기 바랍니다.';return;}
   const body=['기관·회사명: '+f.get('org'),'담당자: '+f.get('name'),'알림 받을 이메일: '+f.get('email'),'키워드: '+f.get('kw'),'사이트: '+sites.join(', '),'리마인드: 접수 마감 2주 전, 1주 전'].join('\r\n');
   location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[공고 알림 신청] '+f.get('org'))+'&body='+encodeURIComponent(body);
-  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 옮겨 적었습니다. 열린 메일을 보내면 신청됩니다.';
+  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 신청됩니다.';
 });
 })();

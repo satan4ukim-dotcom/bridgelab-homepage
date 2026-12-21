@@ -19,7 +19,7 @@ const feedRow = (u, d, t, o) => u ? `<a href="${esc(u)}" target="_blank" rel="no
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const reveal = box => { const r = box.getBoundingClientRect(), hd = ($('.hd') || box).offsetHeight, over = r.top + Math.min(r.height, 300) - innerHeight + 16; if (over > 0) scrollBy({top: Math.min(over, r.top - hd - 16), behavior: calm()}); };
 function fill(fig, on, title, basis, rows) {
-  const box = $('.pick', fig); box.hidden = !on; $('.pick__s', fig).textContent = on ? `${title} ${basis}. 도해 아래에 목록이 있습니다.` : ''; if (!on) return;
+  const box = $('.pick', fig); box.hidden = !on; $('.pick__s', fig).textContent = on ? `${title} ${basis}. 도해 아래에 목록을 표시했습니다.` : ''; if (!on) return;
   $('h3', box).textContent = title; $('.basis', box).textContent = basis; $('.feed', box).innerHTML = rows;
 }
 
@@ -92,7 +92,7 @@ const PLATES = {
       }
       s += L(0, y, cal, y);
       const mon = Object.keys(by).filter(k => k[0] === 'm').sort(), sx = side ? W - 236 : 0, sy = side ? top : y + 30, rh = side ? Math.min(40, (y - top) / mon.length) : 28;
-      s += T(sx, sy - 11, plus(D.base, S.lim).slice(0, 7) + ' 이후, 달마다') + L(sx, sy, W, sy, 'datum');
+      s += T(sx, sy - 11, plus(D.base, S.lim).slice(0, 7) + ' 이후, 월별') + L(sx, sy, W, sy, 'datum');
       mon.forEach((k, r) => { const a = by[k], yy = sy + (r + 1) * rh, live = a.filter(i => this.ok(S, D.items[i])).length;
         s += T(sx, yy - rh / 2 + 4, k.slice(1), 'class="k"') + T(W, yy - rh / 2 + 4, num(live) + '건', E + ' class="n"') + L(sx, yy, W, yy);
         a.forEach((i, j) => m.push([sx + 64 + j * px, Math.round(yy - rh / 2 - mh / 2), mw, mh, col(D.items[i]), i]));
@@ -106,7 +106,7 @@ const PLATES = {
       const base = D.items.filter(x => this.ok(S, x)), hit = base.filter(x => !S.d || (S.d[0] === 'm' ? x[0] >= S.lim && plus(D.base, x[0]).startsWith(S.d.slice(1)) : x[0] === +S.d));
       $('.pl__n', fig).innerHTML = `${any ? '조건에 맞는' : '마감 전'} 공고 <b>${num(base.length)}건</b>`; $('.js-reset', fig).hidden = $('.js-jump', fig).hidden = !any;
       fill(fig, any, S.d ? (S.d[0] === 'm' ? S.d.slice(1) : plus(D.base, +S.d)) + ' 마감 공고' : '조건에 맞는 공고', `${num(hit.length)}건`,
-        hit.slice(0, S.show).map(x => feedRow(x[6], plus(D.base, x[0]) + ' 마감', x[2], [x[3], D.reg[x[4]]].filter(Boolean).join(' · '))).join('') || '<p class="empty">조건에 맞는 공고가 없습니다. 지역이나 지원 유형을 「전체」로 바꾸어 보십시오.</p>');
+        hit.slice(0, S.show).map(x => feedRow(x[6], plus(D.base, x[0]) + ' 마감', x[2], [x[3], D.reg[x[4]]].filter(Boolean).join(' · '))).join('') || '<p class="empty">조건에 맞는 공고가 없습니다. 지역이나 지원 유형을 「전체」로 변경하시기 바랍니다.</p>');
       $('.js-days', fig).hidden = hit.length <= S.show;
     }
   },
