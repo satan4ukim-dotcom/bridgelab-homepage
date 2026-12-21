@@ -7,10 +7,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* 카드뉴스 */
 const strip=$('.strip');
 if(strip){
-  const v=$('.viewer'),img=$('img',v),h=$('h3',v),c=$('.viewer__c',v),[pv,nx]=$$('.viewer__nav .ibtn',v);let cur=null,i=1;
-  const draw=()=>{const n=+cur.dataset.n;img.src=ROOT+'assets/cards/'+cur.dataset.key+'/'+String(i).padStart(2,'0')+'.jpg';img.alt=cur.dataset.title+' 카드 '+i;h.textContent=cur.dataset.title;c.textContent=cur.dataset.d+' · '+i+' / '+n+'장';pv.disabled=i<=1;nx.disabled=i>=n;};
+  const v=$('.viewer'),img=$('img',v),pic=$('.viewer__img',v),big=$('.viewer__big',v),src=$('.viewer__src',v),h=$('h3',v),c=$('.viewer__c',v),[pv,nx]=$$('.viewer__nav .ibtn',v);let cur=null,i=1;
+  const draw=()=>{const n=+cur.dataset.n,u=cur.dataset.u,f=ROOT+'assets/cards/'+cur.dataset.key+'/'+String(i).padStart(2,'0')+'.jpg';img.src=pic.href=big.href=f;img.alt=cur.dataset.title+' 카드'+(n>1?' '+i:'');h.textContent=cur.dataset.title;
+    c.textContent=cur.dataset.d+(n>1?' · '+i+' / '+n+'장':'');v.classList.toggle('viewer--one',n<2);pv.hidden=nx.hidden=n<2;pv.disabled=i<=1;nx.disabled=i>=n;src.hidden=!u;if(u)src.href=u;};
   const close=()=>{if(!cur)return;cur.setAttribute('aria-expanded','false');v.hidden=true;cur.focus();cur=null;};
-  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===cur)return close();if(cur)cur.setAttribute('aria-expanded','false');cur=b;i=1;b.setAttribute('aria-expanded','true');v.hidden=false;draw();v.scrollIntoView({block:'nearest'});});
+  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===cur)return close();if(cur)cur.setAttribute('aria-expanded','false');cur=b;i=1;b.setAttribute('aria-expanded','true');v.hidden=false;draw();v.scrollIntoView({block:strip.classList.contains('strip--grid')?'start':'nearest'});});
   pv.addEventListener('click',()=>{i--;draw();});nx.addEventListener('click',()=>{i++;draw();});
   $('.viewer__x',v).addEventListener('click',close);
   document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&!nx.disabled){i++;draw();}else if(e.key==='ArrowLeft'&&!pv.disabled){i--;draw();}});
