@@ -164,7 +164,7 @@ const PLATES = {
     draw(D, S, W) {
       const slim = W < 700, g = slim ? 0 : 136, rg = slim ? 0 : 92, k = slim ? 4 : 2, q = v => Math.ceil(Math.round(v / this.U) / k), cl = Math.max(...D.rows.map(r => q(r[1] + r[2]))), cr = Math.max(...D.rows.map(r => q(r[3] + r[4]))), pad = slim ? 42 : 46,
         p = Math.floor((W - g - rg - pad * 2) / (cl + cr) * 4) / 4, x0 = g + pad + cl * p, rh = slim ? 40 : 25, top = 30, m = [], K = [C.ink, C.ink2, C.teal, C.teal3], H = top + rh * D.rows.length + 2;
-      let s = T(x0 - 10, 13, slim ? '대학·연구기관' : '대학과 연구기관이 수행한 과제', E + ' class="k"') + T(x0 + 10, 13, slim ? '기업' : '기업이 수행한 과제', 'class="k"') + (slim ? '' : T(W, 13, '기업 비중', E + ' class="k"')) + L(0, top - 8.5, W, top - 8.5, 'datum');
+      let s = T(x0 - 10, 13, slim ? '대학·연구기관' : '대학·연구기관 수행 과제', E + ' class="k"') + T(x0 + 10, 13, slim ? '기업' : '기업 수행 과제', 'class="k"') + (slim ? '' : T(W, 13, '기업 비중', E + ' class="k"')) + L(0, top - 8.5, W, top - 8.5, 'datum');
       D.rows.forEach((r, i) => { const y = top + (i + 1) * rh, up = r[1] + r[2], co = r[3] + r[4], yb = y - 19;
         s += L(0, y, W, y) + (slim ? T(0, y - 25, r[0], 'class="k"') + T(W, y - 25, '기업 ' + Math.round(co / (up + co) * 100) + '%', E) : T(0, y - 7, r[0], 'class="k"') + T(W, y - 7, Math.round(co / (up + co) * 100) + '%', E + ' class="n"'));
         const pile = (v, cs, dir) => { let j = 0; const tot = Math.round(sum(v) / this.U), a = Math.round(v[0] / this.U); for (; j < tot; j++) { const c = Math.floor(j / k); m.push([dir < 0 ? x0 - 2 - (c + 1) * p : x0 + 2 + c * p, yb + (j % k) * (16 / k), p > 2 ? p - 1 : p * .66, 16 / k - 1, j < a ? cs[0] : cs[1], i]); } return Math.ceil(tot / k) * p; };
