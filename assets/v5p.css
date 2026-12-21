@@ -195,6 +195,7 @@
 .picks input,.agree input{width:20px;height:20px;accent-color:var(--ink);margin:0}
 .agree{font-size:13px;border:0;background:none;padding:0}
 .form .btn-line{justify-self:start}
+.fee{padding:0 0 12px}.fee b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em}.fee span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}.svc .fee+.btn-line{margin-bottom:22px}
 .when li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line)}
 .when li::before{content:"";position:absolute;left:0;top:18px;width:3px;height:12px;background:var(--ink)}
 .when li:last-child::before{background:var(--teal)}

@@ -78,6 +78,6 @@ if(al)al.addEventListener('submit',e=>{
   if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 선택하시기 바랍니다.';return;}
   const body=['기관·회사명: '+f.get('org'),'담당자: '+f.get('name'),'알림 받을 이메일: '+f.get('email'),'키워드: '+f.get('kw'),'사이트: '+sites.join(', '),'리마인드: 접수 마감 2주 전, 1주 전'].join('\r\n');
   location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[공고 알림 신청] '+f.get('org'))+'&body='+encodeURIComponent(body);
-  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 신청됩니다.';
+  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 키워드가 등록됩니다. 이용 신청과 입금은 BLIS에서 진행합니다.';
 });
 })();
