@@ -69,6 +69,20 @@ if(inq){
   });
 }
 
+/* 서비스 직접 문의: 주소에 적힌 서비스를 미리 고르고, 메일 양식을 엽니다(서버로 전송하지 않습니다) */
+const ak=$('#ask-form');
+if(ak){
+  const sv=$('#q-svc'),k=new URLSearchParams(location.search).get('service');
+  if([...sv.options].some(o=>o.value===k))sv.value=k;
+  ak.addEventListener('submit',e=>{
+    e.preventDefault();if(!ak.reportValidity())return;
+    const f=new FormData(ak),g=x=>f.get(x)||'',nm=sv.selectedOptions[0].textContent,m=$('.form__msg',ak);
+    const body=['문의할 서비스: '+nm,'기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'연락처: '+(g('tel')||'-'),'','문의 내용:',g('msg')].join('\r\n');
+    location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[서비스 문의] '+nm+' · '+g('org'))+'&body='+encodeURIComponent(body);
+    m.className='form__msg form__msg--ok';m.hidden=false;m.textContent='메일 프로그램에 문의 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 010-2960-8750으로 전화하거나 yongman@bridgelab.co.kr로 직접 보내 주시기 바랍니다.';
+  });
+}
+
 /* 공고 알림 신청: 메일 양식을 엽니다(서버로 전송하지 않습니다) */
 const al=$('#alert-form');
 if(al)al.addEventListener('submit',e=>{
@@ -78,6 +92,6 @@ if(al)al.addEventListener('submit',e=>{
   if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 선택하시기 바랍니다.';return;}
   const body=['기관·회사명: '+f.get('org'),'담당자: '+f.get('name'),'알림 받을 이메일: '+f.get('email'),'키워드: '+f.get('kw'),'사이트: '+sites.join(', '),'리마인드: 접수 마감 2주 전, 1주 전'].join('\r\n');
   location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[공고 알림 신청] '+f.get('org'))+'&body='+encodeURIComponent(body);
-  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 키워드가 등록됩니다. 이용 신청과 입금은 BLIS에서 진행합니다.';
+  m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. '+(al.dataset.note||'');
 });
 })();
