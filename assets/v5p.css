@@ -379,3 +379,41 @@ dl.dash>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}.dash
 .tbl.tbl--f{min-width:0;font-size:13px}.tbl--f th,.tbl--f td{padding-right:10px}.tbl--f th:last-child,.tbl--f td:last-child{padding-right:0}.tbl--f thead th{font-size:12px}.tbl--f .st,.tbl--f .wide,.fy{display:none}.tbl--s td.r{text-align:left}.tbl--s td:empty{display:none!important}.tbl--s .st svg{max-width:120px}#kw .tbl--f th,#kw .tbl--f td{padding-right:7px}
 .idx a{grid-template-columns:minmax(0,1fr)}.idx span{order:-1;text-align:left;padding:0}
 }
+
+/* ── 기술사업화 협력 설계: 도식, 공동 계획 표, 데이터 현황 ── */
+.pl .h{font-weight:400}.pl .tl{fill:var(--teal-ink)}
+.pl .ar,.pl .jn{fill:none;stroke:var(--teal-ink);stroke-width:1.5}.pl .jn{stroke:var(--ink)}
+.pl .fn{fill:#EEF2F6}.pl .db{font-size:13px;font-weight:600;fill:var(--teal-ink)}
+.pl .ed{fill:none;stroke:#4A6A92;stroke-width:.6;opacity:.26}.pl .e1{stroke-width:1;opacity:.34}.pl .e2{stroke-width:1.6;opacity:.46}
+.pl .eh{fill:none;stroke:var(--teal);stroke-width:1.2}
+.pl[data-plate=net] circle{stroke:#fff;stroke-width:.8}.pl[data-plate=net] .hl circle{stroke:var(--teal);stroke-width:2}
+.pl[data-plate=search] .pl__n{margin-left:0;color:var(--muted)}
+.plan{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;table-layout:fixed;border-top:2px solid var(--ink)}
+.plan caption{text-align:left;font-size:17px;font-weight:700;letter-spacing:-.02em;padding:8px 0 10px;color:var(--ink)}
+.plan th,.plan td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);font-weight:400}
+.plan thead th{font-size:15px;font-weight:700;border-bottom-color:var(--ink);position:relative}
+.plan thead th+th:not(:last-child)::after{content:"";position:absolute;right:22px;top:19px;width:7px;height:7px;border:solid var(--teal-ink);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.plan tbody th{font-weight:600}.plan col:first-child{width:18.5%}
+.plan tfoot th,.plan tfoot td{font-size:13px;color:var(--muted);border-bottom:0;padding-top:10px}
+.db{border-top:1px solid var(--line);padding:22px 0 26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 28px}
+.sect__head+.db{border-top:2px solid var(--ink)}
+.db h3{font-size:20px;letter-spacing:-.03em;line-height:1.35}.db__s{font-size:13px;line-height:1.55;color:var(--muted);margin-top:4px}
+.db__n{display:flex;flex-wrap:wrap;gap:6px 36px;font-variant-numeric:tabular-nums}
+.db__n div{font-size:13px;color:var(--muted)}.db__n b{display:block;font-size:28px;line-height:1.2;letter-spacing:-.035em;color:var(--ink);font-weight:700}.db__n b small{font-size:15px;font-weight:600;letter-spacing:0;margin-left:2px}
+.db p{font-size:15px;line-height:1.6}.db__n+p{margin-top:12px}
+.bars{margin:16px 0 0;display:grid;gap:5px}
+.bars li{display:grid;grid-template-columns:148px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.bars svg{display:block;height:11px;fill:var(--ink)}.bars b{text-align:right;font-weight:600;white-space:nowrap}
+.db .foot-note,.db .db__s{font-size:13px}.db .foot-note{margin-top:10px}
+.sheet{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.sheet div{border-top:1px solid var(--line);padding:9px 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.sheet b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+@media (max-width:1000px){.db{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .plan,.plan tbody,.plan tr,.plan th,.plan td,.plan caption,.plan tfoot{display:block}.plan thead,.plan colgroup{display:none}
+ .plan tr{padding:12px 0;border-bottom:1px solid var(--line)}.plan th,.plan td{border:0;padding:0}.plan tbody th,.plan tfoot th{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+ .plan{border-top:0}.plan caption{padding:14px 0 10px;border-bottom:2px solid var(--ink)}
+ .plan td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:3px 0}.plan td::before{content:attr(data-l);font-weight:600;color:var(--teal-ink)}
+ .plan tfoot td{padding-top:3px;font-size:15px}.plan tr:last-child{border-bottom:0}
+ .bars li{grid-template-columns:118px minmax(0,1fr) 58px}.sheet{grid-template-columns:1fr}
+}
