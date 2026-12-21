@@ -61,6 +61,10 @@
 .pl__tip{position:absolute;z-index:3;width:max-content;max-width:min(320px,88%);background:#fff;border:1px solid var(--ink);padding:9px 12px;pointer-events:none;font-size:13px;line-height:1.5}
 .pl__tip b{display:block;font-size:14px;line-height:1.4}
 .pl__tip span{display:block;color:var(--muted);font-variant-numeric:tabular-nums}
+.pick{margin:20px 0 28px}.pick:focus{outline:none}
+.pick .sect__head{justify-content:flex-start;gap:4px 16px;margin-bottom:10px}.pick h3{font-size:20px;font-weight:700;letter-spacing:-.03em}.pick .txtbtn{margin-left:auto}
+.pick .more-row:not(:has(>:not([hidden]))){display:none}
+.sect+.plw:last-child{padding-bottom:56px}
 .pl figcaption{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;font-size:13px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
 .no-js .pl__area>canvas,.no-js .pl__area>svg,.no-js .pl__ctl,.pl.fail .pl__area,.pl.fail .pl__ctl{display:none}
 .no-js .pl__area{overflow-x:auto}.no-js .pl__area img{min-width:760px}

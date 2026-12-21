@@ -15,6 +15,14 @@ const E = 'text-anchor="end"', M = 'text-anchor="middle"';
 const getJSON = n => fetch(ROOT + 'assets/data/' + n + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); });
 const feedRow = (u, d, t, o) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><time>${d}</time><b>${esc(t)}</b><span>${esc(o)}</span></a>` : `<a><time>${d}</time><b>${esc(t)}</b><span>${esc(o)}</span></a>`;
 
+/* 도해에서 고른 자료의 목록(.pick)은 도해 바로 아래에 펼칩니다. 화면 밖에 생기면 제목과 앞의 몇 줄이 보일 만큼만 내립니다. */
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+const reveal = box => { const r = box.getBoundingClientRect(), hd = ($('.hd') || box).offsetHeight, over = r.top + Math.min(r.height, 300) - innerHeight + 16; if (over > 0) scrollBy({top: Math.min(over, r.top - hd - 16), behavior: calm()}); };
+function fill(fig, on, title, basis, rows) {
+  const box = $('.pick', fig); box.hidden = !on; $('.pick__s', fig).textContent = on ? `${title} ${basis}. 도해 아래에 목록이 있습니다.` : ''; if (!on) return;
+  $('h3', box).textContent = title; $('.basis', box).textContent = basis; $('.feed', box).innerHTML = rows;
+}
+
 function paint(cv, W, H, marks, alpha) {
   const r = Math.min(3, window.devicePixelRatio || 1); cv.width = W * r; cv.height = H * r; cv.style.height = H + 'px';
   const g = cv.getContext('2d'); g.scale(r, r); let c = '';
@@ -46,12 +54,9 @@ const PLATES = {
     tip: (D, i) => [D.items[i].t, D.items[i].o, D.items[i].d],
     open: (D, i) => D.items[i].u,
     pick(D, S, v, fig) {
-      S.sel = S.sel === v ? '' : v; const box = $('#latest'); if (!box) return;
-      if (!S.keep) S.keep = [$('.feed', box).innerHTML, $('h2', box).textContent, $('.basis', box).textContent];
-      const L2 = D.items.filter(x => x.g.includes(S.sel));
-      $('h2', box).textContent = S.sel ? S.sel : S.keep[1]; $('.basis', box).textContent = S.sel ? `${num(L2.length)}건 가운데 최근 ${Math.min(12, L2.length)}건` : S.keep[2];
-      $('.feed', box).innerHTML = S.sel ? L2.slice(0, 12).map(x => feedRow(x.u, x.d, x.t, x.o)).join('') : S.keep[0];
-      $('.more-row a', box).href = 'list/index.html' + (S.sel ? '?g=' + encodeURIComponent(S.sel) : '');
+      S.sel = S.sel === v ? '' : v; const L2 = D.items.filter(x => x.g.includes(S.sel));
+      fill(fig, S.sel, S.sel, `${num(L2.length)}건 가운데 최근 ${Math.min(12, L2.length)}건`, L2.slice(0, 12).map(x => feedRow(x.u, x.d, x.t, x.o)).join(''));
+      $('.pick .more-row a', fig).href = 'list/index.html?g=' + encodeURIComponent(S.sel);
     }
   },
 
@@ -59,26 +64,27 @@ const PLATES = {
   programs: {
     src: 'p_programs',
     init(D, S, fig) {
-      S.r = S.t = S.d = ''; S.show = 12;
+      S.r = S.t = S.d = ''; S.show = 12; S.o = (new Date(utc(D.base)).getUTCDay() + 6) % 7; S.lim = 42 - S.o;  /* 기준일의 요일(월=0)만큼 첫 주를 비웁니다. 달력 6주 뒤는 달마다 묶습니다. */
       const sel = $$('select', fig); sel.forEach(s => s.addEventListener('change', () => { S[s.name] = s.value; S.show = 12; this.list(D, S, fig); fig.redraw(); }));
       $('.js-reset', fig).addEventListener('click', () => { S.r = S.t = S.d = ''; S.show = 12; sel.forEach(s => { s.value = ''; }); this.list(D, S, fig); fig.redraw(); });
-      $('#latest').addEventListener('click', e => { if (e.target.closest('.js-days')) { S.show += 24; this.list(D, S, fig); } });
+      $('.js-days', fig).addEventListener('click', () => { S.show += 24; this.list(D, S, fig); });
+      $('.js-jump', fig).addEventListener('click', e => { e.preventDefault(); const b = $('.pick', fig); b.scrollIntoView({behavior: calm()}); b.focus({preventScroll: true}); });
     },
     ok: (S, x) => (S.r === '' || x[4] === +S.r) && (S.t === '' || x[5] === +S.t),
     draw(D, S, W) {
       const side = W >= 900, slim = W < 700, cal = side ? W - 280 : W, m = [], btns = [], top = 24, mw = slim ? 3 : 4, px = slim ? 4 : 6, py = slim ? 5 : 7, mh = py - 2,
         u = slim ? cal / 7 : cal / 6.1, wd = [0, 1, 2, 3, 4, 5, 6].map(i => slim ? i * u : i < 6 ? i * u : 5.55 * u), ww = i => slim ? u : i < 5 ? u : u * .55, natl = D.reg.indexOf('전국'), blank = D.reg.length - 1,
         col = x => !this.ok(S, x) ? C.none : x[4] === natl ? C.teal : x[4] === blank ? C.ink3 : C.ink, by = {};
-      D.items.forEach((x, i) => { const k = x[0] < 42 ? x[0] : 'm' + plus(D.base, x[0]).slice(0, 7); (by[k] = by[k] || []).push(i); });
+      D.items.forEach((x, i) => { const k = x[0] < S.lim ? x[0] : 'm' + plus(D.base, x[0]).slice(0, 7); (by[k] = by[k] || []).push(i); });
       let s = '', y = top;
       ['월', '화', '수', '목', '금', '토', '일'].forEach((t, i) => { s += T(Math.round(wd[i]), 13, t); });
       for (let w = 0; w < 6; w++) {
         let h = slim ? 46 : 60; const cells = [];
-        for (let d = 0; d < 7; d++) { const k = w * 7 + d, a = by[k] || [], n = Math.max(1, Math.floor((ww(d) - (slim ? 5 : 22)) / px)); cells.push([k, a, n]); h = Math.max(h, 28 + Math.ceil(a.length / n) * py + 8); }
+        for (let d = 0; d < 7; d++) { const k = w * 7 + d - S.o, a = by[k] || [], n = Math.max(1, Math.floor((ww(d) - (slim ? 5 : 22)) / px)); cells.push([k, a, n]); h = Math.max(h, 28 + Math.ceil(a.length / n) * py + 8); }
         s += L(0, y, cal, y, w ? '' : 'datum');
         cells.forEach(([k, a, n], d) => {
-          const x = Math.round(wd[d]), date = plus(D.base, k), lab = (k === 0 && !slim) || date.endsWith('.01') ? date.slice(5) : date.slice(8), live = a.filter(i => this.ok(S, D.items[i])).length;
-          s += T(x, y + 18, lab, `class="${a.length ? 'k' : ''}"`); if (live) s += T(Math.round(x + ww(d) - (slim ? 5 : 22)), y + 18, num(live) + (slim ? '' : '건'), E + ' class="n"');
+          const x = Math.round(wd[d]), date = plus(D.base, k), lab = ((k === 0 || w + d === 0) && !slim) || date.endsWith('.01') ? date.slice(5) : date.slice(8), tight = slim || ww(d) < 82, live = a.filter(i => this.ok(S, D.items[i])).length;
+          s += T(x, y + 18, lab, `class="${a.length ? 'k' : ''}"`); if (live) s += T(Math.round(x + ww(d) - (slim ? 5 : 22)), y + 18, num(live) + (tight ? '' : '건'), E + ' class="n"');
           a.forEach((i, j) => m.push([x + (j % n) * px, y + 28 + Math.floor(j / n) * py, mw, mh, col(D.items[i]), i]));
           if (a.length) btns.push({x: x - (slim ? 1 : 6), y: y + 1, w: ww(d) - (slim ? 1 : 9), h: h - 2, on: S.d === String(k), v: String(k), label: `${date} 마감 공고 ${live}건`});
         });
@@ -86,7 +92,7 @@ const PLATES = {
       }
       s += L(0, y, cal, y);
       const mon = Object.keys(by).filter(k => k[0] === 'm').sort(), sx = side ? W - 236 : 0, sy = side ? top : y + 30, rh = side ? Math.min(40, (y - top) / mon.length) : 28;
-      s += T(sx, sy - 11, plus(D.base, 42).slice(0, 7) + ' 이후, 달마다') + L(sx, sy, W, sy, 'datum');
+      s += T(sx, sy - 11, plus(D.base, S.lim).slice(0, 7) + ' 이후, 달마다') + L(sx, sy, W, sy, 'datum');
       mon.forEach((k, r) => { const a = by[k], yy = sy + (r + 1) * rh, live = a.filter(i => this.ok(S, D.items[i])).length;
         s += T(sx, yy - rh / 2 + 4, k.slice(1), 'class="k"') + T(W, yy - rh / 2 + 4, num(live) + '건', E + ' class="n"') + L(sx, yy, W, yy);
         a.forEach((i, j) => m.push([sx + 64 + j * px, Math.round(yy - rh / 2 - mh / 2), mw, mh, col(D.items[i]), i]));
@@ -96,14 +102,12 @@ const PLATES = {
     tip: (D, i) => { const x = D.items[i]; return [x[2], [x[3], D.reg[x[4]]].filter(Boolean).join(' · '), `${x[1] == null ? '시작일 미기재' : plus(D.base, x[1])} ~ ${plus(D.base, x[0])}`]; },
     pick(D, S, v, fig) { S.d = S.d === v ? '' : v; S.show = 12; this.list(D, S, fig); },
     list(D, S, fig) {
-      const box = $('#latest'), any = S.d || S.r !== '' || S.t !== '';
-      if (!S.keep) S.keep = [$('.feed', box).innerHTML, $('h2', box).textContent, $('.basis', box).textContent];
-      const base = D.items.filter(x => this.ok(S, x)), hit = base.filter(x => !S.d || (S.d[0] === 'm' ? x[0] >= 42 && plus(D.base, x[0]).startsWith(S.d.slice(1)) : x[0] === +S.d));
-      $('.pl__n', fig).innerHTML = `조건에 맞는 공고 <b>${num(base.length)}건</b>`; $('.js-reset', fig).hidden = !any;
-      $('h2', box).textContent = !any ? S.keep[1] : S.d ? (S.d[0] === 'm' ? S.d.slice(1) : plus(D.base, +S.d)) + ' 마감 공고' : '조건에 맞는 공고';
-      $('.basis', box).textContent = any ? `${num(hit.length)}건` : S.keep[2];
-      $('.feed', box).innerHTML = any ? hit.slice(0, S.show).map(x => feedRow(x[6], plus(D.base, x[0]) + ' 마감', x[2], [x[3], D.reg[x[4]]].filter(Boolean).join(' · '))).join('') || '<p class="empty">조건에 맞는 공고가 없습니다. 지역이나 지원 유형을 「전체」로 바꾸어 보십시오.</p>' : S.keep[0];
-      $('.js-days', box).hidden = !any || hit.length <= S.show;
+      const any = S.d || S.r !== '' || S.t !== '';
+      const base = D.items.filter(x => this.ok(S, x)), hit = base.filter(x => !S.d || (S.d[0] === 'm' ? x[0] >= S.lim && plus(D.base, x[0]).startsWith(S.d.slice(1)) : x[0] === +S.d));
+      $('.pl__n', fig).innerHTML = `${any ? '조건에 맞는' : '마감 전'} 공고 <b>${num(base.length)}건</b>`; $('.js-reset', fig).hidden = $('.js-jump', fig).hidden = !any;
+      fill(fig, any, S.d ? (S.d[0] === 'm' ? S.d.slice(1) : plus(D.base, +S.d)) + ' 마감 공고' : '조건에 맞는 공고', `${num(hit.length)}건`,
+        hit.slice(0, S.show).map(x => feedRow(x[6], plus(D.base, x[0]) + ' 마감', x[2], [x[3], D.reg[x[4]]].filter(Boolean).join(' · '))).join('') || '<p class="empty">조건에 맞는 공고가 없습니다. 지역이나 지원 유형을 「전체」로 바꾸어 보십시오.</p>');
+      $('.js-days', fig).hidden = hit.length <= S.show;
     }
   },
 
@@ -194,7 +198,10 @@ $$('.pl[data-plate]').forEach(fig => {
     if (h.box || h.m) { if (P.tip) { tip.innerHTML = P.tip(D, h.i).map((t, i) => i ? `<span>${esc(t)}</span>` : `<b>${esc(t)}</b>`).join(''); tip.hidden = false;
       const tw = tip.offsetWidth, th = tip.offsetHeight; tip.style.left = Math.max(0, Math.min(W - tw, h.x > W / 2 ? h.x - tw - 22 : h.x + 22)) + 'px'; tip.style.top = Math.max(0, Math.min(R.H - th, h.y - th / 2)) + 'px'; } if (P.open || P.at) area.style.cursor = 'pointer'; } });
   area.addEventListener('pointerleave', hide);
-  area.addEventListener('click', e => { const b = e.target.closest('.pl__btns button'); if (b) { P.pick(D, S, b.dataset.v, fig); redraw(); return; } const h = R && (P.open || P.at) && find(e); if (!h) return; if (P.at) { P.at(D, S, h.i); redraw(); } else window.open(P.open(D, h.i), '_blank', 'noopener'); });
+  area.addEventListener('click', e => { const b = e.target.closest('.pl__btns button'); if (b) { P.pick(D, S, b.dataset.v, fig); redraw(); const k = $('.pick', fig); if (k && !k.hidden) reveal(k); return; } const h = R && (P.open || P.at) && find(e); if (!h) return; if (P.at) { P.at(D, S, h.i); redraw(); } else window.open(P.open(D, h.i), '_blank', 'noopener'); });
+  /* 「선택 지우기」: 고른 주제나 날짜만 풀고, 누른 자리로 돌아갑니다. */
+  const un = $('.js-unpick', fig); if (un) un.addEventListener('click', () => { const b = $('[aria-pressed=true]', box), v = b && b.dataset.v; if (!v) { $('.js-reset', fig).click(); $('select', fig).focus(); return; }
+    P.pick(D, S, v, fig); redraw(); const t = $$('button', box).find(x => x.dataset.v === v); if (t) { t.focus({preventScroll: true}); const r = t.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight) t.scrollIntoView({block: 'center', behavior: calm()}); } });
   getJSON(P.src).then(d => { D = d; P.init(D, S, fig); redraw(); fig.classList.add('ready'); let t = 0; new ResizeObserver(() => { if (Math.floor(area.clientWidth) === W) return; clearTimeout(t); t = setTimeout(redraw, 60); }).observe(area); }).catch(() => fig.classList.add('fail'));
 });
 
