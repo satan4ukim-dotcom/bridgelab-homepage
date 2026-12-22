@@ -408,3 +408,4 @@ dl.dash>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px}.dash
 @media (max-width:760px){
  .bars li{grid-template-columns:118px minmax(0,1fr) 58px}.sheet{grid-template-columns:1fr}
 }
+.talk{display:inline-block;margin-left:4px;vertical-align:-.25em;line-height:0}.talk img{display:block;width:auto;height:1.3em;border:1px solid var(--line);border-radius:2px}.talk:hover img,.talk:focus-visible img{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
