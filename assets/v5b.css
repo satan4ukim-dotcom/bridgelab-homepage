@@ -69,3 +69,16 @@
  .menu em{margin-top:6px}.menu canvas{height:64px;margin-top:12px}.menu .cap{margin-top:6px}
  .plate figcaption{display:block}}
 @media (prefers-reduced-motion:reduce){.plate .v,.plate .v.on{transition:none}}
+
+/* 첫 화면의 카드뉴스와 인사이트: 다섯 건만 싣습니다 */
+.more-row .btn-line small{margin-left:8px;font-size:13px;font-weight:400}
+@media (min-width:1001px){.strip{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;overflow:visible;padding:4px 0 0;margin:0}}
+.sect+.sect{border-top:0;padding-top:0}
+.sect__head h2{letter-spacing:-.035em}
+.btn-line{border-radius:0;font-size:15px;min-height:46px;padding:9px 20px}
+.posts a{grid-template-columns:96px minmax(0,1fr) minmax(0,148px);align-items:start;padding:20px 0}
+.posts b{display:block;font-size:20px;line-height:1.4;letter-spacing:-.025em}
+.posts p{margin-top:6px;font-size:15px;line-height:1.65;color:var(--muted);max-width:760px}
+.posts time,.posts span{padding-top:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.posts span small{display:block;font-size:13px}
+@media (max-width:760px){.posts a{grid-template-columns:auto minmax(0,1fr)}.posts a>div{grid-column:1/-1;grid-row:2}.posts span{text-align:right}.posts span small{display:inline;margin-left:8px}}
