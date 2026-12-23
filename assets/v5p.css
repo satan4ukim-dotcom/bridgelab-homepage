@@ -145,6 +145,10 @@
 .case dd,.rows dd{font-size:15px;line-height:1.6}
 .case .wide{background:none;padding:9px 0}
 .case__s{font-size:13px}.case__s .link{font-weight:400}
+.case__m .case__k{font-weight:600;color:var(--teal-ink)}
+.case{scroll-margin-top:96px}
+.case__img{margin:16px 0 0;overflow-x:auto;min-width:0}.case__img a{display:block;min-width:720px;max-width:960px}
+.case--fig .case__img{grid-column:1/-1}.case--fig .case__b{grid-column:2;min-width:0}.case__img img{display:block;width:100%;height:auto}
 .meter{grid-column:1/-1;margin:18px 0 0;display:grid;gap:6px}
 .meter div{display:grid;grid-template-columns:132px minmax(0,1fr) 72px;gap:14px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
 .meter svg{display:block;width:100%;height:13px}
@@ -252,7 +256,8 @@
  .ph h1{font-size:32px}.sect__head h2{font-size:24px}
  .pl__ctl{gap:8px 16px}.pl__n{margin-left:0;width:100%}
  .pl__ctl select{max-width:46vw}
- .case{grid-template-columns:1fr}.case dl>div,.rows>div{grid-template-columns:1fr}
+ .case{grid-template-columns:minmax(0,1fr)}.case dl>div,.rows>div{grid-template-columns:1fr}
+ .case--fig .case__b{grid-column:1}
  .kinds button{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px}.kinds svg{grid-column:1/-1;grid-row:2}
  .pts{grid-template-columns:1fr}.pt summary{grid-template-columns:minmax(0,1fr) auto}.pt summary span{grid-column:1/-1;grid-row:2}.pt summary span:empty{display:none}
  .rep,.rep--1{grid-template-columns:1fr 1fr}

@@ -205,6 +205,13 @@ $$('.pl[data-plate]').forEach(fig => {
   getJSON(P.src).then(d => { D = d; P.init(D, S, fig); redraw(); fig.classList.add('ready'); let t = 0; new ResizeObserver(() => { if (Math.floor(area.clientWidth) === W) return; clearTimeout(t); t = setTimeout(redraw, 60); }).observe(area); }).catch(() => fig.classList.add('fail'));
 });
 
+/* BM 주요 사례: 처음에는 몇 건만 보이고 「더보기」로 펼칩니다. 스크립트가 꺼져 있으면 모두 보입니다. */
+const cases = $('.cases');
+if (cases) { const list = $$('.case', cases), more = $('.cases__more'), step = +cases.dataset.step; let shown = +cases.dataset.first;
+  const show = () => { list.forEach((x, i) => { x.hidden = i >= shown; }); const rest = list.length - shown; more.hidden = rest <= 0; more.textContent = `더보기 (남은 ${num(rest)}건)`; };
+  more.addEventListener('click', () => { const next = list[shown]; shown += step; show(); if (next) { next.tabIndex = -1; next.focus({preventScroll: true}); next.scrollIntoView({block: 'start', behavior: calm()}); } });
+  show(); }
+
 /* 협력기업·기관: 보고서 종류로 걸러 봅니다. */
 const kinds = $('.kinds');
 if (kinds) kinds.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true';
