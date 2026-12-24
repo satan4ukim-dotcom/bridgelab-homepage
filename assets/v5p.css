@@ -117,7 +117,7 @@
 
 /* ── 이어지는 화면 안내 ── */
 .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0}
-.go h2{font-size:20px;letter-spacing:-.03em}.go .btn-line{justify-self:start}.go p{font-size:15px;line-height:1.55;color:var(--muted)}
+.go h2{font-size:20px;letter-spacing:-.03em}.go .btn-line{justify-self:start}.go__btns{display:flex;flex-wrap:wrap;gap:8px 10px}.go__btns small{margin-left:8px;font-size:13px;font-weight:400}.go p{font-size:15px;line-height:1.55;color:var(--muted)}
 
 /* ── 표와 예산 막대 ── */
 .tbl{font-size:15px}
