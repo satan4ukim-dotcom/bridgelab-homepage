@@ -241,3 +241,8 @@ if (dens) { let L2 = [], all = []; const cv = $('canvas', dens), go = () => { co
       for (let p = 1; p <= Math.ceil(all.length / per); p++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = p; b.setAttribute('aria-label', p + '쪽');
         b.addEventListener('click', () => { open(p); box.scrollIntoView({block: 'start'}); b.focus({preventScroll: true}); }); nav.append(b); }
       nav.hidden = nav.children.length < 2; btn.hidden = true; open(1); if (all[0]) all[0].focus({preventScroll: true}); }); } }
+// 서비스 안내가 화면보다 길면 아래 끝이 보일 때까지 함께 올라간 뒤에 멈춥니다(「서비스 직접 문의」가 화면 밖에 남지 않게 합니다).
+{ const s = document.querySelector('.svc--on');
+  if (s) { const fit = () => { s.style.top = ''; const cs = getComputedStyle(s), top = parseFloat(cs.top) || 0;
+      if (cs.position === 'sticky' && s.offsetHeight + top + 16 > innerHeight) s.style.top = (innerHeight - s.offsetHeight - 16) + 'px'; };
+    fit(); addEventListener('resize', fit); addEventListener('load', fit); } }

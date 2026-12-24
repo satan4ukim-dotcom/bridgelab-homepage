@@ -114,6 +114,22 @@
 .svc--on a:hover b{color:#7FE0DD}
 .svc--on .svc__f{margin-top:10px;border-top:0;padding:13px 14px;background:var(--teal-ink);color:#fff;text-align:center}
 .svc--on .svc__f:hover{background:#fff;color:var(--ink);text-decoration:none}
+/* 보고서 샘플을 받는 자리가 있는 서비스(.svc__r). 이름 링크가 항목 전체를 덮고(::before), 내려받기 링크(.svc__dl)만 그 위에 놓입니다. */
+.svc li.svc__r{position:relative;padding:12px 0;border-top:1px solid var(--line)}
+.svc li.svc__r>a{padding:0;border-top:0}
+.svc li.svc__r>a:first-child{position:static}
+.svc li.svc__r>a:first-child::before{content:"";position:absolute;inset:0}
+.svc .svc__dl{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:fit-content;margin:10px 0 9px}
+.svc .svc__dl svg{flex:none;width:40px;height:52px}
+.svc li .svc__dt{margin:0;color:inherit}
+.svc .svc__dl strong{display:block;font-size:13px;line-height:1.45;font-weight:600}
+.svc .svc__dl small{display:block;font-size:13px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc .svc__dl:hover strong{color:var(--teal-ink);text-decoration:underline;text-underline-offset:4px}
+.svc--on li.svc__r{padding:13px 22px 13px 0;border-top-color:rgba(255,255,255,.2)}
+.svc--on li.svc__r>a{padding:0}
+.svc--on li .svc__dl::after{content:none}
+.svc--on .svc__dl small{color:#C3CDDA}
+.svc--on .svc__dl:hover strong{color:#7FE0DD}
 
 /* ── 이어지는 화면 안내 ── */
 .go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0}
