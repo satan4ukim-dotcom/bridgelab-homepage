@@ -227,3 +227,7 @@ if (dens) { let L2 = [], all = []; const cv = $('canvas', dens), go = () => { co
     const g = cv.getContext('2d'); g.fillStyle = '#5B6473'; g.font = '12px "Pretendard Variable",Pretendard,sans-serif'; for (let d = 1; d < days; d++) { const t = plus(from, d); if (t.endsWith('.01')) g.fillText(t.slice(0, 7), ox + d / step * cw, 81); } };
   document.addEventListener('feed', e => { L2 = e.detail.list; all = e.detail.all; go(); }); new ResizeObserver(go).observe(dens); }
 })();
+// 2027년 통합공고: 처음 몇 건만 보이고 「더보기」를 누르면 나머지를 펼칩니다.
+{ const box = document.getElementById('notices27'), btn = box && box.querySelector('.js-n27');
+  if (btn) { const rest = [...box.querySelectorAll('.feed a')].slice(+box.dataset.first); rest.forEach(a => { a.hidden = true; }); btn.hidden = !rest.length;
+    btn.addEventListener('click', () => { rest.forEach(a => { a.hidden = false; }); btn.hidden = true; if (rest[0]) rest[0].focus({preventScroll: true}); }); } }
