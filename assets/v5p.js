@@ -231,3 +231,13 @@ if (dens) { let L2 = [], all = []; const cv = $('canvas', dens), go = () => { co
 { const box = document.getElementById('notices27'), btn = box && box.querySelector('.js-n27');
   if (btn) { const rest = [...box.querySelectorAll('.feed a')].slice(+box.dataset.first); rest.forEach(a => { a.hidden = true; }); btn.hidden = !rest.length;
     btn.addEventListener('click', () => { rest.forEach(a => { a.hidden = false; }); btn.hidden = true; if (rest[0]) rest[0].focus({preventScroll: true}); }); } }
+// 최근 접수를 시작한 공고: 처음 몇 건만 보이고, 「더보기」를 누르면 쪽 번호로 넘깁니다.
+{ const box = document.getElementById('latest'), list = box && box.querySelector('.feed[data-per]');
+  if (list) { const all = [...list.querySelectorAll('a')], first = +list.dataset.first, per = +list.dataset.per, btn = box.querySelector('.js-recent'), nav = box.querySelector('.pager');
+    const range = (a, b) => all.forEach((x, i) => { x.hidden = i < a || i >= b; });
+    range(0, first); btn.hidden = all.length <= first;
+    const open = p => { range((p - 1) * per, p * per); [...nav.children].forEach((b, i) => { if (i === p - 1) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); };
+    btn.addEventListener('click', () => {
+      for (let p = 1; p <= Math.ceil(all.length / per); p++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = p; b.setAttribute('aria-label', p + '쪽');
+        b.addEventListener('click', () => { open(p); box.scrollIntoView({block: 'start'}); b.focus({preventScroll: true}); }); nav.append(b); }
+      nav.hidden = nav.children.length < 2; btn.hidden = true; open(1); if (all[0]) all[0].focus({preventScroll: true}); }); } }
