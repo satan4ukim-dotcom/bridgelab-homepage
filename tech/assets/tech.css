@@ -1,0 +1,67 @@
+/* 기술찾기(tech/). v5p.css 다음에 읽습니다. */
+.tf__q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:end;border-bottom:2px solid var(--ink)}
+.tf__q input{font:inherit;font-size:20px;letter-spacing:-.02em;min-height:60px;width:100%;border:0;border-radius:0;background:none;color:var(--ink);padding:10px 0;appearance:none}
+.tf__q input::placeholder{color:#6B7482;opacity:1}
+.tf__q input:focus{outline:0}.tf__q:focus-within{border-bottom-color:var(--teal)}
+.tf__q .btn-line{margin-bottom:7px}
+.tf__ex{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+.tf__ex .txtbtn{font-weight:400;color:var(--ink);min-height:40px}
+.tf__p{margin-top:32px}
+.tf__w table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px}
+.tf__w thead td,.tf__w tbody th{width:176px}
+.tf__w th,.tf__w td{padding:0;text-align:left;border-bottom:1px solid var(--line);height:44px}
+.tf__w thead th,.tf__w thead td{border-bottom:1px solid var(--ink);vertical-align:bottom}
+.tf__w button{font:inherit;color:var(--ink);background:none;border:0;width:100%;height:100%;min-height:44px;padding:0 8px 0 0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tf__w thead button{font-size:13px;line-height:1.35;font-weight:600;display:block;padding:8px 8px 8px 0}
+.tf__w tbody th button{font-size:15px;justify-content:space-between;padding-right:20px}
+.tf__w b{font-weight:600;letter-spacing:-.02em}
+.tf__w em{font-style:normal;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400}
+.tf__w span{display:flex;flex-wrap:wrap;gap:3px;max-width:60px}
+.tf__w i{width:3px;height:14px;background:var(--ink)}
+.tf__w i.off{background:#C9D2DA}
+.tf__w button:hover em,.tf__w button:hover b,.tf__w thead button:hover{color:var(--teal-ink);text-decoration:underline;text-underline-offset:4px}
+.tf__w button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--teal)}
+.tf__w button[aria-pressed=true] b,.tf__w button[aria-pressed=true] em,.tf__w thead button[aria-pressed=true]{color:var(--teal-ink);font-weight:600}
+.tf__w button:focus-visible{outline-offset:-2px}
+.tf__s{display:none}
+.tf__h{margin-top:48px;justify-content:flex-start;gap:4px 16px;scroll-margin-top:92px}.tf__h h2:focus{outline:0}
+.tf__h .txtbtn{margin-left:auto}
+.tf__l a{grid-template-columns:minmax(0,1fr) 260px 128px;gap:4px 32px;padding:15px 0;align-items:start}
+.tf__l b{display:block;font-size:17px;font-weight:600;line-height:1.45}
+.tf__l p{font-size:15px;line-height:1.55;color:var(--muted);margin-top:2px}
+.tf__l small{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.tf__u,.tf__m{font-size:15px;line-height:1.5}.tf__m{font-size:13px;color:var(--teal-ink);font-weight:600}.tf__m small{font-weight:400}
+.tf__0{border-top:2px solid var(--ink);padding:22px 0}.tf__0 b{font-size:20px;letter-spacing:-.03em}.tf__0 p{font-size:15px;color:var(--muted);margin:4px 0 16px}
+.no-js .tf__q,.no-js .tf__ex,.no-js .tf__s{display:none}
+
+.tk{margin-top:56px}
+.tk__lead{font-size:17px;line-height:1.7}
+.tk__f{margin:24px 0 0;border-top:1px solid var(--line);padding-top:18px}
+.tk__f>div{overflow-x:auto}.tk__f svg{display:block;width:100%;height:auto;min-width:680px;font-family:var(--font)}
+.tk__f figcaption{margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted)}
+.tk .tbl--txt tbody th{width:34%}.tk .tbl--txt td{width:33%}
+.tk__own.tbl--txt tbody th{width:28%;min-width:0}.tk__own.tbl--txt td{width:auto}.tk__own.tbl--txt th,.tk__own.tbl--txt td{padding-right:16px}.nw{white-space:nowrap}
+.tk .tbl{font-size:15px}
+.tk__r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:0;border-top:2px solid var(--ink)}
+.tk__r>div{padding:14px 0 4px}.tk__r dt{font-size:13px;line-height:1.5;color:var(--muted)}
+.tk__r dd{margin:0}.tk__r b{display:block;font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:4px 0 6px}.tk__r span{display:block;font-size:15px;line-height:1.6}
+.tk__u{grid-template-columns:repeat(2,minmax(0,1fr))}.tk__u li{font-size:15px;line-height:1.6;padding:8px 0;border-bottom:1px solid var(--line)}
+.tk__n a{grid-template-columns:minmax(0,1fr) auto}
+.tk__a dd small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}.tk__i .link{display:block}
+.tk__a .btn-line{justify-content:center;gap:8px;margin-bottom:0}.tk__a .btn-fill{margin-top:14px}.tk__a .btn-line small,.tk__dl small{font-size:13px;font-weight:400}.tk__dl{display:none;margin-top:18px}
+@media (max-width:1000px){.tk__dl{display:block}.tk__dl .btn-line{gap:8px}}
+.tk__a .btn-fill{color:#fff}.tk__a p{font-size:13px;line-height:1.55;color:var(--muted)}
+
+@media (max-width:900px){
+ .tf__w{display:none}.tf__s{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+ .tf__p .pl__h p,.tf__p figcaption{display:none}
+ .tf__s label{font-size:13px;color:var(--muted);min-width:0}
+ .tf__s select{display:block;font:inherit;font-size:15px;font-weight:600;color:var(--ink);width:100%;min-height:46px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:#fff}
+ .tf__l a{grid-template-columns:minmax(0,1fr)}.tf__u small,.tf__m small{display:inline;margin-right:8px}.tf__u{font-size:13px}
+}
+@media (max-width:760px){
+ .tk{margin-top:44px}.tk__r,.tk__u{grid-template-columns:1fr}.tk__r>div{border-bottom:1px solid var(--line);padding-bottom:14px}
+ .tk .tbl--txt th,.tk .tbl--txt td{width:auto}
+ .tf__q input{font-size:17px}
+}
+@media (max-width:480px){.tf__s{grid-template-columns:1fr;gap:14px}}

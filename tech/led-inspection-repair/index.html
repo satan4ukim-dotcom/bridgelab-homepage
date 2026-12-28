@@ -1,0 +1,333 @@
+<!doctype html>
+<!-- build_tech.py가 만든 파일입니다. 고칠 때는 그 파일을 고친 뒤 다시 실행합니다. -->
+<html lang="ko" class="no-js" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED·전자부품의 불량 검사와 교체 기술 | 브릿지랩</title>
+<meta name="description" content="전류를 공급하기 전에 불량 소자를 예측하고, 작은 소자를 떼어 새 소자로 교체합니다. 적용 제품: 마이크로 LED 디스플레이 패널, 메모리 카드 등 인쇄회로기판에 소자를 실장한 부품, 자동광학검사 장비, 리페어 장비.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브릿지랩 (Bridgelab)">
+<meta property="og:title" content="LED·전자부품의 불량 검사와 교체 기술 | 브릿지랩">
+<meta property="og:description" content="전류를 공급하기 전에 불량 소자를 예측하고, 작은 소자를 떼어 새 소자로 교체합니다. 적용 제품: 마이크로 LED 디스플레이 패널, 메모리 카드 등 인쇄회로기판에 소자를 실장한 부품, 자동광학검사 장비, 리페어 장비.">
+<meta property="og:url" content="https://www.bridgelab.co.kr/tech/led-inspection-repair/">
+<meta property="og:image" content="https://www.bridgelab.co.kr/assets/img/share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="브릿지랩, 과제에도 궁합이 있습니다">
+<link rel="canonical" href="https://www.bridgelab.co.kr/tech/led-inspection-repair/">
+<link rel="icon" href="../../assets/symbol.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B1D3A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/base-v4.css">
+<link rel="stylesheet" href="../../assets/v5.css">
+<link rel="stylesheet" href="../../assets/v5p.css">
+<script src="../../assets/home.js"></script>
+<script src="../../assets/v5.js" defer></script>
+<script src="../../assets/v5p.js" defer></script>
+<link rel="stylesheet" href="../../tech/assets/tech.css">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd">
+<div class="wrap hd__in">
+<a class="brand" href="https://www.bridgelab.co.kr/" aria-label="브릿지랩 홈"><img src="../../assets/symbol.svg" alt="" width="36" height="25">BRIDGELAB</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+<nav class="nav" id="site-nav" aria-label="주 메뉴">
+<ul>
+<li><a href="https://www.bridgelab.co.kr/policy/">정책동향</a></li>
+<li><a href="https://www.bridgelab.co.kr/programs/">정부지원사업</a></li>
+<li><a href="https://www.bridgelab.co.kr/funds/">투자조합</a></li>
+<li><a href="https://www.bridgelab.co.kr/bm/">BM 설계 및 피보팅</a></li>
+<li><a href="../../tech/index.html" aria-current="true">기술찾기</a></li>
+<li><a href="https://www.bridgelab.co.kr/partnership/">기술사업화 협력 설계</a></li>
+<li class="nav__sub"><a href="https://www.bridgelab.co.kr/partners/">협력기업</a></li>
+<li class="nav__sub"><a href="https://www.bridgelab.co.kr/about/">회사 소개</a></li>
+<li><a class="cta" href="https://www.bridgelab.co.kr/contact/">상담 신청</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="ph"><div class="wrap ph__in"><div><a class="up" href="../index.html">기술찾기</a><br><h1>LED·전자부품의 불량 검사와 교체</h1></div><p>전류를 공급하기 전에 불량 소자를 예측하고, 작은 소자를 떼어 새 소자로 교체합니다.</p></div></section><section class="sect"><div class="wrap cols"><div><p class="tk__lead">전류 공급 전에 불량 소자를 예측하고 발열 위치를 확인하는 검사 발명 2건과, 불량 소자를 제거하고 새 소자로 교체하는 리페어 발명 3건의 국내 등록특허를 소개합니다.</p><p class="tk__dl"><a class="btn-line" href="led-inspection-repair.pdf" download="기술소개서_LED·전자부품의 불량 검사와 교체.pdf">기술소개서 내려받기 <small>PDF 1.3MB</small></a></p><figure class="tk__f"><div tabindex="0" role="group" aria-label="도식(좁은 화면에서는 좌우로 이동)"><svg role="img" aria-label="LED·전자부품의 불량 검사와 교체 도식" viewBox="0 0 900 138" xmlns="http://www.w3.org/2000/svg" font-family="PL,'Malgun Gothic',sans-serif" font-size="15.5" fill="#0D0D0D">
+<defs><marker id="f0-n1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#163E73"/></marker></defs>
+<rect x="1" y="1" width="211" height="136" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6" />
+<text x="13" y="24" font-size="16.5" font-weight="700" fill="#0A1F3D">1. 전류 공급 전 검사</text>
+<text x="106.5" y="127" font-weight="700" text-anchor="middle">영상으로 불량 예측</text>
+<path d="M215 69H228" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<rect x="33" y="96" width="148" height="9" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<rect x="230" y="1" width="211" height="136" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6" />
+<text x="242" y="24" font-size="16.5" font-weight="700" fill="#0A1F3D">2. 불량 소자 제거</text>
+<text x="335.5" y="127" font-weight="700" text-anchor="middle">점착필름, 회전 스탬프</text>
+<path d="M444 69H457" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<rect x="262" y="96" width="148" height="9" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<rect x="459" y="1" width="211" height="136" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6" />
+<text x="471" y="24" font-size="16.5" font-weight="700" fill="#0A1F3D">3. 새 소자 접합</text>
+<text x="564.5" y="127" font-weight="700" text-anchor="middle">하중 제한 스탬프</text>
+<path d="M673 69H686" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<rect x="491" y="96" width="148" height="9" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<rect x="688" y="1" width="211" height="136" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6" />
+<text x="700" y="24" font-size="16.5" font-weight="700" fill="#0A1F3D">4. 열화상·실화상 검사</text>
+<text x="793.5" y="127" font-weight="700" text-anchor="middle">발열 위치 확인</text>
+<rect x="720" y="96" width="148" height="9" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<circle cx="45" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="59" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="41" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="81" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="95" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="77" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="117" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="131" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="113" y="80.5" width="22" height="11" fill="#fff" stroke="#0A1F3D" stroke-width="1.6" />
+<path d="M115 82.0L133 90.0M133 82.0L115 90.0" fill="none" stroke="#0A1F3D" stroke-width="1.6"/>
+<circle cx="153" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="167" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="149" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<rect x="91" y="36" width="30" height="17" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="2" />
+<rect x="100" y="53" width="12" height="6" fill="#E0A800" />
+<path d="M100 60L56 78M112 60L170 78" fill="none" stroke="#E0A800" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="274" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="288" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="270" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="310" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="324" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="306" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="382" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="396" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="378" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<rect x="325" y="41" width="48" height="10" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<rect x="325" y="33" width="48" height="8" fill="#7CA6D8" />
+<circle cx="342" cy="64.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="356" cy="64.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="338" y="51.5" width="22" height="11" fill="#fff" stroke="#0A1F3D" stroke-width="1.6" />
+<path d="M340 53.0L358 61.0M358 53.0L340 61.0" fill="none" stroke="#0A1F3D" stroke-width="1.6"/>
+<path d="M394 78V46" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<circle cx="503" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="517" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="499" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="539" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="553" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="535" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="611" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="625" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="607" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<rect x="554" y="34" width="48" height="16" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<path d="M560 50V34M568 50V34M576 50V34M584 50V34M592 50V34M600 50V34" fill="none" stroke="#E0A800" stroke-width="1.6"/>
+<circle cx="571" cy="64.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="585" cy="64.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="567" y="51.5" width="22" height="11" fill="#2D5FA6" />
+<path d="M622 46V78" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<path d="M571 90.5h14" fill="none" stroke="#E0A800" stroke-width="3"/>
+<circle cx="732" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="746" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="728" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="768" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="782" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="764" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="804" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="818" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="800" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<circle cx="840" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="854" cy="93.5" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="836" y="80.5" width="22" height="11" fill="#2D5FA6" />
+<path d="M811 78V38" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)"/>
+<path d="M801 68L821 52" fill="none" stroke="#E0A800" stroke-width="6"/>
+<path d="M812 60H852" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-n1)" stroke-dasharray="4 3"/>
+<text x="800" y="48" font-size="15" text-anchor="end">적외선</text>
+<text x="866" y="49" font-size="15" text-anchor="middle">가시광</text>
+</svg></div></figure><figure class="tk__f"><div tabindex="0" role="group" aria-label="도식(좁은 화면에서는 좌우로 이동)"><svg role="img" aria-label="그림 1. 공정 순서와 발명별 구조. 노란색은 발명을 적용하는 부분입니다. ②와 ③은 굳은 솔더를 녹여 소자를 제거하므로 가열 접합 후에 배치했고, ⑤의 위치는 발열을 확인하는 검사의 적용 예시입니다." viewBox="0 0 900 563" xmlns="http://www.w3.org/2000/svg" font-family="PL,'Malgun Gothic',sans-serif" font-size="16" fill="#0D0D0D">
+<defs><marker id="f1-n2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#163E73"/></marker></defs>
+<text x="3" y="18" font-size="17" font-weight="700" fill="#0A1F3D">가. 검사와 리페어의 공정 순서</text>
+<rect x="1" y="28" width="898" height="118" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6" />
+<rect x="14" y="40" width="104" height="48" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" rx="4" />
+<text x="66.0" y="70" font-weight="700" text-anchor="middle">소자 전사</text>
+<rect x="146" y="40" width="150" height="48" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="4" />
+<text x="221.0" y="60" font-weight="700" text-anchor="middle">전류 공급 전 검사</text>
+<text x="221.0" y="80" font-size="16" font-weight="700" fill="#163E73" text-anchor="middle">①</text>
+<path d="M122 64H143" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="324" y="40" width="150" height="48" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="4" />
+<text x="399.0" y="60" font-weight="700" text-anchor="middle">1차 리페어</text>
+<text x="399.0" y="80" font-size="16" font-weight="700" fill="#163E73" text-anchor="middle">④</text>
+<path d="M300 64H321" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="502" y="40" width="136" height="48" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" rx="4" />
+<text x="570.0" y="60" font-weight="700" text-anchor="middle">가열 접합</text>
+<text x="570.0" y="80" font-size="16" text-anchor="middle">(리플로우)</text>
+<path d="M478 64H499" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="666" y="40" width="150" height="48" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="4" />
+<text x="741.0" y="60" font-weight="700" text-anchor="middle">전류 공급 후 검사</text>
+<text x="741.0" y="80" font-size="16" font-weight="700" fill="#163E73" text-anchor="middle">⑤</text>
+<path d="M642 64H663" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="842" y="40" width="46" height="48" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" rx="4" />
+<text x="865.0" y="70" font-weight="700" text-anchor="middle">완료</text>
+<path d="M820 64H839" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<path d="M741 91V121H722" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="572" y="104" width="148" height="34" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="4" />
+<text x="646" y="127" font-weight="700" text-anchor="middle">2차 리페어 ②③④</text>
+<path d="M569 121H541V92" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<text x="752" y="118" font-size="15">불량 발견 시</text>
+<text x="3" y="172" font-size="17" font-weight="700" fill="#0A1F3D">나. 발명별 구조</text>
+<rect x="1" y="182" width="290" height="184" fill="#fff" stroke="#E0A800" stroke-width="1.6" rx="6" />
+<rect x="305" y="182" width="290" height="184" fill="#fff" stroke="#E0A800" stroke-width="1.6" rx="6" />
+<rect x="609" y="182" width="290" height="184" fill="#fff" stroke="#E0A800" stroke-width="1.6" rx="6" />
+<rect x="1" y="376" width="442" height="184" fill="#fff" stroke="#E0A800" stroke-width="1.6" rx="6" />
+<rect x="457" y="376" width="442" height="184" fill="#fff" stroke="#E0A800" stroke-width="1.6" rx="6" />
+<rect x="16" y="200" width="56" height="50" fill="#5a6f8c" />
+<rect x="34" y="212" width="20" height="10" fill="#fff" />
+<rect x="34" y="228" width="20" height="10" fill="#fff" />
+<text x="44" y="270" font-size="15" text-anchor="middle">전류 끔</text>
+<rect x="86" y="200" width="56" height="50" fill="#5a6f8c" />
+<rect x="104" y="212" width="20" height="10" fill="#fff" />
+<rect x="104" y="228" width="20" height="10" fill="#fff" />
+<text x="114" y="270" font-size="15" text-anchor="middle">전류 켬</text>
+<ellipse cx="114" cy="225" rx="21" ry="20" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M148 225H166" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="171" y="200" width="108" height="50" fill="#FFF3C4" stroke="#E0A800" stroke-width="2" rx="4" />
+<text x="225" y="221" font-size="15" font-weight="700" text-anchor="middle">영상의 차이를</text>
+<text x="225" y="241" font-size="15" font-weight="700" text-anchor="middle">인공지능 학습</text>
+<path d="M225 253V270" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<text x="225" y="291" font-size="15" text-anchor="middle">정상·불량 예측</text>
+<text x="13" y="334" font-weight="700" fill="#163E73">① 전류 공급 전 불량 예측</text>
+<text x="13" y="355">10-2865700</text>
+<rect x="321" y="300" width="176" height="10" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<circle cx="331" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="345" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="327" y="283" width="22" height="11" fill="#2D5FA6" />
+<circle cx="366" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="380" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="362" y="283" width="22" height="11" fill="#2D5FA6" />
+<circle cx="401" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="417" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="397" y="280" width="24" height="14" fill="#fff" stroke="#0A1F3D" stroke-width="1.6" />
+<path d="M399 281.5L419 292.5M419 281.5L399 292.5" fill="none" stroke="#0A1F3D" stroke-width="1.6"/>
+<circle cx="436" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="450" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="432" y="283" width="22" height="11" fill="#2D5FA6" />
+<circle cx="471" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="485" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="467" y="283" width="22" height="11" fill="#2D5FA6" />
+<circle cx="335" cy="258" r="9" fill="#fff" stroke="#5a6f8c" stroke-width="1.6"/>
+<circle cx="483" cy="258" r="9" fill="#fff" stroke="#5a6f8c" stroke-width="1.6"/>
+<path d="M335 267L389 278H429L483 267" fill="none" stroke="#E0A800" stroke-width="4.5"/>
+<path d="M389 275A20 20 0 0 1 429 275Z" fill="#DEEBF7" stroke="#5a6f8c" stroke-width="1.6"/>
+<path d="M409 200V250" fill="none" stroke="#163E73" stroke-width="3" marker-end="url(#f1-n2)"/>
+<text x="419" y="214" font-size="15">레이저</text>
+<text x="435" y="243" font-size="15">가압지그</text>
+<text x="501" y="276" font-size="15">점착필름</text>
+<path d="M431 262L437 247" fill="none" stroke="#5a6f8c" stroke-width="1"/>
+<path d="M470 271H498" fill="none" stroke="#5a6f8c" stroke-width="1"/>
+<text x="505" y="309" font-size="15">기판</text>
+<text x="317" y="334" font-weight="700" fill="#163E73">② 점착필름 리페어</text>
+<text x="317" y="355">10-1918106</text>
+<rect x="633" y="300" width="150" height="10" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<circle cx="697" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="719" cy="296" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="693" y="277" width="30" height="17" fill="#fff" stroke="#0A1F3D" stroke-width="1.6" />
+<path d="M695 278.5L721 292.5M721 278.5L695 292.5" fill="none" stroke="#0A1F3D" stroke-width="1.6"/>
+<rect x="653" y="246" width="110" height="16" fill="#DEEBF7" stroke="#5a6f8c" stroke-width="1.4" />
+<rect x="653" y="262" width="37" height="19" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<rect x="726" y="262" width="37" height="19" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<rect x="659" y="281" width="26" height="5" fill="#0A1F3D" />
+<rect x="731" y="281" width="26" height="5" fill="#0A1F3D" />
+<rect x="701" y="194" width="14" height="52" fill="#fff" stroke="#5a6f8c" stroke-width="1.4" />
+<path d="M701 205L715 200M701 212L715 207M701 219L715 214M701 226L715 221M701 233L715 228M701 240L715 235M701 247L715 242" fill="none" stroke="#5a6f8c" stroke-width="1.3"/>
+<rect x="689" y="204" width="11" height="22" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.6" />
+<rect x="716" y="204" width="11" height="22" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.6" />
+<path d="M685 236A24 8 0 0 0 731 236" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-n2)"/>
+<path d="M667 238V200" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<text x="735" y="220" font-size="15">가이드</text>
+<text x="739" y="240" font-size="15" fill="#163E73">회전하며 상승</text>
+<text x="771" y="277" font-size="15">점착층</text>
+<text x="771" y="297" font-size="15">가열부</text>
+<path d="M759 284L769 291" fill="none" stroke="#5a6f8c" stroke-width="1"/>
+<text x="621" y="334" font-weight="700" fill="#163E73">③ 불량 소자 제거 스탬프</text>
+<text x="621" y="355">10-2459616</text>
+<rect x="16" y="492" width="412" height="10" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<rect x="48" y="404" width="54" height="44" fill="#7CA6D8" />
+<rect x="68" y="448" width="14" height="28" fill="#DEEBF7" stroke="#5a6f8c" stroke-width="1.4" />
+<circle cx="75" cy="486" r="4" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="1"/>
+<path d="M112 448V476" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<text x="80" y="398" font-size="15" text-anchor="middle">1. 접속소재 전사</text>
+<rect x="188" y="410" width="62" height="18" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<path d="M196 428q5 -9 0 -18M204 428q5 -9 0 -18M212 428q5 -9 0 -18M220 428q5 -9 0 -18M228 428q5 -9 0 -18M236 428q5 -9 0 -18M244 428q5 -9 0 -18" fill="none" stroke="#E0A800" stroke-width="1.8"/>
+<rect x="188" y="428" width="62" height="16" fill="#7CA6D8" />
+<rect x="188" y="404" width="62" height="6" fill="#7CA6D8" />
+<rect x="206" y="445" width="26" height="13" fill="#2D5FA6" />
+<circle cx="212" cy="489" r="2.6" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="1"/>
+<circle cx="226" cy="489" r="2.6" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="1"/>
+<path d="M264 448V476" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<text x="219" y="398" font-size="15" text-anchor="middle">2. 소자 전사</text>
+<text x="364" y="398" font-size="15" text-anchor="middle">3. 가압·가열 접합</text>
+<rect x="310" y="404" width="108" height="36" fill="#7CA6D8" />
+<rect x="313" y="440" width="26" height="33" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<rect x="389" y="440" width="26" height="33" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" />
+<rect x="351" y="440" width="26" height="33" fill="#0A1F3D" />
+<circle cx="319" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="333" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="315" y="474" width="22" height="11" fill="#2D5FA6" />
+<circle cx="357" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="371" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="353" y="474" width="22" height="11" fill="#2D5FA6" />
+<circle cx="395" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="409" cy="487" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="391" y="474" width="22" height="11" fill="#2D5FA6" />
+<text x="270" y="470" font-size="15"></text>
+<text x="13" y="528" font-weight="700" fill="#163E73">④ 새 소자 교체 스탬프</text>
+<text x="13" y="549">10-2435883</text>
+<text x="214" y="549" font-size="15">노란색은 하중 제어부와 완충층</text>
+<rect x="473" y="492" width="190" height="10" fill="#E7E9EE" stroke="#5a6f8c" stroke-width="1" />
+<circle cx="485" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="501" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="481" y="475" width="24" height="11" fill="#2D5FA6" />
+<circle cx="559" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="575" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="555" y="475" width="24" height="11" fill="#2D5FA6" />
+<circle cx="633" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<circle cx="649" cy="488" r="2.3" fill="#0A1F3D" stroke="#0A1F3D" stroke-width="0.5"/>
+<rect x="629" y="475" width="24" height="11" fill="#2D5FA6" />
+<path d="M567 471V415" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<path d="M552 460L582 434" fill="none" stroke="#E0A800" stroke-width="8"/>
+<path d="M571 447H679V415" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)" stroke-dasharray="5 4"/>
+<path d="M667 457L691 437" fill="none" stroke="#5a6f8c" stroke-width="5"/>
+<rect x="523" y="386" width="88" height="26" fill="#DEEBF7" stroke="#5a6f8c" stroke-width="1.4" rx="3" />
+<text x="567" y="404" font-size="15" font-weight="700" text-anchor="middle">열화상</text>
+<rect x="635" y="386" width="88" height="26" fill="#DEEBF7" stroke="#5a6f8c" stroke-width="1.4" rx="3" />
+<text x="679" y="404" font-size="15" font-weight="700" text-anchor="middle">실화상</text>
+<path d="M612 399H634" fill="none" stroke="#163E73" stroke-width="2.4"/>
+<path d="M726 399H757" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f1-n2)"/>
+<rect x="761" y="386" width="124" height="26" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.8" rx="3" />
+<text x="823" y="404" font-size="15" font-weight="700" text-anchor="middle">양호·불량 판별</text>
+<text x="473" y="452" font-size="15">빔스플리터</text>
+<text x="559" y="430" font-size="15" text-anchor="end">적외선</text>
+<text x="625" y="438" font-size="15" text-anchor="middle">가시광</text>
+<text x="699" y="452" font-size="15">거울</text>
+<text x="671" y="500" font-size="15">기판 위 소자</text>
+<text x="469" y="528" font-weight="700" fill="#163E73">⑤ 열화상·실화상 동시 검사</text>
+<text x="469" y="549">10-2708531</text>
+</svg></div><figcaption><b>공정 순서와 발명별 구조.</b> 노란색은 발명을 적용하는 부분입니다. ②와 ③은 굳은 솔더를 녹여 소자를 제거하므로 가열 접합 후에 배치했고, ⑤의 위치는 발열을 확인하는 검사의 적용 예시입니다.</figcaption></figure><section class="tk"><div class="sect__head"><h2>검사·리페어 공정의 문제와 해결 방식</h2></div><div class="tw"><table class="tbl tbl--txt "><thead><tr><th scope="col">검사·리페어 공정의 문제</th><th scope="col">이 기술의 해결 방식</th><th scope="col">적용 효과</th></tr></thead><tbody><tr><th scope="row">가열 접합 후 발견되는 불량<small>접합된 소자를 제거하고 솔더(접합용 금속)를<br>다시 형성하는 시간과 비용 발생</small></th><td data-h="이 기술의 해결 방식">전류를 끄고 켠 영상을 인공지능이 학습해 전류 공급 전에 불량 예측</td><td data-h="적용 효과">가열 접합 후의 리페어를 줄여 시간과 비용 절감 가능</td></tr><tr><th scope="row">진공흡착의 크기 한계<small>폭 0.5 mm 또는 두께 20 μm보다 작은 소자의 제거 곤란</small></th><td data-h="이 기술의 해결 방식">투명한 점착필름을 소자에 밀착하고 레이저로 솔더 용융</td><td data-h="적용 효과">소자의 면적과 두께에 따른 제약을 줄인 제거 공정</td></tr><tr><th scope="row">제거 중 소자 이탈<small>소자를 분리하는 힘이 부족해 제거 실패</small></th><td data-h="이 기술의 해결 방식">점착층에 소자를 고정하고 회전하며 상승하는 스탬프 사용</td><td data-h="적용 효과">기판에서 불량 소자를 안정적으로 분리</td></tr><tr><th scope="row">교체 과정의 소자 파손<small>과한 압력에 의한 새 소자 파손과 주변 소자 손상</small></th><td data-h="이 기술의 해결 방식">힘을 받으면 휘는 기둥과 완충층을 스탬프에 배치</td><td data-h="적용 효과">새 소자에 파손 한계보다 작은 하중 적용</td></tr><tr><th scope="row">고배율 발열 관찰의 한계<small>적외선 렌즈와 소자의 거리가 짧아 가시광 동시 관찰 곤란</small></th><td data-h="이 기술의 해결 방식">가시광은 반사하고 적외선은 투과하는 빔스플리터 배치</td><td data-h="적용 효과">열화상과 실화상을 함께 얻는 고배율 검사 가능</td></tr></tbody></table></div></section><section class="tk"><div class="sect__head"><h2>명세서에 기재된 결과</h2></div><dl class="tk__r"><div><dt>명세서의 그래프, 수직 입사</dt><dd><b>적외선 투과 96.6%</b><span>중심파장 9.75 μm와 10.1 μm 대역의 빔스플리터 특성(10-2708531)</span></dd></div><div><dt>영상 비교, LED</dt><dd><b>정상·불량 소자 구분</b><span>전류를 끄고 켠 두 영상의 차이로 학습 영상 분류(10-2865700)</span></dd></div><div><dt>기존 진공흡착과 비교</dt><dd><b>폭 0.5 mm 미만</b><span>진공흡착이 어려운 작은 소자를 점착필름으로 제거(10-1918106)</span></dd></div></dl><p class="foot-note">투과율은 명세서에 측정값과 계산값의 구분이 없습니다. 리페어 발명은 장치의 구조와 작동 순서를 기재한 발명이므로, 제거·교체 성공률과 불량 판정 정확도는 기업 시료로 확인하는 단계입니다.</p></section><section class="tk"><div class="sect__head"><h2>적용 제품과 검토 권장 기업</h2></div><div class="roles tk__u"><div><h3>적용 제품</h3><ul><li>마이크로 LED 디스플레이 패널</li><li>메모리 카드 등 인쇄회로기판에 소자를 실장한 부품</li><li>자동광학검사 장비, 리페어 장비</li></ul></div><div><h3>검토 권장 기업</h3><ul><li>LED 패널 제조사: 불량 소자 교체 공정 개선</li><li>검사·리페어 장비 제조사: 판정·광학·스탬프 개발</li><li>전자부품 실장 기업: 실장 불량의 조기 검출</li></ul></div></div></section><section class="tk"><div class="sect__head"><h2>권리 현황</h2><span class="basis num">5건</span></div><div class="tw"><table class="tbl tbl--txt tk__own"><thead><tr><th scope="col">발명의 명칭</th><th scope="col">국내 등록</th><th scope="col">만료 예정</th><th scope="col">해외 등록</th><th scope="col">권리자</th></tr></thead><tbody><tr><th scope="row">소자 검사 방법 등</th><td data-h="국내 등록"><span class="nw">10-2865700</span><br><span class="nw">(2025.09.24)</span></td><td data-h="만료 예정"><span class="nw">2041.12.13</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr><tr><th scope="row">불량소자의 리페어 방법 등</th><td data-h="국내 등록"><span class="nw">10-1918106</span><br><span class="nw">(2018.11.07)</span></td><td data-h="만료 예정"><span class="nw">2037.01.25</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr><tr><th scope="row">불량 소자 제거용 스탬프 등</th><td data-h="국내 등록"><span class="nw">10-2459616</span><br><span class="nw">(2022.10.24)</span></td><td data-h="만료 예정"><span class="nw">2040.09.07</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr><tr><th scope="row">소자 리페어 장치</th><td data-h="국내 등록"><span class="nw">10-2435883</span><br><span class="nw">(2022.08.19)</span></td><td data-h="만료 예정"><span class="nw">2040.08.31</span></td><td data-h="해외 등록">등록 없음<br>(미국 출원 심사 중)</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr><tr><th scope="row">다중 굴절률층을 이용한<br>빔스플리터 등</th><td data-h="국내 등록"><span class="nw">10-2708531</span><br><span class="nw">(2024.09.13)</span></td><td data-h="만료 예정"><span class="nw">2041.12.13</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr></tbody></table></div><p class="foot-note">권리 상태는 2026.12 기준이며, 국내 만료 예정일은 출원일부터 20년으로 계산했습니다. 「등」으로 적은 발명은 명칭의 앞부분만 옮겼습니다.</p></section><section class="tk"><div class="sect__head"><h2>함께 볼 기술</h2></div><div class="feed tk__n"><a href="../thin-film-thermal-conductivity/index.html"><b>나노 박막의 두께 방향 열전도도 측정</b><span>측정·검사</span></a><a href="../ultrasonic-sensor-parts/index.html"><b>초음파 센서의 신호 증폭과 보호</b><span>측정·검사</span></a><a href="../wafer-film-thickness/index.html"><b>웨이퍼 박막의 두께 측정</b><span>측정·검사</span></a><a href="../fingerprint-vein-recognition/index.html"><b>초음파 지문·손가락 정맥 인식</b><span>측정·검사</span></a></div></section></div><aside class="svc facts tk__a" aria-label="기술 정보"><h2>기술 정보</h2><dl>
+<div><dt>해결할 일</dt><dd><a class="link" href="../index.html?job=me">측정·검사</a></dd></div>
+<div><dt>적용 산업</dt><dd class="tk__i"><a class="link" href="../index.html?ind=S">반도체·디스플레이</a> <a class="link" href="../index.html?ind=E">전자·통신</a> </dd></div>
+<div><dt>보유 기관</dt><dd>재단법인 파동에너지 극한제어 연구단<small>특허별 권리자는 권리 현황 참고</small></dd></div><div><dt>국내 권리</dt><dd>등록 5건<small>2018.11~2025.09</small></dd></div><div><dt>해외 권리</dt><dd>출원 1건<small>미국, 심사 중</small></dd></div><div><dt>국내 존속기간</dt><dd>2037.01~2041.12<small>특허별 만료 예정 시기</small></dd></div><div><dt>협력 방식</dt><dd>기술이전, 공동연구<small>시료 평가부터 시작</small></dd></div></dl>
+<a class="btn-line btn-fill" href="led-inspection-repair.pdf" download="기술소개서_LED·전자부품의 불량 검사와 교체.pdf">기술소개서 내려받기 <small>PDF 1.3MB</small></a>
+<a class="btn-line" href="https://www.bridgelab.co.kr/contact/?service=%EA%B8%B0%EC%88%A0%EC%B0%BE%EA%B8%B0%20-%20LED%C2%B7%EC%A0%84%EC%9E%90%EB%B6%80%ED%92%88%EC%9D%98%20%EB%B6%88%EB%9F%89%20%EA%B2%80%EC%82%AC%EC%99%80%20%EA%B5%90%EC%B2%B4&amp;topic=rnd">기술 상담 신청</a></aside></div></section>
+</main>
+
+<footer class="ft">
+<div class="wrap ft__in">
+<div>
+<p>브릿지랩 · 대표 김용만 · 사업자등록번호 888-24-02248<br>본사 대전광역시 서구 둔산로137번길 21, 8층 8162호(둔산동, 대승빌딩)<br>연구실 대전광역시 유성구 대덕대로 582, 6층(도룡동, 옥토빌딩)</p>
+<ul>
+<li><a href="https://www.bridgelab.co.kr/partners/">협력기업·기관</a></li>
+<li><a href="https://www.bridgelab.co.kr/about/">브릿지랩 소개</a></li>
+<li><a href="https://www.bridgelab.co.kr/board/">인사이트</a></li>
+<li><a href="https://www.bridgelab.co.kr/data/">데이터 랩</a></li>
+<li><a href="https://www.bridgelab.co.kr/contact/">상담 신청</a></li>
+</ul>
+</div>
+<p class="ft__copy">© 2026 BRIDGELAB</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- build_tech.py가 만든 파일입니다. 고칠 때는 그 파일을 고친 뒤 다시 실행합니다. -->
+<html lang="ko" class="no-js" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목표 성능에 맞춘 소재 구조의 설계 기술 | 브릿지랩</title>
+<meta name="description" content="딥러닝 역설계와 계산 절차로 원하는 성능에 맞는 소재의 구조와 패턴을 구합니다. 적용 제품: 전파흡수체, 투명 전극 필름, 안테나, 도파로, 초고자장 MRI용 유전체·자성체 패드, 초음파 탐촉자와 비파괴검사용 메타구조체.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="브릿지랩 (Bridgelab)">
+<meta property="og:title" content="목표 성능에 맞춘 소재 구조의 설계 기술 | 브릿지랩">
+<meta property="og:description" content="딥러닝 역설계와 계산 절차로 원하는 성능에 맞는 소재의 구조와 패턴을 구합니다. 적용 제품: 전파흡수체, 투명 전극 필름, 안테나, 도파로, 초고자장 MRI용 유전체·자성체 패드, 초음파 탐촉자와 비파괴검사용 메타구조체.">
+<meta property="og:url" content="https://www.bridgelab.co.kr/tech/metamaterial-design/">
+<meta property="og:image" content="https://www.bridgelab.co.kr/assets/img/share-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="브릿지랩, 과제에도 궁합이 있습니다">
+<link rel="canonical" href="https://www.bridgelab.co.kr/tech/metamaterial-design/">
+<link rel="icon" href="../../assets/symbol.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B1D3A">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/base-v4.css">
+<link rel="stylesheet" href="../../assets/v5.css">
+<link rel="stylesheet" href="../../assets/v5p.css">
+<script src="../../assets/home.js"></script>
+<script src="../../assets/v5.js" defer></script>
+<script src="../../assets/v5p.js" defer></script>
+<link rel="stylesheet" href="../../tech/assets/tech.css">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd">
+<div class="wrap hd__in">
+<a class="brand" href="https://www.bridgelab.co.kr/" aria-label="브릿지랩 홈"><img src="../../assets/symbol.svg" alt="" width="36" height="25">BRIDGELAB</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+<nav class="nav" id="site-nav" aria-label="주 메뉴">
+<ul>
+<li><a href="https://www.bridgelab.co.kr/policy/">정책동향</a></li>
+<li><a href="https://www.bridgelab.co.kr/programs/">정부지원사업</a></li>
+<li><a href="https://www.bridgelab.co.kr/funds/">투자조합</a></li>
+<li><a href="https://www.bridgelab.co.kr/bm/">BM 설계 및 피보팅</a></li>
+<li><a href="../../tech/index.html" aria-current="true">기술찾기</a></li>
+<li><a href="https://www.bridgelab.co.kr/partnership/">기술사업화 협력 설계</a></li>
+<li class="nav__sub"><a href="https://www.bridgelab.co.kr/partners/">협력기업</a></li>
+<li class="nav__sub"><a href="https://www.bridgelab.co.kr/about/">회사 소개</a></li>
+<li><a class="cta" href="https://www.bridgelab.co.kr/contact/">상담 신청</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="ph"><div class="wrap ph__in"><div><a class="up" href="../index.html">기술찾기</a><br><h1>목표 성능에 맞춘 소재 구조의 설계</h1></div><p>딥러닝 역설계와 계산 절차로 원하는 성능에 맞는 소재의 구조와 패턴을 구합니다.</p></div></section><section class="sect"><div class="wrap cols"><div><p class="tk__lead">목표 성능에서 소재 구조를 구하는 딥러닝 역설계부터 흡수체·투명필름·MRI 패드·초음파 구조체의 설계 절차까지, 메타소재 설계에 필요한 국내 등록특허 5건을 소개합니다.</p><p class="tk__dl"><a class="btn-line" href="metamaterial-design.pdf" download="기술소개서_목표 성능에 맞춘 소재 구조의 설계.pdf">기술소개서 내려받기 <small>PDF 2.0MB</small></a></p><figure class="tk__f"><div tabindex="0" role="group" aria-label="도식(좁은 화면에서는 좌우로 이동)"><svg role="img" aria-label="목표 성능에 맞춘 소재 구조의 설계 도식" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg" font-family="PL,'Malgun Gothic',sans-serif" font-size="15.5" fill="#0D0D0D">
+<defs><marker id="f0-a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#163E73"/></marker></defs>
+<rect x="1" y="1" width="202" height="148" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6"/>
+<text x="14" y="25" text-anchor="start" font-weight="700" fill="#0A1F3D" font-size="16.5">1. 입력</text>
+<rect x="233" y="1" width="202" height="148" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.8" rx="6"/>
+<text x="246" y="25" text-anchor="start" font-weight="700" fill="#0A1F3D" font-size="16.5">2. 계산과 조정</text>
+<path d="M207 75H228" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f0-a0)"/>
+<rect x="465" y="1" width="202" height="148" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6"/>
+<text x="478" y="25" text-anchor="start" font-weight="700" fill="#0A1F3D" font-size="16.5">3. 출력</text>
+<path d="M439 75H460" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f0-a0)"/>
+<rect x="697" y="1" width="202" height="148" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="6"/>
+<text x="710" y="25" text-anchor="start" font-weight="700" fill="#0A1F3D" font-size="16.5">4. 제품 적용</text>
+<path d="M671 75H692" fill="none" stroke="#163E73" stroke-width="2.4" marker-end="url(#f0-a0)"/>
+<path d="M72 40V92H134" fill="none" stroke="#5B7494" stroke-width="1.6"/>
+<path d="M76 88C90 86 96 78 102 62C107 48 114 46 130 45" fill="none" stroke="#2D5FA6" stroke-width="2.4"/>
+<text x="102" y="116" text-anchor="middle">목표 파동 특성,</text>
+<text x="102" y="137" text-anchor="middle">소재와 사용 조건</text>
+<rect x="252" y="38" width="68" height="32" fill="#fff" stroke="#163E73" stroke-width="1.4" rx="4"/>
+<text x="286" y="60" text-anchor="middle">설계값</text>
+<rect x="348" y="38" width="68" height="32" fill="#fff" stroke="#163E73" stroke-width="1.4" rx="4"/>
+<text x="382" y="60" text-anchor="middle">계산</text>
+<path d="M322 54H345" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-a0)"/>
+<path d="M382 72V92H286V73" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-a0)"/>
+<text x="334" y="116" text-anchor="middle">신경망 학습, 반복 조정,</text>
+<text x="334" y="137" text-anchor="middle">측정 신호 분석</text>
+<rect x="484" y="42" width="44" height="44" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<circle cx="489.5" cy="47.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="503.5" cy="45.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="509.5" cy="49.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="522.5" cy="50.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="491.5" cy="60.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="497.5" cy="58.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="512.5" cy="55.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="525.5" cy="59.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="489.5" cy="69.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="498.5" cy="67.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="513.5" cy="69.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="521.5" cy="72.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="489.5" cy="79.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="497.5" cy="81.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="512.5" cy="82.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="524.5" cy="77.5" r="2.7" fill="#2D5FA6"/>
+<rect x="544" y="42" width="44" height="44" fill="#fff" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="546.0" y="44.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="546.0" y="54.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="546.0" y="64.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="546.0" y="75.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="556.4" y="44.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="556.4" y="54.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="556.4" y="64.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="556.4" y="75.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="566.8" y="44.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="566.8" y="54.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="566.8" y="64.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="566.8" y="75.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="577.2" y="44.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="577.2" y="54.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="577.2" y="64.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="577.2" y="75.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="554.0" y="56.4" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="564.4" y="56.4" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="574.8" y="66.8" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="564.4" y="77.2" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="574.8" y="46.0" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="606" y="43.0" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="618" y="43.0" width="14" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="606" y="51.6" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="618" y="51.6" width="24" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="606" y="60.2" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="618" y="60.2" width="12" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="606" y="68.8" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="618" y="68.8" width="28" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="606" y="77.4" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="618" y="77.4" width="18" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<text x="566" y="116" text-anchor="middle">입자 배치, 패턴,</text>
+<text x="566" y="137" text-anchor="middle">유전율, 두께</text>
+<rect x="716" y="47" width="74" height="34" fill="#fff" stroke="#163E73" stroke-width="1.4" rx="4"/>
+<text x="753" y="70" text-anchor="middle">시료 제작</text>
+<rect x="808" y="47" width="74" height="34" fill="#fff" stroke="#163E73" stroke-width="1.4" rx="4"/>
+<text x="845" y="70" text-anchor="middle">성능 측정</text>
+<path d="M791 64H806" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f0-a0)"/>
+<text x="798" y="116" text-anchor="middle">흡수체, 투명필름,</text>
+<text x="798" y="137" text-anchor="middle">MRI 패드, 탐촉자</text>
+</svg></div></figure><figure class="tk__f"><div tabindex="0" role="group" aria-label="도식(좁은 화면에서는 좌우로 이동)"><svg role="img" aria-label="그림 1. 발명별 입력, 계산 과정, 출력과 활용 제품. 번호는 아래 표의 역할 번호와 같습니다. 노란색은 설계로 얻는 값입니다." viewBox="0 0 900 406" xmlns="http://www.w3.org/2000/svg" font-family="PL,'Malgun Gothic',sans-serif" font-size="15.5" fill="#0D0D0D">
+<defs><marker id="f1-a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#163E73"/></marker></defs>
+<rect x="1" y="1" width="119" height="26" fill="#163E73" stroke="#163E73" stroke-width="1" rx="3"/>
+<text x="60.5" y="19.5" text-anchor="middle" font-weight="700" fill="#fff" font-size="15.5">발명</text>
+<rect x="128" y="1" width="160" height="26" fill="#163E73" stroke="#163E73" stroke-width="1" rx="3"/>
+<text x="208.0" y="19.5" text-anchor="middle" font-weight="700" fill="#fff" font-size="15.5">입력</text>
+<rect x="302" y="1" width="238" height="26" fill="#163E73" stroke="#163E73" stroke-width="1" rx="3"/>
+<text x="421.0" y="19.5" text-anchor="middle" font-weight="700" fill="#fff" font-size="15.5">계산 과정</text>
+<rect x="554" y="1" width="170" height="26" fill="#163E73" stroke="#163E73" stroke-width="1" rx="3"/>
+<text x="639.0" y="19.5" text-anchor="middle" font-weight="700" fill="#fff" font-size="15.5">출력(설계값)</text>
+<rect x="738" y="1" width="161" height="26" fill="#163E73" stroke="#163E73" stroke-width="1" rx="3"/>
+<text x="818.5" y="19.5" text-anchor="middle" font-weight="700" fill="#fff" font-size="15.5">활용 제품</text>
+<rect x="1" y="34" width="119" height="68" fill="#EDF3FA" stroke="#EDF3FA" stroke-width="1" rx="4"/>
+<text x="60.5" y="63" text-anchor="middle" font-weight="700" fill="#163E73" font-size="15.5">① 딥러닝 역설계</text>
+<text x="60.5" y="85" text-anchor="middle" font-size="14.5">10-2708560</text>
+<rect x="128" y="34" width="160" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="208.0" y="63" text-anchor="middle">목표 파동 특성</text>
+<text x="208.0" y="85" text-anchor="middle">(국소화·주파수 특성)</text>
+<rect x="302" y="34" width="238" height="68" fill="#fff" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="421.0" y="63" text-anchor="middle">사전 학습한 디코더와 연결해</text>
+<text x="421.0" y="85" text-anchor="middle">인코더를 학습</text>
+<rect x="738" y="34" width="161" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="818.5" y="63" text-anchor="middle">도파로, 안테나,</text>
+<text x="818.5" y="85" text-anchor="middle">디스플레이</text>
+<rect x="554" y="34" width="170" height="68" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.4" rx="4"/>
+<rect x="563" y="46" width="44" height="44" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<circle cx="568.5" cy="51.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="582.5" cy="49.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="588.5" cy="53.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="601.5" cy="54.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="570.5" cy="64.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="576.5" cy="62.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="591.5" cy="59.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="604.5" cy="63.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="568.5" cy="73.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="577.5" cy="71.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="592.5" cy="73.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="600.5" cy="76.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="568.5" cy="83.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="576.5" cy="85.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="591.5" cy="86.5" r="2.7" fill="#2D5FA6"/>
+<circle cx="603.5" cy="81.5" r="2.7" fill="#2D5FA6"/>
+<text x="667" y="63" text-anchor="middle">소재 구조</text>
+<text x="667" y="85" text-anchor="middle">(입자 배치)</text>
+<path d="M289 68H301" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M541 68H553" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M725 68H737" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<rect x="1" y="108" width="119" height="68" fill="#EDF3FA" stroke="#EDF3FA" stroke-width="1" rx="4"/>
+<text x="60.5" y="137" text-anchor="middle" font-weight="700" fill="#163E73" font-size="15.5">② 전파흡수체</text>
+<text x="60.5" y="159" text-anchor="middle" font-size="14.5">10-2127364</text>
+<rect x="128" y="108" width="160" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="208.0" y="137" text-anchor="middle">목적 주파수</text>
+<text x="208.0" y="159" text-anchor="middle">유전체 넓이·두께</text>
+<rect x="302" y="108" width="238" height="68" fill="#fff" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="421.0" y="137" text-anchor="middle">후면·전면 패턴을 번갈아 조정,</text>
+<text x="421.0" y="159" text-anchor="middle">공진 주파수·흡수도 확인</text>
+<rect x="738" y="108" width="161" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="818.5" y="137" text-anchor="middle">스텔스 필름,</text>
+<text x="818.5" y="159" text-anchor="middle">전파흡수 구조체</text>
+<rect x="554" y="108" width="170" height="68" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.4" rx="4"/>
+<rect x="563" y="130" width="44" height="24" fill="#DCE8F5" stroke="#7CA6D8" stroke-width="1.2" rx="0"/>
+<rect x="565" y="124" width="10" height="6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="580" y="124" width="10" height="6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="595" y="124" width="10" height="6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="563" y="154" width="17" height="6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="590" y="154" width="17" height="6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<text x="667" y="137" text-anchor="middle">앞뒤 패턴의</text>
+<text x="667" y="159" text-anchor="middle">면저항, 형상</text>
+<path d="M289 142H301" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M541 142H553" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M725 142H737" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<rect x="1" y="182" width="119" height="68" fill="#EDF3FA" stroke="#EDF3FA" stroke-width="1" rx="4"/>
+<text x="60.5" y="211" text-anchor="middle" font-weight="700" fill="#163E73" font-size="15.5">③ 투명필름</text>
+<text x="60.5" y="233" text-anchor="middle" font-size="14.5">10-2655315</text>
+<rect x="128" y="182" width="160" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="208.0" y="211" text-anchor="middle">기판·전도성 소재,</text>
+<text x="208.0" y="233" text-anchor="middle">목표 투과도 차이</text>
+<rect x="302" y="182" width="238" height="68" fill="#fff" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="421.0" y="211" text-anchor="middle">면적비와 격자 간격 계산,</text>
+<text x="421.0" y="233" text-anchor="middle">유전 알고리즘으로 연결</text>
+<rect x="738" y="182" width="161" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="818.5" y="211" text-anchor="middle">투명 전극 필름,</text>
+<text x="818.5" y="233" text-anchor="middle">전자기파 흡수체</text>
+<rect x="554" y="182" width="170" height="68" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.4" rx="4"/>
+<rect x="563" y="194" width="44" height="44" fill="#fff" stroke="#E0A800" stroke-width="1.4" rx="0"/>
+<rect x="565.0" y="196.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="565.0" y="206.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="565.0" y="216.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="565.0" y="227.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="575.4" y="196.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="575.4" y="206.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="575.4" y="216.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="575.4" y="227.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="585.8" y="196.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="585.8" y="206.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="585.8" y="216.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="585.8" y="227.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="596.2" y="196.0" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="596.2" y="206.4" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="596.2" y="216.8" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="596.2" y="227.2" width="8.6" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="0.8" rx="0"/>
+<rect x="573.0" y="208.4" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="583.4" y="208.4" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="593.8" y="218.8" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="583.4" y="229.2" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<rect x="593.8" y="198.0" width="3.2" height="4.8" fill="#FFF3C4" stroke="#FFF3C4" stroke-width="0.8" rx="0"/>
+<text x="667" y="211" text-anchor="middle">그래핀</text>
+<text x="667" y="233" text-anchor="middle">패턴</text>
+<path d="M289 216H301" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M541 216H553" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M725 216H737" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<rect x="1" y="256" width="119" height="68" fill="#EDF3FA" stroke="#EDF3FA" stroke-width="1" rx="4"/>
+<text x="60.5" y="285" text-anchor="middle" font-weight="700" fill="#163E73" font-size="15.5">④ MRI 패드</text>
+<text x="60.5" y="307" text-anchor="middle" font-size="14.5">10-2518147</text>
+<rect x="128" y="256" width="160" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="208.0" y="285" text-anchor="middle">코일, 실드, 팬텀의</text>
+<text x="208.0" y="307" text-anchor="middle">크기와 물성</text>
+<rect x="302" y="256" width="238" height="68" fill="#fff" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="421.0" y="285" text-anchor="middle">패드와 에어 갭을 바꾸며</text>
+<text x="421.0" y="307" text-anchor="middle">자기장 균일성 계산</text>
+<rect x="738" y="256" width="161" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="818.5" y="285" text-anchor="middle">유전체 패드,</text>
+<text x="818.5" y="307" text-anchor="middle">자성체 패드</text>
+<rect x="554" y="256" width="170" height="68" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.4" rx="4"/>
+<circle cx="585.0" cy="290.0" r="18.5" fill="none" stroke="#E0A800" stroke-width="6"/><circle cx="585.0" cy="290.0" r="10" fill="#DCE8F5" stroke="#5B7494" stroke-width="1.4"/>
+<text x="667" y="285" text-anchor="middle">패드 유전율,</text>
+<text x="667" y="307" text-anchor="middle">너비, 에어 갭</text>
+<path d="M289 290H301" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M541 290H553" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M725 290H737" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<rect x="1" y="330" width="119" height="68" fill="#EDF3FA" stroke="#EDF3FA" stroke-width="1" rx="4"/>
+<text x="60.5" y="359" text-anchor="middle" font-weight="700" fill="#163E73" font-size="15.5">⑤ 초음파 구조체</text>
+<text x="60.5" y="381" text-anchor="middle" font-size="14.5">10-3038658</text>
+<rect x="128" y="330" width="160" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="208.0" y="359" text-anchor="middle">소자별 수신 신호,</text>
+<text x="208.0" y="381" text-anchor="middle">소재의 물성</text>
+<rect x="302" y="330" width="238" height="68" fill="#fff" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="421.0" y="359" text-anchor="middle">소자별 도달 시간차나</text>
+<text x="421.0" y="381" text-anchor="middle">위상값 추출</text>
+<rect x="738" y="330" width="161" height="68" fill="#F7FAFD" stroke="#7CA6D8" stroke-width="1" rx="4"/>
+<text x="818.5" y="359" text-anchor="middle">초음파 탐촉자,</text>
+<text x="818.5" y="381" text-anchor="middle">비파괴검사 장비</text>
+<rect x="554" y="330" width="170" height="68" fill="#FFFBEA" stroke="#E0A800" stroke-width="1.4" rx="4"/>
+<rect x="565" y="343.0" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="577" y="343.0" width="14" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="565" y="351.6" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="577" y="351.6" width="24" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="565" y="360.2" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="577" y="360.2" width="12" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="565" y="368.8" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="577" y="368.8" width="28" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<rect x="565" y="377.4" width="8" height="8.6" fill="#2D5FA6" stroke="#fff" stroke-width="0.8" rx="0"/>
+<rect x="577" y="377.4" width="18" height="8.6" fill="#FFF3C4" stroke="#E0A800" stroke-width="1.2" rx="0"/>
+<text x="667" y="359" text-anchor="middle">메타구조체의</text>
+<text x="667" y="381" text-anchor="middle">칸별 두께</text>
+<path d="M289 364H301" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M541 364H553" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+<path d="M725 364H737" fill="none" stroke="#163E73" stroke-width="2" marker-end="url(#f1-a1)"/>
+</svg></div><figcaption><b>발명별 입력, 계산 과정, 출력과 활용 제품.</b> 번호는 아래 표의 역할 번호와 같습니다. 노란색은 설계로 얻는 값입니다.</figcaption></figure><section class="tk"><div class="sect__head"><h2>설계 현장의 문제와 해결 방식</h2></div><div class="tw"><table class="tbl tbl--txt "><thead><tr><th scope="col">설계 현장의 문제</th><th scope="col">이 기술의 해결 방식</th><th scope="col">적용 효과</th></tr></thead><tbody><tr><th scope="row">복잡한 구조의 반복 설계<small>소재가 복잡할수록 많은 계산과 시도 필요</small></th><td data-h="이 기술의 해결 방식">목표 파동 특성에서 소재 구조를 구하도록 인공신경망을 학습</td><td data-h="적용 효과">원하는 특성에서 시작하는 역설계 가능</td></tr><tr><th scope="row">전파흡수체의 주파수 조절<small>흡수 위주의 전면 패턴은 위상 조절에 한계</small></th><td data-h="이 기술의 해결 방식">유전체 앞뒤 패턴의 면저항과 형상을 단계별로 조정</td><td data-h="적용 효과">유전체 두께 조절 없이 공진 주파수 조절 가능</td></tr><tr><th scope="row">투명 패턴의 아른거림<small>서로 다른 패턴을 두 번 제작해 비용 증가</small></th><td data-h="이 기술의 해결 방식">투과도 차이가 목표 미만이 되도록 그래핀 패턴의 면적비 계산</td><td data-h="적용 효과">패턴의 식별 방지, 생산 공정 간소화</td></tr><tr><th scope="row">MRI 고주파 자기장의 불균일<small>초고자장에서 위치에 따른 영상 밝기 차이</small></th><td data-h="이 기술의 해결 방식">패드와 에어 갭의 조건을 바꾸며 자기장 균일성 계산</td><td data-h="적용 효과">자기장을 고르게 하는 패드의 설계 조건 도출</td></tr><tr><th scope="row">불균일한 장벽의 초음파 왜곡<small>위치마다 층의 두께가 달라 무질서한 굴절</small></th><td data-h="이 기술의 해결 방식">변환기 소자별 도달 시간차나 위상값으로 칸별 두께 결정</td><td data-h="적용 효과">소자 사이의 도달 시간차 편차 감소</td></tr></tbody></table></div></section><section class="tk"><div class="sect__head"><h2>명세서에 기재된 결과</h2></div><dl class="tk__r"><div><dt>수치해석, 딥러닝 역설계</dt><dd><b>소재 20,000개 학습</b><span>입자 256개로 구성한 무질서 소재의 파동 특성 자료(10-2708560)</span></dd></div><div><dt>제작 시료, 파장 550 nm</dt><dd><b>투과도 차이 0.5%</b><span>그래핀 패턴 필름과 전면 그래핀 필름의 비교(10-2655315)</span></dd></div><div><dt>모델링, 300 MHz</dt><dd><b>최대·최소 비 1.2</b><span>팬텀 중앙 단면의 고주파 자기장, 패드가 없으면 4.3(10-2518147)</span></dd></div></dl><p class="foot-note">무질서 소재는 입자를 불규칙하게 배열한 소재, 팬텀은 인체를 모사한 시험체입니다. 최대·최소 비는 한 단면의 자기장 세기에서 최댓값을 최솟값으로 나눈 값으로, 1에 가까울수록 고릅니다. 세 값은 서로 다른 발명의 결과입니다. 프로그램의 제공 형태와 지원 범위는 협의 단계에서 정하며, MRI 패드와 의료용 초음파 기기에는 별도의 의료기기 성능시험과 인허가가 필요합니다.</p></section><section class="tk"><div class="sect__head"><h2>적용 제품과 검토 권장 기업</h2></div><div class="roles tk__u"><div><h3>적용 제품</h3><ul><li>전파흡수체, 투명 전극 필름, 안테나, 도파로</li><li>초고자장 MRI용 유전체·자성체 패드</li><li>초음파 탐촉자와 비파괴검사용 메타구조체</li></ul></div><div><h3>검토 권장 기업</h3><ul><li>메타소재·전파 소재 기업: 구조와 패턴 설계</li><li>해석 소프트웨어 기업: 역설계·최적화 기능</li><li>의료·검사 장비 제조사: 맞춤형 부품 설계</li></ul></div></div></section><section class="tk"><div class="sect__head"><h2>권리 현황</h2><span class="basis num">5건</span></div><div class="tw"><table class="tbl tbl--txt tk__own"><thead><tr><th scope="col">발명의 명칭</th><th scope="col">국내 등록</th><th scope="col">만료 예정</th><th scope="col">해외 등록</th><th scope="col">권리자</th></tr></thead><tbody><tr><th scope="row">딥러닝을 이용한 소재 설계 방법 및 장치</th><td data-h="국내 등록"><span class="nw">10-2708560</span><br><span class="nw">(2024.09.13)</span></td><td data-h="만료 예정"><span class="nw">2041.03.15</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>서울대 산학협력단</td></tr><tr><th scope="row">스텔스 구조체의 설계방법 및 이에 의해 설계되는 스텔스 구조체</th><td data-h="국내 등록"><span class="nw">10-2127364</span><br><span class="nw">(2020.06.22)</span></td><td data-h="만료 예정"><span class="nw">2039.07.19</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단</td></tr><tr><th scope="row">투명필름 구조체의 설계방법</th><td data-h="국내 등록"><span class="nw">10-2655315</span><br><span class="nw">(2024.04.02)</span></td><td data-h="만료 예정"><span class="nw">2041.09.27</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr><tr><th scope="row">자기 공명 영상법에서의 자기장 모드 성형 방법 및 장치 등</th><td data-h="국내 등록"><span class="nw">10-2518147</span><br><span class="nw">(2023.03.31)</span></td><td data-h="만료 예정"><span class="nw">2041.03.16</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>서울대 산학협력단</td></tr><tr><th scope="row">불균일 장벽용 메타구조체의 설계방법 등</th><td data-h="국내 등록"><span class="nw">10-3038658</span><br><span class="nw">(2026.10.22)</span></td><td data-h="만료 예정"><span class="nw">2043.12.26</span></td><td data-h="해외 등록">해당 없음</td><td data-h="권리자">파동에너지 극한제어 연구단,<br>한국기계연구원</td></tr></tbody></table></div><p class="foot-note">권리 상태는 2026.12 기준이며, 국내 만료 예정일은 출원일부터 20년으로 계산했습니다.</p></section><section class="tk"><div class="sect__head"><h2>함께 볼 기술</h2></div><div class="feed tk__n"><a href="../radar-absorbing-panel/index.html"><b>레이더파 흡수 패널과 투명 스텔스 창</b><span>빛·전파·신호</span></a><a href="../transcranial-ultrasound/index.html"><b>두개골을 투과하는 뇌 초음파 영상</b><span>측정·검사</span></a><a href="../medical-probe-parts/index.html"><b>의료용 초음파 탐촉자의 투과와 초점 개선</b><span>측정·검사</span></a><a href="../mri-pad/index.html"><b>초고자장 MRI의 자기장 균일화 패드</b><span>빛·전파·신호</span></a></div></section></div><aside class="svc facts tk__a" aria-label="기술 정보"><h2>기술 정보</h2><dl>
+<div><dt>해결할 일</dt><dd><a class="link" href="../index.html?job=ma">소재 합성·강화</a></dd></div>
+<div><dt>적용 산업</dt><dd class="tk__i"><a class="link" href="../index.html?ind=E">전자·통신</a> <a class="link" href="../index.html?ind=H">의료·바이오</a> <a class="link" href="../index.html?ind=D">국방·조선</a> </dd></div>
+<div><dt>보유 기관</dt><dd>재단법인 파동에너지 극한제어 연구단<small>특허별 권리자는 권리 현황 참고</small></dd></div><div><dt>국내 권리</dt><dd>등록 5건<small>2020.06~2026.10</small></dd></div><div><dt>권리자</dt><dd>연구단 등<small>단독 1건, 공동 4건</small></dd></div><div><dt>국내 존속기간</dt><dd>2039.07~2043.12<small>특허별 만료 예정 시기</small></dd></div><div><dt>협력 방식</dt><dd>기술이전, 공동연구<small>설계 검토부터 시작</small></dd></div></dl>
+<a class="btn-line btn-fill" href="metamaterial-design.pdf" download="기술소개서_목표 성능에 맞춘 소재 구조의 설계.pdf">기술소개서 내려받기 <small>PDF 2.0MB</small></a>
+<a class="btn-line" href="https://www.bridgelab.co.kr/contact/?service=%EA%B8%B0%EC%88%A0%EC%B0%BE%EA%B8%B0%20-%20%EB%AA%A9%ED%91%9C%20%EC%84%B1%EB%8A%A5%EC%97%90%20%EB%A7%9E%EC%B6%98%20%EC%86%8C%EC%9E%AC%20%EA%B5%AC%EC%A1%B0%EC%9D%98%20%EC%84%A4%EA%B3%84&amp;topic=rnd">기술 상담 신청</a></aside></div></section>
+</main>
+
+<footer class="ft">
+<div class="wrap ft__in">
+<div>
+<p>브릿지랩 · 대표 김용만 · 사업자등록번호 888-24-02248<br>본사 대전광역시 서구 둔산로137번길 21, 8층 8162호(둔산동, 대승빌딩)<br>연구실 대전광역시 유성구 대덕대로 582, 6층(도룡동, 옥토빌딩)</p>
+<ul>
+<li><a href="https://www.bridgelab.co.kr/partners/">협력기업·기관</a></li>
+<li><a href="https://www.bridgelab.co.kr/about/">브릿지랩 소개</a></li>
+<li><a href="https://www.bridgelab.co.kr/board/">인사이트</a></li>
+<li><a href="https://www.bridgelab.co.kr/data/">데이터 랩</a></li>
+<li><a href="https://www.bridgelab.co.kr/contact/">상담 신청</a></li>
+</ul>
+</div>
+<p class="ft__copy">© 2026 BRIDGELAB</p>
+</div>
+</footer>
+</body>
+</html>
