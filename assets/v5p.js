@@ -83,7 +83,7 @@ const PLATES = {
         for (let d = 0; d < 7; d++) { const k = w * 7 + d - S.o, a = by[k] || [], n = Math.max(1, Math.floor((ww(d) - (slim ? 5 : 22)) / px)); cells.push([k, a, n]); h = Math.max(h, 28 + Math.ceil(a.length / n) * py + 8); }
         s += L(0, y, cal, y, w ? '' : 'datum');
         cells.forEach(([k, a, n], d) => {
-          const x = Math.round(wd[d]), date = plus(D.base, k), lab = ((k === 0 || w + d === 0) && !slim) || date.endsWith('.01') ? date.slice(5) : date.slice(8), tight = slim || ww(d) < 82, live = a.filter(i => this.ok(S, D.items[i])).length;
+          const x = Math.round(wd[d]), date = plus(D.base, k), lab = ((k === 0 || w + d === 0) && !slim) || date.endsWith('.01') ? (slim ? +date.slice(5, 7) + '.1' : date.slice(5)) : date.slice(8), tight = slim || ww(d) < 82, live = a.filter(i => this.ok(S, D.items[i])).length;
           s += T(x, y + 18, lab, `class="${a.length ? 'k' : ''}"`); if (live) s += T(Math.round(x + ww(d) - (slim ? 5 : 22)), y + 18, num(live) + (tight ? '' : '건'), E + ' class="n"');
           a.forEach((i, j) => m.push([x + (j % n) * px, y + 28 + Math.floor(j / n) * py, mw, mh, col(D.items[i]), i]));
           if (a.length) btns.push({x: x - (slim ? 1 : 6), y: y + 1, w: ww(d) - (slim ? 1 : 9), h: h - 2, on: S.d === String(k), v: String(k), label: `${date} 마감 공고 ${live}건`});
