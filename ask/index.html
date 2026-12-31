@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서비스 준비 중 · 직접 문의 | 브릿지랩</title>
-<meta name="description" content="브릿지랩 서비스의 온라인 신청 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 대표가 직접 문의를 받아 안내합니다.">
+<meta name="description" content="브릿지랩 서비스의 온라인 신청 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 담당자가 직접 문의를 받아 안내합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="브릿지랩 (Bridgelab)">
 <meta property="og:title" content="서비스 준비 중 · 직접 문의 | 브릿지랩">
-<meta property="og:description" content="브릿지랩 서비스의 온라인 신청 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 대표가 직접 문의를 받아 안내합니다.">
+<meta property="og:description" content="브릿지랩 서비스의 온라인 신청 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 담당자가 직접 문의를 받아 안내합니다.">
 <meta property="og:url" content="https://www.bridgelab.co.kr/ask/">
 <meta property="og:image" content="https://www.bridgelab.co.kr/assets/img/share-v2.png">
 <meta property="og:image:width" content="1200">
@@ -50,9 +50,9 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="ph"><div class="wrap ph__in"><div><h1>서비스를 준비하고 있습니다</h1></div><p>서비스를 온라인으로 신청하는 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 대표가 직접 문의를 받아 서비스 내용, 금액, 일정을 안내합니다.</p></div></section>
-<section class="sect"><div class="wrap cols"><form class="form" id="ask-form" novalidate>
-<h2 class="ask__h">대표에게 직접 문의</h2>
+<section class="ph"><div class="wrap ph__in"><div><h1>서비스를 준비하고 있습니다</h1></div><p>서비스를 온라인으로 신청하는 시스템을 제작하고 있습니다. 시스템을 열기 전까지는 담당자가 직접 문의를 받아 서비스 내용, 금액, 일정을 안내합니다.</p></div></section>
+<section class="sect"><div class="wrap cols"><form class="form" id="ask-form" data-recv="https://script.google.com/macros/s/AKfycbzuBhxsW-FofDoYLd7zrHu-6abuUqCfITU4C59BK_O-wS36UgmkkT2BQL_AoB8WIyu0/exec" novalidate>
+<h2 class="ask__h">직접 문의</h2>
 <div class="fld"><label for="q-svc">문의할 서비스</label><select id="q-svc" name="service" required><option value="">서비스 선택</option><option value="match">매칭 서비스</option><option value="roadmap">정부지원사업 활용 5개년 로드맵</option><option value="funding">자금조달 전략</option><option value="alert">정부지원사업 알림</option><option value="invest">투자유치 전략보고서</option><option value="bm">비즈니스모델 전략보고서</option><option value="eco">협력생태계 기반 정부지원사업 활용 로드맵</option><option value="rival">경쟁그룹 현황 분석</option><option value="etc">아직 정하지 못함</option></select></div>
 <div class="form__row"><div class="fld"><label for="q-org">기관·회사명</label><input id="q-org" name="org" type="text" required maxlength="80" autocomplete="organization"></div>
 <div class="fld"><label for="q-name">담당자</label><input id="q-name" name="name" type="text" required maxlength="40" autocomplete="name"></div></div>
@@ -60,8 +60,9 @@
 <div class="fld"><label for="q-tel">연락처 <span class="opt">선택 사항</span></label><input id="q-tel" name="tel" type="tel" maxlength="30" autocomplete="tel"></div></div>
 <div class="fld"><label for="q-msg">문의 내용</label><textarea id="q-msg" name="msg" required maxlength="1200" rows="5" placeholder="기업의 현재 상황, 필요한 결과물, 희망 일정을 적어 주시기 바랍니다."></textarea><small>영업비밀에 해당하는 내용은 기재하지 않아도 됩니다.</small></div>
 <label class="agree"><input type="checkbox" name="agree" required><span>문의 회신을 위해 기관·회사명, 담당자 이름, 이메일, 연락처를 수집·이용하는 데 동의합니다. 수집한 정보는 회신에만 이용하고 회신 완료 후 1년 동안 보관한 뒤 파기합니다. 동의하지 않으면 전화로 문의할 수 있습니다.</span></label>
+<div hidden><input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 <div class="form__msg" role="status" hidden></div>
-<button type="submit" class="btn-line btn-fill">문의 메일 작성</button>
+<button type="submit" class="btn-line btn-fill">문의 보내기</button>
 <noscript><p class="foot-note">스크립트를 사용하지 않는 환경에서는 전화나 이메일로 문의하시기 바랍니다.</p></noscript></form>
 <aside class="svc facts" aria-label="연락처 안내"><h2>전화·이메일 문의</h2><dl><div><dt>대표</dt><dd>김용만</dd></div><div><dt>전화</dt><dd><a class="link num" href="tel:01029608750">010-2960-8750</a></dd></div><div><dt>이메일</dt><dd><a class="link" href="mailto:yongman@bridgelab.co.kr">yongman@bridgelab.co.kr</a></dd></div></dl></aside>
 </div></section>

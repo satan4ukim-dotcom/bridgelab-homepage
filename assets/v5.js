@@ -48,6 +48,19 @@ if(ps){
   q.addEventListener('input',draw);addEventListener('hashchange',hash);hash();
 }
 
+/* 양식의 data-recv 주소(build/receive/Code.gs)로 보내 담당자 메일로 접수합니다. 이 컴퓨터에서 시안을 볼 때는 보내지 않습니다 */
+const LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const post=(form,m,d,ok)=>{
+  const bt=$('button[type=submit]',form),f=new FormData(form),say=(t,k)=>{m.className='form__msg form__msg--'+k;m.textContent=t;m.hidden=false;};
+  if(bt.disabled)return;
+  if(LOCAL)return say('로컬에서 실행 중이므로 외부로 전송하지 않았습니다.','ok');
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);bt.disabled=true;say('입력한 내용을 보내고 있습니다.','ok');
+  fetch(form.dataset.recv,{method:'POST',signal:c.signal,body:JSON.stringify({...d,agree:!!f.get('agree'),hp:f.get('hp')||''})})
+    .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;form.reset();say(ok,'ok');})
+    .catch(()=>say('접수를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다. 잠시 뒤 다시 시도하거나 010-2960-8750으로 전화하시기 바랍니다.','err'))
+    .finally(()=>{clearTimeout(t);bt.disabled=false;});
+};
+
 /* 상담 양식: 주소에 적힌 서비스, 고객 유형, 상담 내용을 미리 채우고, 신청하면 양식의 data-recv 주소로 보내 담당자 메일로 접수합니다(주소가 비어 있으면 메일 양식을 엽니다) */
 const inq=$('#inq');
 if(inq){
@@ -62,13 +75,9 @@ if(inq){
     const mail=()=>{const body=['기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'상담할 내용: '+(names.join(', ')||'-'),'목표 일정: '+(g('due')||'-'),'','현재 현안:',g('issue')].join('\r\n');
       location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[현안 상담] '+g('type'))+'&body='+encodeURIComponent(body);
       say('메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 발송하시기 바랍니다.');};
-    if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
-      const to=inq.dataset.recv,bt=$('button[type=submit]',inq);if(!to)return mail();if(bt.disabled)return;
-      const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);bt.disabled=true;say('신청 내용을 보내고 있습니다.');
-      fetch(to,{method:'POST',signal:c.signal,body:JSON.stringify({type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics'),agree:!!f.get('agree'),hp:g('hp')})})
-        .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;inq.reset();say('상담 신청을 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');})
-        .catch(()=>say('접수를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다. 잠시 뒤 다시 신청하거나 010-2960-8750으로 전화하시기 바랍니다.'))
-        .finally(()=>{clearTimeout(t);bt.disabled=false;});
+    if(!LOCAL){
+      if(!inq.dataset.recv)return mail();
+      post(inq,m,{type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')},'상담 신청을 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');
       return;
     }
     const d={type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')};
@@ -77,7 +86,7 @@ if(inq){
   });
 }
 
-/* 서비스 직접 문의: 주소에 적힌 서비스를 미리 고르고, 메일 양식을 엽니다(서버로 전송하지 않습니다) */
+/* 서비스 직접 문의: 주소에 적힌 서비스를 미리 고르고, 문의를 담당자 메일로 접수합니다(접수 주소가 비어 있으면 메일 양식을 엽니다) */
 const ak=$('#ask-form');
 if(ak){
   const sv=$('#q-svc'),k=new URLSearchParams(location.search).get('service');
@@ -85,19 +94,21 @@ if(ak){
   ak.addEventListener('submit',e=>{
     e.preventDefault();if(!ak.reportValidity())return;
     const f=new FormData(ak),g=x=>f.get(x)||'',nm=sv.selectedOptions[0].textContent,m=$('.form__msg',ak);
+    if(ak.dataset.recv)return post(ak,m,{kind:'ask',service:nm,org:g('org'),name:g('name'),email:g('email'),tel:g('tel'),issue:g('msg')},'문의를 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');
     const body=['문의할 서비스: '+nm,'기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'연락처: '+(g('tel')||'-'),'','문의 내용:',g('msg')].join('\r\n');
     location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[서비스 문의] '+nm+' · '+g('org'))+'&body='+encodeURIComponent(body);
     m.className='form__msg form__msg--ok';m.hidden=false;m.textContent='메일 프로그램에 문의 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 010-2960-8750으로 전화하거나 yongman@bridgelab.co.kr로 직접 보내 주시기 바랍니다.';
   });
 }
 
-/* 공고 알림 신청: 메일 양식을 엽니다(서버로 전송하지 않습니다) */
+/* 공고 알림 신청: 담당자 메일로 접수합니다(접수 주소가 비어 있으면 메일 양식을 엽니다) */
 const al=$('#alert-form');
 if(al)al.addEventListener('submit',e=>{
   e.preventDefault();if(!al.reportValidity())return;
   const f=new FormData(al),sites=f.getAll('site'),m=$('.form__msg',al);
   m.hidden=false;
   if(!sites.length){m.className='form__msg form__msg--err';m.textContent='알림을 받을 사이트를 한 곳 이상 선택하시기 바랍니다.';return;}
+  if(al.dataset.recv)return post(al,m,{kind:'alert',org:f.get('org'),name:f.get('name'),email:f.get('email'),kw:f.get('kw'),sites},'알림 신청을 접수했습니다. '+(al.dataset.note||''));
   const body=['기관·회사명: '+f.get('org'),'담당자: '+f.get('name'),'알림 받을 이메일: '+f.get('email'),'키워드: '+f.get('kw'),'사이트: '+sites.join(', '),'리마인드: 접수 마감 2주 전, 1주 전'].join('\r\n');
   location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[공고 알림 신청] '+f.get('org'))+'&body='+encodeURIComponent(body);
   m.className='form__msg form__msg--ok';m.textContent='메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. '+(al.dataset.note||'');

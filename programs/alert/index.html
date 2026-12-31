@@ -50,13 +50,14 @@
 
 <main id="main" tabindex="-1">
 <section class="ph"><div class="wrap ph__in"><div><a class="up" href="../index.html">정부지원사업 정보</a><br><h1>정부지원사업 알림 신청</h1></div><p>등록한 키워드에 해당하는 공고를 이메일로 안내하고, 접수 마감 전에 두 번 더 안내합니다. 이용 금액은 연 110,000원(부가가치세 포함)입니다.</p></div></section>
-<section class="sect"><div class="wrap cols"><form class="form" id="alert-form" data-note="담당자가 확인한 뒤 신청과 입금 방법을 이메일로 안내합니다." novalidate>
+<section class="sect"><div class="wrap cols"><form class="form" id="alert-form" data-recv="https://script.google.com/macros/s/AKfycbzuBhxsW-FofDoYLd7zrHu-6abuUqCfITU4C59BK_O-wS36UgmkkT2BQL_AoB8WIyu0/exec" data-note="담당자가 확인한 뒤 신청과 입금 방법을 이메일로 안내합니다." novalidate>
 <div class="form__row"><div class="fld"><label for="a-org">기관·회사명</label><input id="a-org" name="org" required maxlength="80" autocomplete="organization"></div>
 <div class="fld"><label for="a-name">담당자</label><input id="a-name" name="name" required maxlength="40" autocomplete="name"></div></div>
 <div class="fld"><label for="a-mail">알림 받을 이메일</label><input id="a-mail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
 <div class="fld"><label for="a-kw">키워드</label><input id="a-kw" name="kw" required maxlength="120" placeholder="예: 이차전지, 소재, 창업도약"><small>쉼표로 구분하여 5개까지 입력할 수 있습니다.</small></div>
 <fieldset class="fld"><legend>알림을 받을 누리집 <span>2026.12.01부터 2026.12.31까지 접수를 시작한 공고</span></legend><div class="picks"><label><input type="checkbox" name="site" value="IRIS(범부처통합연구지원시스템)" checked><span><b>IRIS(범부처통합연구지원시스템)</b><small>국가 연구개발과제</small></span><em class="num">33건</em></label><label><input type="checkbox" name="site" value="K-Startup" checked><span><b>K-Startup</b><small>창업지원사업</small></span><em class="num">98건</em></label><label><input type="checkbox" name="site" value="기업마당"><span><b>기업마당</b><small>중앙부처와 지방자치단체의 중소기업 지원사업</small></span><em class="num">288건</em></label></div></fieldset>
 <label class="agree"><input type="checkbox" name="agree" required><span>알림 발송을 위해 기관·회사명, 담당자 이름, 이메일, 키워드를 수집·이용하는 데 동의합니다. 알림을 해지하면 삭제합니다. 동의하지 않으면 알림을 신청할 수 없습니다.</span></label>
+<div hidden><input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 <div class="form__msg" role="status" hidden></div>
 <button type="submit" class="btn-line btn-fill">신청 문의</button>
 </form>
