@@ -77,7 +77,7 @@ if(inq){
       say('메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 발송하시기 바랍니다.');};
     if(!LOCAL){
       if(!inq.dataset.recv)return mail();
-      post(inq,m,{type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')},'상담 신청을 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');
+      post(inq,m,{type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')},'상담 신청을 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 답변드립니다.');
       return;
     }
     const d={type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')};
@@ -94,7 +94,7 @@ if(ak){
   ak.addEventListener('submit',e=>{
     e.preventDefault();if(!ak.reportValidity())return;
     const f=new FormData(ak),g=x=>f.get(x)||'',nm=sv.selectedOptions[0].textContent,m=$('.form__msg',ak);
-    if(ak.dataset.recv)return post(ak,m,{kind:'ask',service:nm,org:g('org'),name:g('name'),email:g('email'),tel:g('tel'),issue:g('msg')},'문의를 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');
+    if(ak.dataset.recv)return post(ak,m,{kind:'ask',service:nm,org:g('org'),name:g('name'),email:g('email'),tel:g('tel'),issue:g('msg')},'문의를 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 답변드립니다.');
     const body=['문의할 서비스: '+nm,'기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'연락처: '+(g('tel')||'-'),'','문의 내용:',g('msg')].join('\r\n');
     location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[서비스 문의] '+nm+' · '+g('org'))+'&body='+encodeURIComponent(body);
     m.className='form__msg form__msg--ok';m.hidden=false;m.textContent='메일 프로그램에 문의 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 010-2960-8750으로 전화하거나 yongman@bridgelab.co.kr로 직접 보내 주시기 바랍니다.';
