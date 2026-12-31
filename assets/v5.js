@@ -48,7 +48,7 @@ if(ps){
   q.addEventListener('input',draw);addEventListener('hashchange',hash);hash();
 }
 
-/* 상담 양식: 주소에 적힌 서비스, 고객 유형, 상담 내용을 미리 채우고, 신청하면 메일 양식을 엽니다 */
+/* 상담 양식: 주소에 적힌 서비스, 고객 유형, 상담 내용을 미리 채우고, 신청하면 양식의 data-recv 주소로 보내 담당자 메일로 접수합니다(주소가 비어 있으면 메일 양식을 엽니다) */
 const inq=$('#inq');
 if(inq){
   const u=new URLSearchParams(location.search),svc=u.get('service'),issue=$('#f-issue'),ty=$('#f-type'),m=$('#inq-msg');
@@ -62,10 +62,18 @@ if(inq){
     const mail=()=>{const body=['기관·회사명: '+g('org'),'담당자: '+g('name'),'회신 이메일: '+g('email'),'상담할 내용: '+(names.join(', ')||'-'),'목표 일정: '+(g('due')||'-'),'','현재 현안:',g('issue')].join('\r\n');
       location.href='mailto:yongman@bridgelab.co.kr?subject='+encodeURIComponent('[현안 상담] '+g('type'))+'&body='+encodeURIComponent(body);
       say('메일 프로그램에 신청 내용을 입력했습니다. 열린 메일을 발송하면 접수됩니다. 메일 프로그램이 열리지 않으면 yongman@bridgelab.co.kr로 직접 발송하시기 바랍니다.');};
-    if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return mail();
+    if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
+      const to=inq.dataset.recv,bt=$('button[type=submit]',inq);if(!to)return mail();if(bt.disabled)return;
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);bt.disabled=true;say('신청 내용을 보내고 있습니다.');
+      fetch(to,{method:'POST',signal:c.signal,body:JSON.stringify({type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics'),agree:!!f.get('agree'),hp:g('hp')})})
+        .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;inq.reset();say('상담 신청을 접수했습니다. 담당자가 내용을 확인한 뒤 입력하신 이메일로 회신합니다.');})
+        .catch(()=>say('접수를 확인하지 못했습니다. 입력한 내용은 그대로 남아 있습니다. 잠시 뒤 다시 신청하거나 010-2960-8750으로 전화하시기 바랍니다.'))
+        .finally(()=>{clearTimeout(t);bt.disabled=false;});
+      return;
+    }
     const d={type:g('type'),org:g('org'),name:g('name'),email:g('email'),issue:g('issue'),due:g('due'),topics:f.getAll('topics')};
     fetch(ROOT+'api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():Promise.reject())
-      .then(()=>{say('신청 내용을 이 컴퓨터에 저장했습니다. 로컬에서 실행 중이므로 외부로 전송하지 않았습니다. 공개 사이트에서는 같은 내용으로 메일 양식이 열립니다.');inq.reset();}).catch(mail);
+      .then(()=>{say('신청 내용을 이 컴퓨터에 저장했습니다. 로컬에서 실행 중이므로 외부로 전송하지 않았습니다. 공개 사이트에서는 담당자 메일로 접수됩니다.');inq.reset();}).catch(mail);
   });
 }
 
